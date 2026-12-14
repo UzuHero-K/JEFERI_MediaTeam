@@ -6935,10 +6935,32 @@
       const cards = [];
       const linkedBandUrls = new Set();
 
+      // 수집함에서 밴드 게시글 실제 등록일 매핑 (촬영일자가 아닌 밴드 검수 요청일 기준 경과일 계산)
+      const bandDateByUrl = {};
+      const bandDateByRow = {};
+      (APP.inbox || []).forEach((x) => {
+        if (!x || String(x.source || '').indexOf('밴드') === -1) return;
+        const dIso = (x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date))
+          ? x.date
+          : (/^\d{4}-\d{2}-\d{2}/.test(String(x.collectedAt || '')) ? String(x.collectedAt).slice(0, 10) : '');
+        if (!dIso) return;
+        if (x.link && (!bandDateByUrl[x.link] || dIso > bandDateByUrl[x.link])) {
+          bandDateByUrl[x.link] = dIso;
+        }
+        const rm = String(x.matchInfo || '').match(/(\d+)행/);
+        if (rm) {
+          const rn = Number(rm[1]);
+          if (rn && (!bandDateByRow[rn] || dIso > bandDateByRow[rn])) {
+            bandDateByRow[rn] = dIso;
+          }
+        }
+      });
+
       // 1) 이미 연결/등록된 검수중(90%) 콘텐츠
       getYearItems().filter((it) => it.status === '검수중').forEach((it) => {
         if (it.bandUrl) linkedBandUrls.add(it.bandUrl);
-        const dt = it.shootDate || it.uploadDate || '';
+        const bandDt = (it.bandUrl && bandDateByUrl[it.bandUrl]) || bandDateByRow[it.rowNum] || '';
+        const dt = bandDt || it.uploadDate || it.shootDate || '';
         const title = it.subtopic
           ? `${it.topic} — ${it.episode && it.episode !== '0' ? it.episode + '차시 · ' : ''}${it.subtopic}`
           : it.topic;
