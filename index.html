@@ -344,14 +344,14 @@
 
     /* ==================== PAGE 1: HOME DASHBOARD ==================== */
     .dash-layout {
-      display: grid; grid-template-columns: minmax(0, 1fr) 252px; gap: 18px; align-items: start;
+      display: grid; grid-template-columns: minmax(0, 1fr) 252px; gap: 16px; align-items: start;
     }
     .dash-main { min-width: 0; }
-    .dash-right-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .dash-right-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .dash-ai-rail {
       background: var(--surface); border: 1px solid var(--border);
       border-top: 3px solid var(--accent); border-radius: var(--radius);
-      padding: 14px 12px 12px; box-shadow: var(--shadow-xs);
+      padding: 11px 11px 10px; box-shadow: var(--shadow-xs);
     }
 
     /* ==================== CUTE LUNCH TICKET (HOME RIGHT RAIL) ==================== */
@@ -520,16 +520,23 @@
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       margin-bottom: 3px; padding: 0 2px;
     }
-    .ai-rail-title { font-size: 14.5px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+    .ai-rail-head-l { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+    .ai-rail-title { font-size: 14px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
     .ai-rail-cnt {
       font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent);
     }
-    .ai-rail-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 10px; padding: 0 2px; }
+    .ai-rail-edit-btn {
+      padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface-sub); color: var(--text-sub); font-size: 11.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: all .12s;
+    }
+    .ai-rail-edit-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .ai-rail-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 9px; padding: 0 2px; }
     .ai-rail-list { display: flex; flex-direction: column; gap: 6px; }
     .ai-rail-item {
-      display: flex; align-items: center; gap: 9px;
-      height: 50px; padding: 0 9px; border-radius: 9px; text-decoration: none;
+      display: flex; align-items: center; gap: 9px; min-width: 0;
+      height: 46px; padding: 0 9px; border-radius: 9px; text-decoration: none;
       border: 1px solid var(--border-soft); background: var(--surface-sub);
       transition: border-color .14s, background .14s, transform .12s, box-shadow .14s;
     }
@@ -538,28 +545,28 @@
       transform: translateY(-1px); box-shadow: var(--shadow-xs);
     }
     .ai-rail-ico {
-      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
       background: #fff; border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center; overflow: hidden;
       position: relative;
     }
-    .ai-rail-ico img { width: 22px; height: 22px; object-fit: contain; display: block; }
+    .ai-rail-ico img { width: 20px; height: 20px; object-fit: contain; display: block; }
     .ai-rail-ico-fb {
       display: none; width: 100%; height: 100%; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 800; color: #fff; letter-spacing: -0.02em;
+      font-size: 12.5px; font-weight: 800; color: #fff; letter-spacing: -0.02em;
     }
     .ai-rail-ico.is-fb img { display: none; }
     .ai-rail-ico.is-fb .ai-rail-ico-fb { display: flex; }
     .ai-rail-txt {
       min-width: 0; flex: 1;
-      display: flex; flex-direction: column; justify-content: center; gap: 2px;
+      display: flex; flex-direction: column; justify-content: center; gap: 1.5px;
     }
     .ai-rail-name {
       display: block; font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.25;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .ai-rail-desc {
-      display: block; font-size: 11px; color: var(--muted); line-height: 1.25; margin-top: 0;
+      display: block; font-size: 11px; color: var(--muted); line-height: 1.2;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .ai-rail-arr {
@@ -568,29 +575,89 @@
     }
     .ai-rail-item:hover .ai-rail-arr { color: var(--accent); transform: translate(1px, -1px); }
 
+    /* AI Tools Manager Modal */
+    .ait-list {
+      display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto;
+      padding-right: 2px;
+    }
+    .ait-row {
+      display: grid; grid-template-columns: 24px 28px minmax(0, 1.05fr) minmax(0, 1.25fr) minmax(0, 1.7fr) auto;
+      align-items: center; gap: 7px; padding: 7px 9px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-sub);
+      transition: border-color .12s, background .12s, opacity .12s;
+    }
+    .ait-row.dragging { opacity: .45; }
+    .ait-row.drag-over { border-color: var(--accent); background: var(--accent-soft); }
+    .ait-drag {
+      cursor: grab; color: var(--muted); font-size: 14px; font-weight: 800;
+      text-align: center; user-select: none; line-height: 1;
+    }
+    .ait-drag:active { cursor: grabbing; }
+    .ait-ico {
+      width: 28px; height: 28px; border-radius: 7px; background: #fff; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;
+    }
+    .ait-ico img { width: 18px; height: 18px; object-fit: contain; display: block; }
+    .ait-ico-fb {
+      display: none; width: 100%; height: 100%; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; color: #fff;
+    }
+    .ait-ico.is-fb img { display: none; }
+    .ait-ico.is-fb .ait-ico-fb { display: flex; }
+    .ait-row input {
+      height: 32px; padding: 0 8px; font-size: 12.5px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit; width: 100%; min-width: 0;
+    }
+    .ait-acts { display: inline-flex; align-items: center; gap: 3px; }
+    .ait-ord-btn {
+      width: 26px; height: 28px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-sub); font-size: 11px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ait-ord-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .ait-ord-btn:disabled { opacity: .35; cursor: default; }
+    .ait-del-btn {
+      width: 26px; height: 28px; border-radius: 6px; border: 1px solid #fecdd3;
+      background: var(--danger-soft); color: var(--danger); font-size: 12px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ait-del-btn:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .ait-add-box {
+      padding: 10px 12px; border-radius: 10px; background: var(--accent-soft);
+      border: 1px dashed var(--accent-line); display: flex; flex-direction: column; gap: 7px;
+    }
+    .ait-add-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.7fr) auto; gap: 7px; align-items: center;
+    }
+    .ait-add-grid input {
+      height: 34px; padding: 0 9px; font-size: 12.5px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit;
+    }
+
     .briefing-card {
       background: var(--surface); border: 1px solid var(--border);
       border-top: 3px solid var(--navy-900); border-radius: var(--radius);
-      padding: 18px 22px; margin-bottom: 16px; box-shadow: var(--shadow-xs);
+      padding: 12px 16px; margin-bottom: 10px; box-shadow: var(--shadow-xs);
     }
     .briefing-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 8px;
     }
     .briefing-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .briefing-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
-    .briefing-date { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .briefing-title { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .briefing-date { font-size: 13px; font-weight: 600; color: var(--muted); }
     .absence-tag {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 3px 9px; border-radius: 6px; font-size: 13px; font-weight: 700;
       background: var(--warn-soft); color: var(--warn); border: 1px solid #fde68a;
     }
     .briefing-list {
-      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px;
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px;
     }
     .wk-col {
-      background: #ffffff; border: 1px solid var(--border); border-radius: 10px;
-      min-height: 152px; display: flex; flex-direction: column; overflow: hidden;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 9px;
+      min-height: 102px; display: flex; flex-direction: column; overflow: hidden;
       cursor: pointer; transition: border-color .14s, opacity .15s, box-shadow .14s;
     }
     .wk-col:hover { border-color: #94a3b8; }
@@ -779,9 +846,9 @@
 
     /* Home Period Filter Bar */
     .dash-period-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 8px 14px; margin-bottom: 14px; box-shadow: var(--shadow-xs);
+      padding: 5px 12px; margin-bottom: 8px; box-shadow: var(--shadow-xs);
     }
     .dp-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
     .dp-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -806,6 +873,40 @@
     .mbar-col { cursor: pointer; transition: opacity .15s; }
     .mbar-col:hover { opacity: 1 !important; }
 
+    .dash-bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(340px, 1.25fr) minmax(0, 0.85fr) minmax(0, 0.9fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+    .kpi-stack {
+      display: flex; flex-direction: column; gap: 7px; min-width: 0;
+    }
+    .kpi-stack .kpi.kpi-pro {
+      padding: 9px 14px; gap: 5px; flex: 1;
+      border-top: none; border-left: 3px solid transparent;
+    }
+    .kpi-stack .kpi.kpi-c1 { border-left-color: #1d4ed8; }
+    .kpi-stack .kpi.kpi-c2 { border-left-color: #7c3aed; }
+    .kpi-stack .kpi.kpi-c3 { border-left-color: #e11d48; }
+    .kpi-stack .kpi.kpi-c4 { border-left-color: #0d9488; }
+    .kpi-stack .kpi-label { font-size: 13px; }
+    .kpi-stack .kpi-val { font-size: 22px; line-height: 1.08; }
+    .kpi-stack .kpi-val-side { font-size: 12px; }
+    .kpi-stack .kpi-pill { font-size: 11px; padding: 2px 7px; }
+    .kpi-stack .kpi-bar-wrap { gap: 4px; }
+    .kpi-stack .kpi-bar-track { height: 6px; }
+    .kpi-stack .kpi-bar-leg { font-size: 11.5px; }
+    .kpi-stack .kpi-mini-grid { gap: 6px; }
+    .kpi-stack .kpi-mini-box { padding: 4px 6px; border-radius: 7px; }
+    .kpi-stack .kpi-mini-lbl { font-size: 10.5px; line-height: 1.2; }
+    .kpi-stack .kpi-mini-num { font-size: 13px; margin-top: 1px; line-height: 1.2; }
+    .dash-bottom-grid > .card {
+      margin-bottom: 0; padding: 12px 15px; display: flex; flex-direction: column; min-width: 0;
+    }
+    .dash-bottom-grid .card-head { margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+    .dash-bottom-grid .card-title { font-size: 14.5px; }
+    .dash-bottom-grid .legend-row { gap: 8px; font-size: 11.5px; }
     .dash-2col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-bottom: 16px; }
     .dash-3col {
       display: grid;
@@ -825,12 +926,12 @@
     .dash-3col .card-title { font-size: 15.5px; }
     .dash-3col .legend-row { gap: 8px; font-size: 12px; }
     .prog { height: 6px; flex: 1; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex; }
-    .prog-g { background: var(--navy-900); height: 100%; }
-    .prog-p { background: #93c5fd; height: 100%; }
+    .prog-g { background: #3b82f6; height: 100%; }
+    .prog-p { background: #bfdbfe; height: 100%; }
 
     .biz-chart-row {
-      display: grid; grid-template-columns: minmax(82px, 108px) 1fr 78px; align-items: center; gap: 8px;
-      padding: 6px 6px; border-radius: 7px; cursor: pointer; transition: background .12s;
+      display: grid; grid-template-columns: minmax(74px, 96px) 1fr 72px; align-items: center; gap: 7px;
+      padding: 4.5px 5px; border-radius: 7px; cursor: pointer; transition: background .12s;
     }
     .biz-chart-row:hover { background: var(--surface-sub); }
     .biz-chart-name { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -845,7 +946,7 @@
     .donut-row-r { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; white-space: nowrap; }
     .donut-row-r b { color: var(--text); font-weight: 700; }
     #chartMonthly { flex: 1; display: flex; align-items: center; min-width: 0; }
-    .monthly-svg { width: 100%; height: 248px; display: block; }
+    .monthly-svg { width: 100%; height: 226px; display: block; }
 
     /* ==================== PAGE 2: CALENDAR SPLIT VIEW ==================== */
     .sched-toolbar {
@@ -1271,6 +1372,138 @@
     }
     .link-chip.band:hover { background: #00c73c; color: #fff; border-color: #00c73c; }
     .cat-band { background: #ecfdf3; color: #059669; border: 1px solid #a7f3d0; }
+    .bl-post-card {
+      padding: 12px 14px; border-radius: 10px; background: #ecfdf3; border: 1px solid #a7f3d0;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .bl-post-title { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.35; }
+    .bl-post-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-sub); }
+    .bl-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .bl-toolbar input { flex: 1; min-width: 200px; }
+    .bl-list {
+      border: 1px solid var(--border); border-radius: 10px; max-height: 360px; overflow-y: auto;
+      background: var(--surface); display: flex; flex-direction: column;
+    }
+    .bl-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-bottom: 1px solid var(--border-soft); cursor: pointer;
+      transition: background .12s; flex-shrink: 0;
+    }
+    .bl-row:last-child { border-bottom: none; }
+    .bl-row:hover { background: var(--surface-sub); }
+    .bl-row-main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+    .bl-row-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .bl-row-title { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bl-row-sub { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+
+    /* Home: BAND Review Lounge (2안) */
+    .band-review-sec {
+      margin-bottom: 10px; padding: 11px 14px 12px; border-radius: 13px;
+      background: linear-gradient(180deg, #f0fdf4 0%, var(--surface) 64px);
+      border: 1px solid #bbf7d0; box-shadow: 0 2px 10px rgba(5, 150, 105, .06);
+    }
+    .br-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .br-head-l { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .br-brand-pill {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px;
+      background: #00c73c; color: #fff; font-size: 11.5px; font-weight: 900; letter-spacing: .04em;
+    }
+    .br-title-main { font-size: 15.5px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+    .br-cnt-pill {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+      background: #dcfce7; color: #15803d; font-size: 12px; font-weight: 800;
+    }
+    .br-sub-hint { font-size: 12.5px; color: var(--muted); }
+    .br-head-r { display: flex; align-items: center; gap: 6px; }
+    .br-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;
+    }
+    .br-grid.is-compact { grid-template-columns: repeat(auto-fill, minmax(226px, 266px)); }
+    .br-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+    }
+    .br-card:hover {
+      transform: translateY(-2px); border-color: #86efac;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, .08);
+    }
+    .br-thumb-link {
+      position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden;
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); text-decoration: none;
+    }
+    .br-thumb-img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .22s ease;
+    }
+    .br-card:hover .br-thumb-img { transform: scale(1.03); }
+    .br-thumb-fb {
+      width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 6px; padding: 12px; text-align: center; color: #ecfdf5;
+    }
+    .br-thumb-fb-ico {
+      width: 38px; height: 38px; border-radius: 999px; background: rgba(0, 199, 60, .24);
+      border: 1px solid rgba(134, 239, 172, .45); display: flex; align-items: center;
+      justify-content: center; font-size: 17px;
+    }
+    .br-thumb-fb-lbl { font-size: 11.5px; font-weight: 700; color: #a7f3d0; letter-spacing: .02em; }
+    .br-badge-tl {
+      position: absolute; top: 8px; left: 8px; padding: 2px 7px; border-radius: 6px;
+      font-size: 11px; font-weight: 800; color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.22);
+    }
+    .br-badge-tl.new { background: #00c73c; }
+    .br-badge-tl.review { background: #0d9488; }
+    .br-age {
+      position: absolute; top: 8px; right: 8px; padding: 2px 7px; border-radius: 6px;
+      font-size: 11px; font-weight: 800; color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.22);
+    }
+    .br-age.fresh { background: #16a34a; }
+    .br-age.warn { background: #d97706; }
+    .br-age.urgent { background: #dc2626; }
+    .br-play-pill {
+      position: absolute; right: 8px; bottom: 8px; padding: 2px 7px; border-radius: 5px;
+      background: rgba(15, 23, 42, .74); color: #fff; font-size: 11px; font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+    .br-body {
+      padding: 8px 10px 9px; display: flex; flex-direction: column; gap: 5px; flex: 1;
+    }
+    .br-meta {
+      display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted);
+      min-width: 0; flex-wrap: wrap;
+    }
+    .br-title {
+      font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.38;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      text-decoration: none;
+    }
+    .br-title:hover { color: #059669; }
+    .br-foot {
+      margin-top: auto; padding-top: 7px; border-top: 1px solid var(--border-soft);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .br-link-btn {
+      display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 800;
+      color: #059669; text-decoration: none; padding: 3px 6px; border-radius: 6px;
+    }
+    .br-link-btn:hover { background: #ecfdf3; color: #047857; }
+    .br-foot-acts { display: flex; align-items: center; gap: 4px; }
+    .br-mini-btn {
+      padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text-sub); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: all .12s;
+    }
+    .br-mini-btn:hover { border-color: var(--navy-900); color: var(--navy-900); background: var(--surface-sub); }
+    .br-mini-btn.primary { border-color: #a7f3d0; background: #ecfdf3; color: #059669; }
+    .br-mini-btn.primary:hover { background: #00c73c; border-color: #00c73c; color: #fff; }
+    .q-band-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .q-band-thumb {
+      width: 78px; height: 44px; border-radius: 6px; object-fit: cover; flex-shrink: 0;
+      border: 1px solid var(--border); background: #0f172a;
+    }
 
     .act-btn {
       padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
@@ -2082,6 +2315,8 @@
     @media (max-width: 1080px) {
       .dash-3col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .dash-3col > .card:last-child { grid-column: 1 / -1; }
+      .dash-bottom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dash-bottom-grid > .card:last-child { grid-column: 1 / -1; }
       .biz-split { grid-template-columns: minmax(0, 1fr); }
       .biz-all-break { grid-template-columns: minmax(0, 1fr); }
       .biz-grp-rail { position: static; max-height: 280px; }
@@ -2108,7 +2343,9 @@
       .main { width: 100%; max-width: 100%; min-width: 0; }
       .content { width: 100%; max-width: 100%; min-width: 0; }
       .kpi-row, .yt-kpi-grid, .vid-grid, .portal-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .dash-2col, .dash-3col, .row2, .row2-status-date, .m-input-grid.is-2col, .m-org-row { grid-template-columns: minmax(0, 1fr); }
+      .dash-2col, .dash-3col, .dash-bottom-grid, .row2, .row2-status-date, .m-input-grid.is-2col, .m-org-row { grid-template-columns: minmax(0, 1fr); }
+      .dash-bottom-grid > .card:last-child { grid-column: auto; }
+      .ait-row, .ait-add-grid { grid-template-columns: minmax(0, 1fr); }
       .m-meta-grid, .m-meta-grid.no-ep { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .modal.modal-form-wide .modal-head, .modal.modal-form-wide .modal-body, .modal.modal-form-wide .modal-foot { padding-left: 16px; padding-right: 16px; }
       .dash-3col > .card:last-child { grid-column: auto; }
@@ -2689,7 +2926,10 @@
             <div class="dash-main">
               <div id="dashWeekWrap"></div>
 
-              <!-- 기간 필터 바 (연간 전체 · 분기별 · 월별 · 특정기간) -->
+              <!-- BAND 검수 대기실 (이번 주 브리핑 바로 아래 · 큰 세로형 16:9 썸네일 유지, 0건이면 자동 숨김) -->
+              <section id="dashBandReview" class="band-review-sec" style="display:none;" aria-label="BAND 검수 대기실"></section>
+
+              <!-- 슬림 기간 필터 바 (하단 KPI · 차트 연동) -->
               <div class="dash-period-bar" id="dashPeriodBar">
                 <div class="dp-left">
                   <div class="seg" id="dpModeSeg">
@@ -2706,115 +2946,107 @@
                 </div>
               </div>
 
-              <!-- 통합 핵심 KPI 4장 (제작 실적 · 진행/검수 파이프라인 · YouTube · 전북교육포털) -->
-              <div class="kpi-row">
-                <div class="kpi kpi-pro kpi-c1 clickable" onclick="openBiz('ALL')">
-                  <div class="kpi-top">
-                    <span class="kpi-label">콘텐츠 제작 실적</span>
-                    <span class="kpi-pill blue" id="kDevBadge">공정 0%</span>
-                  </div>
-                  <div class="kpi-val-row">
-                    <div class="kpi-val" id="kDev">0편</div>
-                    <span class="kpi-val-side" id="kDevReg">등록 <strong>0건</strong></span>
-                  </div>
-                  <div class="kpi-bar-wrap">
-                    <div class="kpi-bar-track">
-                      <div id="kSubjBarIn" style="width:0%;background:#059669;"></div>
-                      <div id="kSubjBarOut" style="width:0%;background:#f59e0b;"></div>
+              <!-- 하단 통합 3컬럼: 좌측 KPI 4장 세로 스택 | 중앙 사업별 진척 현황 | 우측 월별 개발·등록 추이 -->
+              <div class="dash-bottom-grid">
+                <div class="kpi-stack">
+                  <div class="kpi kpi-pro kpi-c1 clickable" onclick="openBiz('ALL')">
+                    <div class="kpi-top">
+                      <span class="kpi-label">콘텐츠 제작 실적</span>
+                      <span class="kpi-pill blue" id="kDevBadge">공정 0%</span>
                     </div>
-                    <div class="kpi-bar-leg" id="kDevSub">
-                      <span>내부 0 · 외부 0</span>
+                    <div class="kpi-val-row">
+                      <div class="kpi-val" id="kDev">0편</div>
+                      <span class="kpi-val-side" id="kDevReg">등록 <strong>0건</strong></span>
+                    </div>
+                    <div class="kpi-bar-wrap">
+                      <div class="kpi-bar-track">
+                        <div id="kSubjBarIn" style="width:0%;background:#059669;"></div>
+                        <div id="kSubjBarOut" style="width:0%;background:#f59e0b;"></div>
+                      </div>
+                      <div class="kpi-bar-leg" id="kDevSub">
+                        <span>내부 0 · 외부 0</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="kpi kpi-pro kpi-c2 clickable" onclick="openTodoOrQueue()">
+                    <div class="kpi-top">
+                      <span class="kpi-label">제작 진행 · 검수</span>
+                      <button type="button" class="kpi-pill ok" id="kQueuePill" onclick="event.stopPropagation();openBiz('QUEUE')">확인필요 0 ✓</button>
+                    </div>
+                    <div class="kpi-val-row">
+                      <div class="kpi-val" id="kTodoQueue" style="color:#7c3aed;">0편</div>
+                      <span class="kpi-val-side">진행 중 · 탑재 전</span>
+                    </div>
+                    <div class="kpi-mini-grid g3">
+                      <button type="button" class="kpi-mini-box btn-box" title="편집중 항목 보기" onclick="event.stopPropagation();openBizStage('편집중')">
+                        <div class="kpi-mini-lbl">편집중</div>
+                        <div class="kpi-mini-num" id="kPipeEdit" style="color:#2563eb;">0</div>
+                      </button>
+                      <button type="button" class="kpi-mini-box btn-box" title="검수중 항목 보기 (네이버 밴드 검수 연동)" onclick="event.stopPropagation();openBizStage('검수중')">
+                        <div class="kpi-mini-lbl">검수중</div>
+                        <div class="kpi-mini-num" id="kPipeReview" style="color:#0d9488;">0</div>
+                      </button>
+                      <button type="button" class="kpi-mini-box btn-box" title="탑재대기 항목 보기" onclick="event.stopPropagation();openBizStage('개발완료')">
+                        <div class="kpi-mini-lbl">탑재대기</div>
+                        <div class="kpi-mini-num" id="kPipeReady" style="color:#7c3aed;">0</div>
+                      </button>
+                    </div>
+                    <span id="kTodoQueueSub" style="display:none;"></span>
+                  </div>
+
+                  <div class="kpi kpi-pro kpi-c3 clickable" onclick="openStatsTab('yt')">
+                    <div class="kpi-top">
+                      <span class="kpi-label">YouTube 채널</span>
+                      <span class="kpi-pill ok" id="kYtYoy" style="display:none;">+0%</span>
+                    </div>
+                    <div class="kpi-val-row">
+                      <div class="kpi-val" id="kYtSubs" style="color:var(--text);">-</div>
+                      <span class="kpi-val-side">구독자</span>
+                    </div>
+                    <div class="kpi-mini-grid g2">
+                      <div class="kpi-mini-box">
+                        <div class="kpi-mini-lbl" id="kYtViewsLbl">올해 조회</div>
+                        <div class="kpi-mini-num" style="color:#ea580c;"><span class="kpi-exact" id="kYtViewsVal">-</span></div>
+                      </div>
+                      <div class="kpi-mini-box">
+                        <div class="kpi-mini-lbl">업로드</div>
+                        <div class="kpi-mini-num" id="kYtUpVal">-</div>
+                      </div>
+                    </div>
+                    <span id="kYtSub" style="display:none;"></span>
+                  </div>
+
+                  <div class="kpi kpi-pro kpi-c4 clickable" onclick="openStatsTab('portal')">
+                    <div class="kpi-top">
+                      <span class="kpi-label">전북교육포털 조회</span>
+                      <span class="kpi-pill teal" id="kPortalBadge">교육영상 -</span>
+                    </div>
+                    <div class="kpi-val-row">
+                      <div class="kpi-val" style="color:#0d9488;"><span class="kpi-exact" id="kPortalViews">-</span></div>
+                    </div>
+                    <div class="kpi-bar-wrap">
+                      <div class="kpi-bar-track">
+                        <div id="kPortalBarEdu" style="width:0%;background:#0d9488;"></div>
+                        <div id="kPortalBarEtc" style="width:0%;background:#cbd5e1;"></div>
+                      </div>
+                      <div class="kpi-bar-leg" id="kPortalSub">
+                        <span>교육영상 -</span>
+                        <span>-</span>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <div class="kpi kpi-pro kpi-c2 clickable" onclick="openTodoOrQueue()">
-                  <div class="kpi-top">
-                    <span class="kpi-label">제작 진행 · 검수</span>
-                    <button type="button" class="kpi-pill ok" id="kQueuePill" onclick="event.stopPropagation();openBiz('QUEUE')">확인필요 0 ✓</button>
-                  </div>
-                  <div class="kpi-val-row">
-                    <div class="kpi-val" id="kTodoQueue" style="color:#7c3aed;">0편</div>
-                    <span class="kpi-val-side">진행 중 · 탑재 전</span>
-                  </div>
-                  <div class="kpi-mini-grid g3">
-                    <button type="button" class="kpi-mini-box btn-box" title="편집중 항목 보기" onclick="event.stopPropagation();openBizStage('편집중')">
-                      <div class="kpi-mini-lbl">편집중</div>
-                      <div class="kpi-mini-num" id="kPipeEdit" style="color:#2563eb;">0</div>
-                    </button>
-                    <button type="button" class="kpi-mini-box btn-box" title="검수중 항목 보기 (추후 밴드 검수 연동)" onclick="event.stopPropagation();openBizStage('검수중')">
-                      <div class="kpi-mini-lbl">검수중</div>
-                      <div class="kpi-mini-num" id="kPipeReview" style="color:#0d9488;">0</div>
-                    </button>
-                    <button type="button" class="kpi-mini-box btn-box" title="탑재대기 항목 보기" onclick="event.stopPropagation();openBizStage('개발완료')">
-                      <div class="kpi-mini-lbl">탑재대기</div>
-                      <div class="kpi-mini-num" id="kPipeReady" style="color:#7c3aed;">0</div>
-                    </button>
-                  </div>
-                  <span id="kTodoQueueSub" style="display:none;"></span>
-                </div>
-
-                <div class="kpi kpi-pro kpi-c3 clickable" onclick="openStatsTab('yt')">
-                  <div class="kpi-top">
-                    <span class="kpi-label">YouTube 채널</span>
-                    <span class="kpi-pill ok" id="kYtYoy" style="display:none;">+0%</span>
-                  </div>
-                  <div class="kpi-val-row">
-                    <div class="kpi-val" id="kYtSubs" style="color:var(--text);">-</div>
-                    <span class="kpi-val-side">구독자</span>
-                  </div>
-                  <div class="kpi-mini-grid g2">
-                    <div class="kpi-mini-box">
-                      <div class="kpi-mini-lbl" id="kYtViewsLbl">올해 조회</div>
-                      <div class="kpi-mini-num" style="color:#ea580c;"><span class="kpi-exact" id="kYtViewsVal">-</span></div>
-                    </div>
-                    <div class="kpi-mini-box">
-                      <div class="kpi-mini-lbl">업로드</div>
-                      <div class="kpi-mini-num" id="kYtUpVal">-</div>
-                    </div>
-                  </div>
-                  <span id="kYtSub" style="display:none;"></span>
-                </div>
-
-                <div class="kpi kpi-pro kpi-c4 clickable" onclick="openStatsTab('portal')">
-                  <div class="kpi-top">
-                    <span class="kpi-label">전북교육포털 조회</span>
-                    <span class="kpi-pill teal" id="kPortalBadge">교육영상 -</span>
-                  </div>
-                  <div class="kpi-val-row">
-                    <div class="kpi-val" style="color:#0d9488;"><span class="kpi-exact" id="kPortalViews">-</span></div>
-                  </div>
-                  <div class="kpi-bar-wrap">
-                    <div class="kpi-bar-track">
-                      <div id="kPortalBarEdu" style="width:0%;background:#0d9488;"></div>
-                      <div id="kPortalBarEtc" style="width:0%;background:#cbd5e1;"></div>
-                    </div>
-                    <div class="kpi-bar-leg" id="kPortalSub">
-                      <span>교육영상 -</span>
-                      <span>-</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="dash-3col">
                 <div class="card">
                   <div class="card-head">
                     <h3 class="card-title" id="bizChartTitle">사업별 진척 현황</h3>
                     <div class="legend-row" id="bizChartLegend">
-                      <span><i class="dot" style="background:var(--navy-900);"></i>탑재완료</span>
-                      <span><i class="dot" style="background:#93c5fd;"></i>탑재대기</span>
+                      <span><i class="dot" style="background:#3b82f6;"></i>탑재완료</span>
+                      <span><i class="dot" style="background:#bfdbfe;"></i>탑재대기</span>
                     </div>
                   </div>
                   <div id="chartBiz"></div>
-                </div>
-
-                <div class="card">
-                  <div class="card-head">
-                    <h3 class="card-title">매체별 탑재 비중</h3>
-                    <span class="card-sub" id="donutSub"></span>
-                  </div>
-                  <div id="chartDonut" class="donut-layout"></div>
                 </div>
 
                 <div class="card">
@@ -2837,10 +3069,13 @@
 
               <aside class="dash-ai-rail" aria-label="AI 제작 도구 바로가기">
                 <div class="ai-rail-head">
-                  <span class="ai-rail-title">AI 제작 도구</span>
-                  <span class="ai-rail-cnt" id="dashAiRailCnt">10</span>
+                  <span class="ai-rail-head-l">
+                    <span class="ai-rail-title">AI 제작 도구</span>
+                    <span class="ai-rail-cnt" id="dashAiRailCnt">10</span>
+                  </span>
+                  <button type="button" class="ai-rail-edit-btn" title="AI 제작 도구 추가 · 삭제 · 순서 변경" onclick="openAiToolsModal()">관리 ⚙</button>
                 </div>
-                <div class="ai-rail-sub">영상 · 음성 · 자막 · 디자인 빠른 실행</div>
+                <div class="ai-rail-sub">구독 도구 빠른 실행 · 팀 전체 공유</div>
                 <div class="ai-rail-list" id="dashAiRailList"></div>
               </aside>
             </div>
@@ -3540,6 +3775,8 @@
       <form id="modalForm" onsubmit="saveModal(event)">
         <div class="modal-body">
           <input type="hidden" id="m_rowNum">
+          <input type="hidden" id="m_inboxRowNum">
+          <input type="hidden" id="m_thumbUrl">
 
           <!-- STEP 1: 사업 선택 -->
           <div class="m-sec">
@@ -3688,6 +3925,63 @@
           </div>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- 밴드 검수 → 기존 콘텐츠 연결 모달 -->
+  <div id="bandLinkModalBg" class="modal-bg" onclick="if(event.target===this) closeBandLinkModal()">
+    <div class="modal" style="max-width:680px;">
+      <div class="modal-head">
+        <h3 style="margin:0;font-size:17px;font-weight:800;">기존 콘텐츠에 밴드 검수 연결</h3>
+        <button type="button" class="btn btn-sm btn-ghost" onclick="closeBandLinkModal()">✕</button>
+      </div>
+      <div class="modal-body" style="gap:12px;">
+        <div id="blPostCard" class="bl-post-card"></div>
+        <div class="bl-toolbar">
+          <input type="text" id="blSearch" placeholder="콘텐츠 제목, 차시, 사업구분, 담당자 검색..." oninput="renderBandLinkList()">
+          <div class="seg" id="blScopeSeg" style="padding:2px;">
+            <button type="button" class="active" data-bls="ACTIVE" onclick="setBandLinkScope('ACTIVE')">진행중</button>
+            <button type="button" data-bls="ALL" onclick="setBandLinkScope('ALL')">전체</button>
+          </div>
+        </div>
+        <div id="blList" class="bl-list"></div>
+      </div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button type="button" id="blSwitchNewBtn" class="btn btn-sm" onclick="switchBandLinkToNew()">찾는 항목이 없나요? 새 콘텐츠 등록 →</button>
+        <button type="button" class="btn" onclick="closeBandLinkModal()">취소</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI 제작 도구 관리 모달 (추가 · 수정 · 삭제 · 순서 변경) -->
+  <div id="aiToolsModalBg" class="modal-bg" onclick="if(event.target===this) closeAiToolsModal()">
+    <div class="modal" style="max-width:820px;">
+      <div class="modal-head">
+        <div>
+          <h3 style="margin:0;font-size:17px;font-weight:800;">AI 제작 도구 관리</h3>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">도구 추가·삭제·드래그(또는 ▲▼)로 순서를 바꾸고 저장하면 팀 전체에 반영됩니다.</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" onclick="closeAiToolsModal()">✕</button>
+      </div>
+      <div class="modal-body" style="gap:12px;">
+        <div id="aiToolsEditorList" class="ait-list"></div>
+        <div class="ait-add-box">
+          <div style="font-size:12.5px;font-weight:800;color:var(--accent);">+ 새 AI 제작 도구 추가</div>
+          <div class="ait-add-grid">
+            <input type="text" id="aitNewName" placeholder="도구 이름 (예: ChatGPT)">
+            <input type="text" id="aitNewDesc" placeholder="짧은 설명 (예: 대본 · 기획 AI)">
+            <input type="url" id="aitNewUrl" placeholder="https://chatgpt.com/">
+            <button type="button" class="btn btn-sm btn-primary" onclick="addAiToolFromForm()">추가</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button type="button" class="btn btn-sm btn-ghost" onclick="resetAiToolsDefault()">기본 목록 복원</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn" onclick="closeAiToolsModal()">취소</button>
+          <button type="button" class="btn btn-primary" onclick="saveAiToolsModal()">저장</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -5571,6 +5865,7 @@
         statsSummary: data.statsSummary !== undefined ? data.statsSummary : APP.statsSummary,
         teamConfig: data.teamConfig !== undefined ? data.teamConfig : APP.teamConfig,
         bizConfig: Array.isArray(data.bizConfig) ? data.bizConfig : (APP.bizConfig || null),
+        aiTools: Array.isArray(data.aiTools) ? data.aiTools : (APP.aiTools || null),
         collectMeta: data.collectMeta !== undefined ? data.collectMeta : (APP.collectMeta || null),
         changelog: Array.isArray(data.changelog) ? data.changelog : (APP.changelog || null),
       };
@@ -5579,6 +5874,7 @@
       renderChangelogBadge();
       applyTeamConfig(APP.teamConfig);
       applyBizConfig(APP.bizConfig);
+      applyAiToolsConfig(APP.aiTools);
       if (!_didInitUserDefaults && CURRENT_USER && CURRENT_USER.name && OWNERS.indexOf(CURRENT_USER.name) !== -1) {
         reportOwner = CURRENT_USER.name;
         _didInitUserDefaults = true;
@@ -5978,10 +6274,163 @@
       }
     }
 
+    function renderDashBandReview() {
+      const box = document.getElementById('dashBandReview');
+      if (!box) return;
+      const todayIso = localTodayIso();
+      const todayMs = Date.parse(todayIso + 'T00:00:00');
+      const calcAgeDays = (iso) => {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return 0;
+        const ms = Date.parse(iso + 'T00:00:00');
+        if (!isFinite(ms) || !isFinite(todayMs)) return 0;
+        return Math.max(0, Math.floor((todayMs - ms) / 86400000));
+      };
+      const ageBadgeHtml = (days) => {
+        if (days <= 0) return '<span class="br-age fresh">NEW · 오늘</span>';
+        if (days === 1) return '<span class="br-age fresh">D+1</span>';
+        if (days <= 3) return `<span class="br-age warn">D+${days} 검수대기</span>`;
+        return `<span class="br-age urgent">D+${days} 확인요망</span>`;
+      };
+
+      const cards = [];
+      const linkedBandUrls = new Set();
+
+      // 1) 이미 연결/등록된 검수중(90%) 콘텐츠
+      getYearItems().filter((it) => it.status === '검수중').forEach((it) => {
+        if (it.bandUrl) linkedBandUrls.add(it.bandUrl);
+        const dt = it.shootDate || it.uploadDate || '';
+        const title = it.subtopic
+          ? `${it.topic} — ${it.episode && it.episode !== '0' ? it.episode + '차시 · ' : ''}${it.subtopic}`
+          : it.topic;
+        cards.push({
+          kind: 'MASTER',
+          rowNum: it.rowNum,
+          biz: it.biz,
+          owner: it.owner || '',
+          date: dt,
+          ageDays: calcAgeDays(dt),
+          title,
+          bandUrl: it.bandUrl || '',
+          thumbUrl: it.thumbUrl || '',
+          sortKey: '1_' + (dt || '0000-00-00') + '_' + String(it.rowNum).padStart(6, '0'),
+        });
+      });
+
+      // 2) 아직 미연결된 확인 필요(신규) 네이버 밴드 글
+      (APP.inbox || []).filter((x) => (x.status === '신규' || x.status === '반영대기') && String(x.source || '').indexOf('밴드') !== -1).forEach((x) => {
+        if (x.link && linkedBandUrls.has(x.link)) return;
+        const dt = x.date || '';
+        cards.push({
+          kind: 'INBOX',
+          rowNum: x.rowNum,
+          biz: x.biz || '',
+          owner: x.owner || '',
+          date: dt,
+          ageDays: calcAgeDays(dt),
+          title: x.rawTitle || x.topic || '(제목 없음)',
+          bandUrl: x.link || '',
+          thumbUrl: x.thumbUrl || '',
+          sortKey: '2_' + (dt || '0000-00-00') + '_' + String(x.rowNum).padStart(6, '0'),
+        });
+      });
+
+      if (!cards.length) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+
+      // 오래된 검수 대기(방치 위험) 또는 신규 우선 정렬: 신규 먼저 → 경과일 오래된 순
+      cards.sort((a, b) => {
+        if (a.kind !== b.kind) return a.kind === 'INBOX' ? -1 : 1;
+        if (b.ageDays !== a.ageDays) return b.ageDays - a.ageDays;
+        return b.rowNum - a.rowNum;
+      });
+
+      const newCnt = cards.filter((c) => c.kind === 'INBOX').length;
+      const revCnt = cards.filter((c) => c.kind === 'MASTER').length;
+      const cntParts = [];
+      if (newCnt > 0) cntParts.push(`신규 ${newCnt}`);
+      if (revCnt > 0) cntParts.push(`검수중 ${revCnt}`);
+      const cntLabel = `총 ${cards.length}건` + (cntParts.length ? ` (${cntParts.join(' · ')})` : '');
+
+      const cardHtml = cards.map((c) => {
+        const isInbox = c.kind === 'INBOX';
+        const bm = c.biz ? getBizBadgeMeta(c.biz) : null;
+        const hasLink = Boolean(c.bandUrl);
+        const thumbHref = hasLink ? esc(c.bandUrl) : 'javascript:void(0)';
+        const thumbAttrs = hasLink
+          ? `href="${thumbHref}" target="_blank" rel="noopener noreferrer"`
+          : `href="javascript:void(0)" onclick="openModal(${c.rowNum});return false;"`;
+        const stageBadge = isInbox
+          ? '<span class="br-badge-tl new">신규 검수</span>'
+          : '<span class="br-badge-tl review">검수중 90%</span>';
+        const fbStyle = c.thumbUrl ? 'display:none;' : 'display:flex;';
+        const imgTag = c.thumbUrl
+          ? `<img class="br-thumb-img" src="${esc(c.thumbUrl)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';">`
+          : '';
+        const metaBiz = isInbox
+          ? '<span class="cat-tag cat-band" style="font-size:11px;padding:1px 6px;">밴드 신규</span>'
+          : (bm ? `<span class="biz-inline-badge ${bm.cls}" style="width:auto;padding:1px 6px;font-size:11px;pointer-events:none;">${esc(bm.short)}</span>` : '');
+        const footLeft = hasLink
+          ? `<a class="br-link-btn" href="${esc(c.bandUrl)}" target="_blank" rel="noopener noreferrer">BAND 보기 ↗</a>`
+          : `<button type="button" class="br-mini-btn" onclick="openModal(${c.rowNum})">상세 보기</button>`;
+        const footRight = isInbox
+          ? `<button type="button" class="br-mini-btn" title="기존 콘텐츠에 연결" onclick="openBandLinkModal(${c.rowNum})">연결</button>
+             <button type="button" class="br-mini-btn primary" title="새 콘텐츠로 검수중 등록" onclick="openModalFromBandInbox(${c.rowNum})">등록</button>`
+          : `<button type="button" class="br-mini-btn primary" title="탑재대기(95%)로 단계 이동" onclick="advanceStep(${c.rowNum})">탑재대기 →</button>
+             <button type="button" class="br-mini-btn" onclick="openModal(${c.rowNum})">상세</button>`;
+        return `
+          <article class="br-card">
+            <a class="br-thumb-link" ${thumbAttrs} title="${hasLink ? '네이버 밴드 게시글 열기' : '콘텐츠 상세 열기'}">
+              ${imgTag}
+              <div class="br-thumb-fb" style="${fbStyle}">
+                <div class="br-thumb-fb-ico">🎬</div>
+                <div class="br-thumb-fb-lbl">전북교육영상 BAND</div>
+              </div>
+              ${stageBadge}
+              ${ageBadgeHtml(c.ageDays)}
+              ${hasLink ? '<span class="br-play-pill">BAND ↗</span>' : ''}
+            </a>
+            <div class="br-body">
+              <div class="br-meta">
+                ${metaBiz}
+                ${c.owner ? `<span style="font-weight:700;color:var(--text-sub);">${esc(c.owner)}</span>` : ''}
+                ${c.date ? `<span>${fmtDate(c.date)}</span>` : ''}
+              </div>
+              <a class="br-title" ${thumbAttrs} title="${esc(c.title)}">${esc(c.title)}</a>
+              <div class="br-foot">
+                ${footLeft}
+                <div class="br-foot-acts">${footRight}</div>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div class="br-head">
+          <div class="br-head-l">
+            <span class="br-brand-pill">BAND</span>
+            <span class="br-title-main">검수 대기실</span>
+            <span class="br-cnt-pill">${esc(cntLabel)}</span>
+            <span class="br-sub-hint">카드를 누르면 밴드 게시글로 바로 이동합니다</span>
+          </div>
+          <div class="br-head-r">
+            <button type="button" class="btn btn-xs" onclick="runCollectNow()">동기화</button>
+            <button type="button" class="btn btn-xs btn-ghost" onclick="${newCnt > 0 ? "openBiz('QUEUE')" : "openBizStage('검수중')"}">${newCnt > 0 ? '확인 필요 ↗' : '검수중 목록 ↗'}</button>
+          </div>
+        </div>
+        <div class="br-grid ${cards.length <= 2 ? 'is-compact' : ''}">
+          ${cardHtml}
+        </div>`;
+    }
+
     function renderDashboard() {
       renderDashWeek();
       renderDashAiRail();
       renderDashMealTicket();
+      renderDashBandReview();
       const yearItems = getYearItems();
       const periodInfo = getDashPeriodInfo(yearItems);
       const items = periodInfo.filtered;
@@ -6122,10 +6571,10 @@
       const bizLegEl = document.getElementById('bizChartLegend');
       if (periodInfo.isFiltered) {
         if (bizTitleEl) bizTitleEl.textContent = '사업별 실적 비중';
-        if (bizLegEl) bizLegEl.innerHTML = `<span><i class="dot" style="background:var(--navy-900);"></i>탑재완료</span><span><i class="dot" style="background:#93c5fd;"></i>탑재대기</span><span style="font-weight:700;color:var(--text-sub);">총 ${dev.toLocaleString()}건</span>`;
+        if (bizLegEl) bizLegEl.innerHTML = `<span><i class="dot" style="background:#3b82f6;"></i>탑재완료</span><span><i class="dot" style="background:#bfdbfe;"></i>탑재대기</span><span style="font-weight:700;color:var(--text-sub);">총 ${dev.toLocaleString()}건</span>`;
       } else {
         if (bizTitleEl) bizTitleEl.textContent = '사업별 진척 현황';
-        if (bizLegEl) bizLegEl.innerHTML = `<span><i class="dot" style="background:var(--navy-900);"></i>탑재완료</span><span><i class="dot" style="background:#93c5fd;"></i>탑재대기</span>`;
+        if (bizLegEl) bizLegEl.innerHTML = `<span><i class="dot" style="background:#3b82f6;"></i>탑재완료</span><span><i class="dot" style="background:#bfdbfe;"></i>탑재대기</span>`;
       }
       document.getElementById('chartBiz').innerHTML = visBiz.map((b) => {
         const s = bstat[b];
@@ -6152,36 +6601,40 @@
           </div>`;
       }).join('');
 
-      // 2) 매체별 도넛 (대형 176px 원형 그래프)
-      const mColors = { '유튜브': '#1d4ed8', '교육영상': '#0f172a', '드론': '#0f766e', 'DID': '#d97706', 'EL': '#6d28d9', '포털영상': '#0284c7', '외부기관': '#94a3b8', '포털갤러리': '#be123c' };
-      const mSum = {}; MEDIA_KEYS.forEach((k) => { mSum[k] = 0; });
-      items.forEach((it) => { if (it.uploadDate && it.regCount > 0) MEDIA_KEYS.forEach((k) => { if (it.media[k]) mSum[k] += it.count; }); });
-      const mSorted = MEDIA_KEYS.map((k) => ({ key: k, val: mSum[k], color: mColors[k] })).filter((x) => x.val > 0).sort((a, b) => b.val - a.val);
-      const mTotal = mSorted.reduce((s, x) => s + x.val, 0);
-      document.getElementById('donutSub').textContent = `총 ${mTotal.toLocaleString()}건`;
+      // 2) 매체별 도넛 (컨테이너가 존재할 때만 렌더링)
+      const donutEl = document.getElementById('chartDonut');
+      if (donutEl) {
+        const mColors = { '유튜브': '#1d4ed8', '교육영상': '#0f172a', '드론': '#0f766e', 'DID': '#d97706', 'EL': '#6d28d9', '포털영상': '#0284c7', '외부기관': '#94a3b8', '포털갤러리': '#be123c' };
+        const mSum = {}; MEDIA_KEYS.forEach((k) => { mSum[k] = 0; });
+        items.forEach((it) => { if (it.uploadDate && it.regCount > 0) MEDIA_KEYS.forEach((k) => { if (it.media[k]) mSum[k] += it.count; }); });
+        const mSorted = MEDIA_KEYS.map((k) => ({ key: k, val: mSum[k], color: mColors[k] })).filter((x) => x.val > 0).sort((a, b) => b.val - a.val);
+        const mTotal = mSorted.reduce((s, x) => s + x.val, 0);
+        const donutSubEl = document.getElementById('donutSub');
+        if (donutSubEl) donutSubEl.textContent = `총 ${mTotal.toLocaleString()}건`;
 
-      const R = 66, C = 2 * Math.PI * R;
-      let off = 0;
-      const arcs = mSorted.map((seg) => {
-        const len = mTotal ? (seg.val / mTotal) * C : 0;
-        const el = `<circle cx="88" cy="88" r="${R}" fill="none" stroke="${seg.color}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 88 88)"><title>${seg.key}: ${seg.val}건</title></circle>`;
-        off += len; return el;
-      }).join('');
+        const R = 66, C = 2 * Math.PI * R;
+        let off = 0;
+        const arcs = mSorted.map((seg) => {
+          const len = mTotal ? (seg.val / mTotal) * C : 0;
+          const el = `<circle cx="88" cy="88" r="${R}" fill="none" stroke="${seg.color}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 88 88)"><title>${seg.key}: ${seg.val}건</title></circle>`;
+          off += len; return el;
+        }).join('');
 
-      document.getElementById('chartDonut').innerHTML = `
-        <svg width="176" height="176" viewBox="0 0 176 176" style="flex-shrink:0;">
-          <circle cx="88" cy="88" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="20"></circle>
-          ${arcs}
-          <text x="88" y="81" text-anchor="middle" font-size="13" fill="#64748b" font-weight="600">${periodInfo.isFiltered ? '기간 등록' : '누적 등록'}</text>
-          <text x="88" y="106" text-anchor="middle" font-size="25" fill="#0f172a" font-weight="800">${mTotal.toLocaleString()}</text>
-        </svg>
-        <div class="donut-list">
-          ${mSorted.length ? mSorted.map((x) => `
-            <div class="donut-row">
-              <span class="donut-row-l"><i class="dot" style="background:${x.color};"></i>${esc(x.key)}</span>
-              <span class="donut-row-r"><b>${x.val}</b> (${Math.round((x.val / mTotal) * 100)}%)</span>
-            </div>`).join('') : '<div style="font-size:13px;color:var(--muted);text-align:center;padding:12px 0;">해당 기간 등록 데이터 없음</div>'}
-        </div>`;
+        donutEl.innerHTML = `
+          <svg width="176" height="176" viewBox="0 0 176 176" style="flex-shrink:0;">
+            <circle cx="88" cy="88" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="20"></circle>
+            ${arcs}
+            <text x="88" y="81" text-anchor="middle" font-size="13" fill="#64748b" font-weight="600">${periodInfo.isFiltered ? '기간 등록' : '누적 등록'}</text>
+            <text x="88" y="106" text-anchor="middle" font-size="25" fill="#0f172a" font-weight="800">${mTotal.toLocaleString()}</text>
+          </svg>
+          <div class="donut-list">
+            ${mSorted.length ? mSorted.map((x) => `
+              <div class="donut-row">
+                <span class="donut-row-l"><i class="dot" style="background:${x.color};"></i>${esc(x.key)}</span>
+                <span class="donut-row-r"><b>${x.val}</b> (${Math.round((x.val / mTotal) * 100)}%)</span>
+              </div>`).join('') : '<div style="font-size:13px;color:var(--muted);text-align:center;padding:12px 0;">해당 기간 등록 데이터 없음</div>'}
+          </div>`;
+      }
 
       // 3) 월별 개발 · 등록 추이 (연간 전체 흐름 유지 + 선택 기간 막대 하이라이트 + 클릭 시 월 필터)
       const mDev = Array(12).fill(0), mReg = Array(12).fill(0);
@@ -7172,21 +7625,28 @@
           const x = t.inbox;
           const isBand = Boolean(t.isBand || String(x.source || '').indexOf('밴드') !== -1);
           const tagCls = isBand ? 'cat-band' : (t.tag.indexOf('예정') !== -1 ? 'cat-leave' : 'cat-shoot');
+          const thumbMini = isBand && x.thumbUrl
+            ? `<a href="${esc(t.link || '#')}" target="_blank" rel="noopener noreferrer" title="네이버 밴드 게시글 열기"><img class="q-band-thumb" src="${esc(x.thumbUrl)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'"></a>`
+            : '';
           return `
             <div class="queue-row">
-              <div>
-                <div class="queue-meta">
-                  <span class="cat-tag ${tagCls}">${esc(t.tag)}</span>
-                  <span>${esc(t.sub)}</span>
-                  ${t.link ? `<a href="${esc(t.link)}" target="_blank" rel="noopener noreferrer" style="color:${isBand ? '#059669' : 'var(--accent)'};text-decoration:none;font-weight:700;">${isBand ? 'BAND ↗' : '원문 ↗'}</a>` : ''}
+              <div class="q-band-wrap">
+                ${thumbMini}
+                <div style="min-width:0;">
+                  <div class="queue-meta">
+                    <span class="cat-tag ${tagCls}">${esc(t.tag)}</span>
+                    <span>${esc(t.sub)}</span>
+                    ${t.link ? `<a href="${esc(t.link)}" target="_blank" rel="noopener noreferrer" style="color:${isBand ? '#059669' : 'var(--accent)'};text-decoration:none;font-weight:700;">${isBand ? 'BAND ↗' : '원문 ↗'}</a>` : ''}
+                  </div>
+                  <div class="queue-title">${esc(t.title)}</div>
                 </div>
-                <div class="queue-title">${esc(t.title)}</div>
               </div>
               <div class="queue-btns">
-                ${OWNERS.map((o) => {
-                  const isRec = isBand && x.owner && x.owner === o;
-                  return `<button class="act-btn ${isRec ? 'finish' : ''}" title="${isBand ? `${o} 담당 · 검수중(90%)으로 등록` : `${o} 담당으로 반영`}" onclick="quickApproveInbox(${x.rowNum}, '${o}')">${o}${isRec ? ' ✓' : ''}</button>`;
-                }).join('')}
+                ${isBand
+                  ? `<button class="act-btn" title="이미 등록된 콘텐츠에 검수중(90%) + BAND 링크 연결" onclick="openBandLinkModal(${x.rowNum})">기존 콘텐츠 연결</button>
+                     <button class="act-btn finish" title="제목·작성자·BAND 링크가 채워진 새 콘텐츠 등록 창 열기" onclick="openModalFromBandInbox(${x.rowNum})">새 콘텐츠 등록</button>`
+                  : OWNERS.map((o) => `<button class="act-btn" title="${o} 담당으로 반영" onclick="quickApproveInbox(${x.rowNum}, '${o}')">${o}</button>`).join('')
+                }
                 <button class="btn btn-xs btn-ghost" onclick="dismissInbox(${x.rowNum})">제외</button>
               </div>
             </div>`;
@@ -7234,6 +7694,148 @@
       showLoading(isBand ? '검수중으로 반영 중...' : '반영 중...');
       google.script.run.withSuccessHandler((res) => { applyData(res.data); hideLoading(); toast(isBand ? '검수중(90%)으로 반영 완료!' : '반영 완료!'); }).withFailureHandler((e) => { hideLoading(); handleGasError(e); }).apiApproveInboxItem({ ...item, owner }, AUTH_TOKEN);
     }
+    let _bandLinkInboxRowNum = null;
+    let _bandLinkScope = 'ACTIVE';
+    function openBandLinkModal(inboxRowNum) {
+      const item = APP.inbox.find((x) => x.rowNum === inboxRowNum);
+      if (!item) return;
+      _bandLinkInboxRowNum = inboxRowNum;
+      _bandLinkScope = 'ACTIVE';
+      document.querySelectorAll('#blScopeSeg button').forEach((b) => b.classList.toggle('active', b.dataset.bls === 'ACTIVE'));
+      const searchEl = document.getElementById('blSearch');
+      if (searchEl) searchEl.value = '';
+      const card = document.getElementById('blPostCard');
+      if (card) {
+        card.innerHTML = `
+          <div class="bl-post-meta">
+            <span class="cat-tag cat-band">밴드 검수</span>
+            <span>${esc(item.date || '')}${item.owner ? ' · 작성자 ' + esc(item.owner) : ''}</span>
+            ${item.link ? `<a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" style="color:#059669;text-decoration:none;font-weight:700;">BAND ↗</a>` : ''}
+          </div>
+          <div class="bl-post-title">${esc(item.rawTitle || item.topic || '')}</div>`;
+      }
+      renderBandLinkList();
+      document.getElementById('bandLinkModalBg').classList.add('open');
+      setTimeout(() => { if (searchEl && typeof searchEl.focus === 'function') searchEl.focus(); }, 50);
+    }
+    function closeBandLinkModal() {
+      _bandLinkInboxRowNum = null;
+      document.getElementById('bandLinkModalBg').classList.remove('open');
+    }
+    function setBandLinkScope(scope) {
+      _bandLinkScope = scope === 'ALL' ? 'ALL' : 'ACTIVE';
+      document.querySelectorAll('#blScopeSeg button').forEach((b) => b.classList.toggle('active', b.dataset.bls === _bandLinkScope));
+      renderBandLinkList();
+    }
+    function switchBandLinkToNew() {
+      const rn = _bandLinkInboxRowNum;
+      closeBandLinkModal();
+      if (rn) openModalFromBandInbox(rn);
+    }
+    function renderBandLinkList() {
+      const box = document.getElementById('blList');
+      if (!box) return;
+      const q = (document.getElementById('blSearch') ? document.getElementById('blSearch').value : '').trim().toLowerCase();
+      const base = getYearItems().filter((it) => {
+        if (_bandLinkScope === 'ACTIVE') return it.status === '촬영예정' || it.status === '편집중' || it.status === '검수중';
+        return true;
+      });
+      const filtered = base.filter((it) => {
+        if (!q) return true;
+        const hay = `${it.biz} ${it.topic} ${it.subtopic} ${it.episode} ${it.owner} ${it.status}`.toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      const rank = { '편집중': 0, '촬영예정': 1, '검수중': 2, '개발완료': 3, '탑재완료': 4 };
+      filtered.sort((a, b) => {
+        const ra = rank[a.status] !== undefined ? rank[a.status] : 9;
+        const rb = rank[b.status] !== undefined ? rank[b.status] : 9;
+        if (ra !== rb) return ra - rb;
+        return b.rowNum - a.rowNum;
+      });
+      if (!filtered.length) {
+        box.innerHTML = `<div style="text-align:center;padding:34px 16px;color:var(--muted);font-size:13px;">${_bandLinkScope === 'ACTIVE' ? '진행중(촬영예정·편집중·검수중) 항목이 없습니다. 상단 "전체"를 누르거나 아래 "새 콘텐츠 등록"을 이용해 주세요.' : '검색 결과가 없습니다.'}</div>`;
+        return;
+      }
+      box.innerHTML = filtered.slice(0, 80).map((it) => {
+        const bm = getBizBadgeMeta(it.biz);
+        const sm = getStatusMeta(it.status);
+        const title = it.subtopic
+          ? `${it.topic} — ${it.episode && it.episode !== '0' ? it.episode + '차시 · ' : ''}${it.subtopic}`
+          : it.topic;
+        const dt = it.shootDate ? fmtDate(it.shootDate) : (it.uploadDate ? fmtDate(it.uploadDate) : '-');
+        return `
+          <div class="bl-row" onclick="confirmBandLink(${it.rowNum})">
+            <div class="bl-row-main">
+              <div class="bl-row-top">
+                <span class="biz-inline-badge ${bm.cls}" style="pointer-events:none;">${esc(bm.short)}</span>
+                <span class="status-inline s-${esc(it.status)}">${esc(sm.label)}</span>
+                <div class="bl-row-title" title="${esc(title)}">${esc(title)}</div>
+              </div>
+              <div class="bl-row-sub">
+                <span>담당: ${esc(it.owner || '미지정')}</span>
+                <span>일정: ${dt}</span>
+                ${it.bandUrl ? '<span style="color:#059669;font-weight:700;">BAND 연결됨</span>' : ''}
+              </div>
+            </div>
+            <button type="button" class="act-btn finish" onclick="event.stopPropagation();confirmBandLink(${it.rowNum})">연결 →</button>
+          </div>`;
+      }).join('');
+    }
+    function confirmBandLink(masterRowNum) {
+      const inboxRowNum = _bandLinkInboxRowNum;
+      if (!inboxRowNum || !masterRowNum) return;
+      const inItem = APP.inbox.find((x) => x.rowNum === inboxRowNum);
+      if (!IS_GAS) {
+        const target = APP.items.find((x) => x.rowNum === masterRowNum);
+        if (target && inItem) {
+          if (target.status === '촬영예정' || target.status === '편집중' || !target.status) target.status = '검수중';
+          if (inItem.owner && !target.owner) target.owner = inItem.owner;
+          if (inItem.link) target.bandUrl = inItem.link;
+          if (inItem.thumbUrl) target.thumbUrl = inItem.thumbUrl;
+          inItem.status = '반영완료';
+        }
+        closeBandLinkModal();
+        renderAll();
+        toast('기존 콘텐츠에 검수중(90%) 및 BAND 링크를 연결했습니다.');
+        return;
+      }
+      showLoading('기존 콘텐츠에 연결 중...');
+      google.script.run
+        .withSuccessHandler((res) => {
+          closeBandLinkModal();
+          applyData(res.data, false);
+          hideLoading();
+          toast('기존 콘텐츠에 검수중(90%) 및 BAND 링크를 연결했습니다.');
+        })
+        .withFailureHandler((e) => { hideLoading(); handleGasError(e); })
+        .apiLinkBandToMaster(inboxRowNum, masterRowNum, AUTH_TOKEN);
+    }
+    function openModalFromBandInbox(inboxRowNum) {
+      const item = APP.inbox.find((x) => x.rowNum === inboxRowNum);
+      if (!item) return;
+      openModal();
+      document.getElementById('modalTitle').textContent = '밴드 검수 콘텐츠 등록';
+      document.getElementById('m_inboxRowNum').value = String(inboxRowNum);
+      const bizCand = item.biz && ACTIVE_BIZ_LIST.indexOf(item.biz) !== -1 ? item.biz : mBiz;
+      mBiz = bizCand;
+      if (item.owner && OWNERS.indexOf(item.owner) !== -1) mOwner = item.owner;
+      mStatus = '검수중';
+      mMedia = {};
+      MEDIA_KEYS.forEach((k) => { mMedia[k] = false; });
+      document.getElementById('m_title').value = item.topic || item.rawTitle || '';
+      document.getElementById('m_subtopic').value = item.subtopic || '';
+      document.getElementById('m_episode').value = item.episode || '';
+      document.getElementById('m_shootDate').value = item.date || localTodayIso();
+      document.getElementById('m_mainDate').value = '';
+      document.getElementById('m_bandUrl').value = item.link || '';
+      document.getElementById('m_thumbUrl').value = item.thumbUrl || '';
+      document.getElementById('m_note').value = '밴드 검수 연동';
+      if (PRESETS[mBiz] && PRESETS[mBiz].org) document.getElementById('m_org').value = PRESETS[mBiz].org;
+      _modalSubjectManual = false;
+      mSubject = detectAutoSubject(document.getElementById('m_org').value, mBiz);
+      renderModalChips();
+      updateModalSchemaUI();
+    }
     function dismissInbox(rowNum) {
       if (!IS_GAS) { const it = APP.inbox.find((x) => x.rowNum === rowNum); if (it) it.status = '제외'; renderAll(); toast('제외했습니다.'); return; }
       showLoading('처리 중...');
@@ -7250,9 +7852,9 @@
       }
       const m = APP.collectMeta;
       if (m && m.lastAtStr) {
-        el.textContent = `담당자 클릭 시 즉시 반영 · 최근 수집 ${m.lastAtStr} (${m.cooldownMin || 60}분 주기 자동수집)`;
+        el.textContent = `업로드는 담당자 클릭 · 밴드 검수는 기존 연결 또는 새 등록으로 반영 · 최근 수집 ${m.lastAtStr} (${m.cooldownMin || 60}분 주기)`;
       } else {
-        el.textContent = '담당자를 클릭하면 마스터 DB에 바로 반영됩니다 (1시간 주기 자동수집)';
+        el.textContent = '업로드는 담당자 클릭, 밴드 검수는 기존 콘텐츠 연결 또는 새 콘텐츠 등록으로 반영됩니다 (1시간 주기 자동수집)';
       }
     }
     function formatCollectResultToast(res, isAuto) {
@@ -7772,7 +8374,8 @@
       _modalRefOpen = false;
       const nextSchema = getBizSchema(b);
       if (!document.getElementById('m_rowNum').value) {
-        if (prevSchema.template !== nextSchema.template) {
+        const fromInbox = Boolean(document.getElementById('m_inboxRowNum') && document.getElementById('m_inboxRowNum').value);
+        if (prevSchema.template !== nextSchema.template && (!fromInbox || nextSchema.template === 'school_inst')) {
           document.getElementById('m_title').value = '';
           const sch = document.getElementById('m_school');
           const inst = document.getElementById('m_inst');
@@ -7850,6 +8453,8 @@
       const it = rowNum ? APP.items.find((x) => x.rowNum === rowNum) : null;
       document.getElementById('modalTitle').textContent = it ? '콘텐츠 수정' : '새 콘텐츠 등록';
       document.getElementById('m_rowNum').value = it ? rowNum : '';
+      document.getElementById('m_inboxRowNum').value = '';
+      document.getElementById('m_thumbUrl').value = it ? (it.thumbUrl || '') : '';
       document.getElementById('btnDel').style.display = it ? 'inline-flex' : 'none';
       document.getElementById('advBody').classList.remove('open');
       document.getElementById('advArrow').textContent = '▾';
@@ -7924,6 +8529,8 @@
     }
     function resetModalForNextEntry() {
       document.getElementById('m_rowNum').value = '';
+      document.getElementById('m_inboxRowNum').value = '';
+      document.getElementById('m_thumbUrl').value = '';
       document.getElementById('m_subtopic').value = '';
       document.getElementById('m_ytUrl').value = '';
       document.getElementById('m_webUrl').value = '';
@@ -7966,6 +8573,7 @@
         ytUrl: document.getElementById('m_ytUrl').value.trim(),
         webUrl: document.getElementById('m_webUrl').value.trim(),
         bandUrl: document.getElementById('m_bandUrl').value.trim(),
+        thumbUrl: (document.getElementById('m_thumbUrl') && document.getElementById('m_thumbUrl').value.trim()) || '',
         note: document.getElementById('m_note').value.trim(),
       };
 
@@ -8023,13 +8631,15 @@
         document.getElementById('m_subtopic').value.trim(),
         document.getElementById('m_episode').value.trim()
       );
+      const srcInboxRowNum = Number((document.getElementById('m_inboxRowNum') && document.getElementById('m_inboxRowNum').value) || 0);
       saveItemPayload({
         ...base,
         rowNum: rowNum ? Number(rowNum) : null,
+        sourceInboxRowNum: srcInboxRowNum || undefined,
         topic: topicVal,
         subtopic: spSingle.subtopic,
         episode: spSingle.episode,
-      }, rowNum ? '수정했습니다.' : '등록했습니다.', keepOpen);
+      }, rowNum ? '수정했습니다.' : (srcInboxRowNum ? '검수중(90%) 콘텐츠로 등록했습니다.' : '등록했습니다.'), keepOpen);
     }
     function saveItemPayload(payload, okMsg, keepOpen) {
       if (!IS_GAS) {
@@ -8038,6 +8648,10 @@
         const quarter = payload.uploadDate ? Math.ceil(Number(payload.uploadDate.slice(5, 7)) / 3) + '/4' : '';
         if (payload.rowNum) { const i = APP.items.findIndex((x) => x.rowNum === payload.rowNum); if (i !== -1) APP.items[i] = { ...APP.items[i], ...payload, regCount, year, quarter }; }
         else APP.items.push({ ...payload, rowNum: 9000 + APP.items.length, regCount, year, quarter });
+        if (payload.sourceInboxRowNum) {
+          const inb = APP.inbox.find((x) => x.rowNum === payload.sourceInboxRowNum);
+          if (inb) inb.status = '반영완료';
+        }
         if (keepOpen) { renderAll(); resetModalForNextEntry(); toast(okMsg + ' 다음 항목을 입력해 주세요.'); }
         else { closeModal(); renderAll(); toast(okMsg); }
         return;
@@ -9548,7 +10162,7 @@
     const QR_CDN_URL = HTTPS_PREFIX + 'cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
     const QR_SHORTENER_URL = HTTPS_PREFIX + 'www.jbe.go.kr/i813nrHg';
 
-    const AI_STUDIO_ITEMS = [
+    const DEFAULT_AI_STUDIO_ITEMS = [
       { name: 'Gemini', desc: '기획 · 스크립트 AI', url: 'https://gemini.google.com/', iconUrl: 'https://gemini.google.com/', color: '#4285F4', init: 'G' },
       { name: 'NotebookLM', desc: '문서 · 리서치 요약', url: 'https://notebooklm.google.com/', iconUrl: 'https://notebooklm.google.com/', color: '#1E293B', init: 'N' },
       { name: 'Google Flow', desc: 'AI 영상 클립 생성', url: 'https://labs.google/fx/ko/tools/flow', iconUrl: 'https://labs.google/', color: '#2563EB', init: 'F' },
@@ -9560,16 +10174,59 @@
       { name: '미리캔버스', desc: '섬네일 · 카드 디자인', url: 'https://www.miricanvas.com/ko', iconUrl: 'https://www.miricanvas.com/', color: '#00C4CC', init: '미' },
       { name: '맞춤법 전문가', desc: '대본 교정 Gemini Gems', url: 'https://gemini.google.com/gem/1rX7mOmpMMwGVCxd0z1MqknHcdc_MXtTB?usp=sharing', iconUrl: 'https://gemini.google.com/', color: '#059669', init: '맞' },
     ];
+    const AI_TOOL_COLORS = ['#2563EB', '#7C3AED', '#059669', '#D97757', '#0F172A', '#EA580C', '#00C4CC', '#6366F1', '#DB2777', '#0D9488'];
+    let AI_STUDIO_ITEMS = DEFAULT_AI_STUDIO_ITEMS.map((x) => ({ ...x }));
+    let _aiToolsDraft = [];
+    let _aiDragIdx = -1;
 
-    function renderDashAiRail() {
+    function hasHttpScheme(s) {
+      const low = String(s || '').toLowerCase();
+      return low.indexOf('http:' + '/' + '/') === 0 || low.indexOf(HTTPS_PREFIX) === 0;
+    }
+    function extractOriginSafe(s) {
+      try {
+        const u = new URL(s);
+        return u.origin + '/';
+      } catch (e) {
+        return s;
+      }
+    }
+    function normalizeAiToolClient(raw, idx) {
+      if (!raw || typeof raw !== 'object') return null;
+      const name = String(raw.name || '').trim().slice(0, 40);
+      let url = String(raw.url || '').trim();
+      if (!name || !url) return null;
+      if (!hasHttpScheme(url)) url = HTTPS_PREFIX + url;
+      const desc = String(raw.desc || '').trim().slice(0, 60);
+      let iconUrl = String(raw.iconUrl || '').trim();
+      if (!iconUrl || !hasHttpScheme(iconUrl)) {
+        iconUrl = extractOriginSafe(url);
+      }
+      const color = /^#[0-9a-fA-F]{3,8}$/.test(String(raw.color || '').trim())
+        ? String(raw.color).trim()
+        : AI_TOOL_COLORS[(idx || 0) % AI_TOOL_COLORS.length];
+      const init = (String(raw.init || '').trim() || name.charAt(0) || 'A').slice(0, 2);
+      return { name, desc, url, iconUrl, color, init };
+    }
+
+    function applyAiToolsConfig(list) {
+      if (Array.isArray(list) && list.length > 0) {
+        const clean = list.map((x, i) => normalizeAiToolClient(x, i)).filter(Boolean);
+        if (clean.length > 0) AI_STUDIO_ITEMS = clean;
+      }
+      renderDashAiRail(true);
+    }
+
+    function renderDashAiRail(force) {
       const list = document.getElementById('dashAiRailList');
-      if (!list || list.dataset.ready === '1') return;
+      if (!list || (!force && list.dataset.ready === '1')) return;
       const cnt = document.getElementById('dashAiRailCnt');
       if (cnt) cnt.textContent = String(AI_STUDIO_ITEMS.length);
       list.innerHTML = AI_STUDIO_ITEMS.map((x) => {
         const logoSrc = FAVICON_API + encodeURIComponent(x.iconUrl || x.url);
+        const tip = x.desc ? `${x.name} — ${x.desc}` : x.name;
         return `
-          <a class="ai-rail-item" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" title="${esc(x.name + ' - ' + x.desc)}">
+          <a class="ai-rail-item" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" title="${esc(tip)}">
             <span class="ai-rail-ico">
               <img src="${esc(logoSrc)}" alt="${esc(x.name)}" loading="lazy" onerror="this.parentElement.classList.add('is-fb')">
               <span class="ai-rail-ico-fb" style="background:${esc(x.color)};">${esc(x.init)}</span>
@@ -9582,6 +10239,161 @@
           </a>`;
       }).join('');
       list.dataset.ready = '1';
+    }
+
+    function openAiToolsModal() {
+      _aiToolsDraft = AI_STUDIO_ITEMS.map((x) => ({ ...x }));
+      const nn = document.getElementById('aitNewName'); if (nn) nn.value = '';
+      const nd = document.getElementById('aitNewDesc'); if (nd) nd.value = '';
+      const nu = document.getElementById('aitNewUrl'); if (nu) nu.value = '';
+      renderAiToolsEditor();
+      document.getElementById('aiToolsModalBg').classList.add('open');
+    }
+    function closeAiToolsModal() {
+      document.getElementById('aiToolsModalBg').classList.remove('open');
+    }
+    function syncAiDraftFromDom() {
+      const box = document.getElementById('aiToolsEditorList');
+      if (!box) return;
+      const rows = box.querySelectorAll('.ait-row');
+      rows.forEach((row, idx) => {
+        if (!_aiToolsDraft[idx]) return;
+        const nEl = row.querySelector('[data-f="name"]');
+        const dEl = row.querySelector('[data-f="desc"]');
+        const uEl = row.querySelector('[data-f="url"]');
+        if (nEl) _aiToolsDraft[idx].name = nEl.value;
+        if (dEl) _aiToolsDraft[idx].desc = dEl.value;
+        if (uEl) {
+          const prevUrl = _aiToolsDraft[idx].url;
+          _aiToolsDraft[idx].url = uEl.value;
+          if (uEl.value !== prevUrl) _aiToolsDraft[idx].iconUrl = '';
+        }
+      });
+    }
+    function renderAiToolsEditor() {
+      const box = document.getElementById('aiToolsEditorList');
+      if (!box) return;
+      if (!_aiToolsDraft.length) {
+        box.innerHTML = '<div style="text-align:center;padding:28px;color:var(--muted);font-size:13px;">등록된 AI 도구가 없습니다. 아래에서 새 도구를 추가해 주세요.</div>';
+        return;
+      }
+      box.innerHTML = _aiToolsDraft.map((x, idx) => {
+        const norm = normalizeAiToolClient(x, idx) || x;
+        const logoSrc = FAVICON_API + encodeURIComponent(norm.iconUrl || norm.url || (HTTPS_PREFIX + 'google.com/'));
+        return `
+          <div class="ait-row" draggable="true" data-idx="${idx}"
+               ondragstart="onAiDragStart(event, ${idx})" ondragover="onAiDragOver(event)"
+               ondragleave="onAiDragLeave(event)" ondrop="onAiDrop(event, ${idx})" ondragend="onAiDragEnd(event)">
+            <span class="ait-drag" title="드래그해 순서 변경">⋮⋮</span>
+            <span class="ait-ico">
+              <img src="${esc(logoSrc)}" alt="" loading="lazy" onerror="this.parentElement.classList.add('is-fb')">
+              <span class="ait-ico-fb" style="background:${esc(norm.color || '#2563EB')};">${esc(norm.init || 'A')}</span>
+            </span>
+            <input type="text" data-f="name" value="${esc(x.name || '')}" placeholder="도구 이름" onchange="syncAiDraftFromDom()">
+            <input type="text" data-f="desc" value="${esc(x.desc || '')}" placeholder="짧은 설명" onchange="syncAiDraftFromDom()">
+            <input type="url" data-f="url" value="${esc(x.url || '')}" placeholder="접속 URL 입력" onchange="syncAiDraftFromDom()">
+            <div class="ait-acts">
+              <button type="button" class="ait-ord-btn" title="위로 이동" ${idx === 0 ? 'disabled' : ''} onclick="moveAiToolRow(${idx}, -1)">▲</button>
+              <button type="button" class="ait-ord-btn" title="아래로 이동" ${idx === _aiToolsDraft.length - 1 ? 'disabled' : ''} onclick="moveAiToolRow(${idx}, 1)">▼</button>
+              <button type="button" class="ait-del-btn" title="삭제" onclick="removeAiToolRow(${idx})">✕</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function moveAiToolRow(idx, delta) {
+      syncAiDraftFromDom();
+      const to = idx + delta;
+      if (to < 0 || to >= _aiToolsDraft.length) return;
+      const moved = _aiToolsDraft.splice(idx, 1)[0];
+      _aiToolsDraft.splice(to, 0, moved);
+      renderAiToolsEditor();
+    }
+    function removeAiToolRow(idx) {
+      syncAiDraftFromDom();
+      _aiToolsDraft.splice(idx, 1);
+      renderAiToolsEditor();
+    }
+    function onAiDragStart(ev, idx) {
+      syncAiDraftFromDom();
+      _aiDragIdx = idx;
+      if (ev && ev.currentTarget) ev.currentTarget.classList.add('dragging');
+      if (ev && ev.dataTransfer) ev.dataTransfer.effectAllowed = 'move';
+    }
+    function onAiDragOver(ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      if (ev && ev.currentTarget) ev.currentTarget.classList.add('drag-over');
+    }
+    function onAiDragLeave(ev) {
+      if (ev && ev.currentTarget) ev.currentTarget.classList.remove('drag-over');
+    }
+    function onAiDrop(ev, targetIdx) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      if (ev && ev.currentTarget) ev.currentTarget.classList.remove('drag-over');
+      if (_aiDragIdx < 0 || _aiDragIdx === targetIdx) return;
+      const moved = _aiToolsDraft.splice(_aiDragIdx, 1)[0];
+      _aiToolsDraft.splice(targetIdx, 0, moved);
+      _aiDragIdx = -1;
+      renderAiToolsEditor();
+    }
+    function onAiDragEnd(ev) {
+      _aiDragIdx = -1;
+      if (ev && ev.currentTarget) ev.currentTarget.classList.remove('dragging');
+      document.querySelectorAll('#aiToolsEditorList .ait-row').forEach((r) => r.classList.remove('drag-over', 'dragging'));
+    }
+    function addAiToolFromForm() {
+      syncAiDraftFromDom();
+      const name = (document.getElementById('aitNewName').value || '').trim();
+      const desc = (document.getElementById('aitNewDesc').value || '').trim();
+      const url = (document.getElementById('aitNewUrl').value || '').trim();
+      if (!name || !url) {
+        toast('도구 이름과 URL을 모두 입력해 주세요.');
+        return;
+      }
+      const norm = normalizeAiToolClient({ name, desc, url }, _aiToolsDraft.length);
+      if (!norm) { toast('올바른 URL 형식으로 입력해 주세요.'); return; }
+      _aiToolsDraft.push(norm);
+      document.getElementById('aitNewName').value = '';
+      document.getElementById('aitNewDesc').value = '';
+      document.getElementById('aitNewUrl').value = '';
+      renderAiToolsEditor();
+      const box = document.getElementById('aiToolsEditorList');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+    function resetAiToolsDefault() {
+      _aiToolsDraft = DEFAULT_AI_STUDIO_ITEMS.map((x) => ({ ...x }));
+      renderAiToolsEditor();
+      toast('기본 AI 도구 목록으로 되돌렸습니다. 저장을 눌러 반영해 주세요.');
+    }
+    function saveAiToolsModal() {
+      syncAiDraftFromDom();
+      const cleaned = _aiToolsDraft.map((x, i) => normalizeAiToolClient(x, i)).filter(Boolean);
+      if (!cleaned.length) {
+        toast('최소 1개 이상의 AI 제작 도구를 등록해 주세요.');
+        return;
+      }
+      if (!IS_GAS) {
+        APP.aiTools = cleaned;
+        applyAiToolsConfig(cleaned);
+        closeAiToolsModal();
+        toast('AI 제작 도구 목록을 저장했습니다.');
+        return;
+      }
+      showLoading('AI 제작 도구 저장 중...');
+      google.script.run
+        .withSuccessHandler((res) => {
+          hideLoading();
+          const saved = (res && Array.isArray(res.aiTools) && res.aiTools.length) ? res.aiTools : cleaned;
+          APP.aiTools = saved;
+          applyAiToolsConfig(saved);
+          saveLocalSnapshot();
+          closeAiToolsModal();
+          toast('AI 제작 도구 목록이 저장되었습니다.');
+        })
+        .withFailureHandler((err) => {
+          hideLoading();
+          handleGasError(err);
+        })
+        .apiSaveAiToolsConfig({ tools: cleaned }, AUTH_TOKEN);
     }
 
     /* ==================== CUTE LUNCH TICKET & MONTHLY MEAL MODAL ==================== */
