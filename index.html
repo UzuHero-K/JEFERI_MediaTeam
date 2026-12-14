@@ -1266,6 +1266,11 @@
       text-decoration: none; margin-right: 4px; background: var(--surface-sub); color: var(--text-sub); border: 1px solid var(--border);
     }
     .link-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .link-chip.band {
+      background: #ecfdf3; color: #059669; border-color: #a7f3d0;
+    }
+    .link-chip.band:hover { background: #00c73c; color: #fff; border-color: #00c73c; }
+    .cat-band { background: #ecfdf3; color: #059669; border: 1px solid #a7f3d0; }
 
     .act-btn {
       padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
@@ -3660,7 +3665,7 @@
           </div>
 
           <div class="adv-btn" onclick="toggleAdv()">
-            <span id="advSummary">링크 · 비고 추가 (유튜브 URL · 홈페이지 URL · 비고)</span>
+            <span id="advSummary">링크 · 비고 추가 (유튜브 · 홈페이지 · 밴드 URL · 비고)</span>
             <span id="advArrow">▾</span>
           </div>
           <div id="advBody" class="adv-body">
@@ -3668,7 +3673,10 @@
               <div><span class="f-label">유튜브 URL</span><input type="url" id="m_ytUrl" placeholder="https://youtu.be/..." style="width:100%;"></div>
               <div><span class="f-label">홈페이지 URL</span><input type="url" id="m_webUrl" placeholder="https://www.jbedu.kr/..." style="width:100%;"></div>
             </div>
-            <div><span class="f-label">비고</span><input type="text" id="m_note" placeholder="특이사항이나 메모를 입력하세요" style="width:100%;"></div>
+            <div class="row2">
+              <div><span class="f-label">밴드 검수 URL</span><input type="url" id="m_bandUrl" placeholder="https://band.us/band/..." style="width:100%;"></div>
+              <div><span class="f-label">비고</span><input type="text" id="m_note" placeholder="특이사항이나 메모를 입력하세요" style="width:100%;"></div>
+            </div>
           </div>
         </div>
         <div class="modal-foot">
@@ -5638,8 +5646,12 @@
         });
       }
       APP.inbox.filter((x) => x.status === '신규' || x.status === '반영대기').forEach((x) => {
+        const isBand = String(x.source || '').indexOf('밴드') !== -1;
         const isUpd = x.matchInfo.indexOf('⚠️') === 0;
-        list.push({ kind: 'INBOX', tag: isUpd ? '예정 할 일 업로드됨' : '신규 업로드', title: x.rawTitle, sub: `${x.source} · ${x.date} · ${x.biz}`, link: x.link, inbox: x });
+        const tag = isBand ? '밴드 검수' : (isUpd ? '예정 할 일 업로드됨' : '신규 업로드');
+        const subParts = [x.source, x.date, x.biz];
+        if (isBand && x.owner) subParts.push(`작성자 ${x.owner}`);
+        list.push({ kind: 'INBOX', isBand, tag, title: x.rawTitle, sub: subParts.filter(Boolean).join(' · '), link: x.link, inbox: x });
       });
       return list;
     }
@@ -6790,7 +6802,7 @@
               <th style="width:146px;">진행 상태</th>
               <th>콘텐츠</th>
               <th style="width:144px;">탑재 매체</th>
-              <th style="width:72px;">링크</th>
+              <th style="width:104px;">링크</th>
               <th style="width:94px;text-align:right;">다음 단계</th>
             </tr>
           </thead>
@@ -6836,9 +6848,10 @@
                   </td>
                   <td class="cell-muted" title="${esc(mText)}">${esc(mText)}</td>
                   <td style="white-space:nowrap;">
-                    ${it.ytUrl ? `<a class="link-chip" href="${esc(it.ytUrl)}" target="_blank" onclick="event.stopPropagation()">YT</a>` : ''}
-                    ${it.webUrl ? `<a class="link-chip" href="${esc(it.webUrl)}" target="_blank" onclick="event.stopPropagation()">웹</a>` : ''}
-                    ${!it.ytUrl && !it.webUrl ? '<span class="cell-muted">-</span>' : ''}
+                    ${it.ytUrl ? `<a class="link-chip" href="${esc(it.ytUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">YT</a>` : ''}
+                    ${it.webUrl ? `<a class="link-chip" href="${esc(it.webUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">웹</a>` : ''}
+                    ${it.bandUrl ? `<a class="link-chip band" href="${esc(it.bandUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="네이버 밴드 검수 글 열기">BAND</a>` : ''}
+                    ${!it.ytUrl && !it.webUrl && !it.bandUrl ? '<span class="cell-muted">-</span>' : ''}
                   </td>
                   <td style="text-align:right;">
                     ${next ? `<button class="act-btn ${next === '탑재완료' ? 'finish' : ''}" onclick="event.stopPropagation(); advanceStep(${it.rowNum})">${esc(nextLbl)}</button>` : '<span class="cell-muted" style="color:var(--success);font-weight:700;">완료</span>'}
@@ -7157,18 +7170,23 @@
       document.getElementById('queueCard').innerHTML = list.map((t) => {
         if (t.kind === 'INBOX') {
           const x = t.inbox;
+          const isBand = Boolean(t.isBand || String(x.source || '').indexOf('밴드') !== -1);
+          const tagCls = isBand ? 'cat-band' : (t.tag.indexOf('예정') !== -1 ? 'cat-leave' : 'cat-shoot');
           return `
             <div class="queue-row">
               <div>
                 <div class="queue-meta">
-                  <span class="cat-tag ${t.tag.indexOf('예정') !== -1 ? 'cat-leave' : 'cat-shoot'}">${esc(t.tag)}</span>
+                  <span class="cat-tag ${tagCls}">${esc(t.tag)}</span>
                   <span>${esc(t.sub)}</span>
-                  ${t.link ? `<a href="${esc(t.link)}" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">원문 ↗</a>` : ''}
+                  ${t.link ? `<a href="${esc(t.link)}" target="_blank" rel="noopener noreferrer" style="color:${isBand ? '#059669' : 'var(--accent)'};text-decoration:none;font-weight:700;">${isBand ? 'BAND ↗' : '원문 ↗'}</a>` : ''}
                 </div>
                 <div class="queue-title">${esc(t.title)}</div>
               </div>
               <div class="queue-btns">
-                ${OWNERS.map((o) => `<button class="act-btn" onclick="quickApproveInbox(${x.rowNum}, '${o}')">${o}</button>`).join('')}
+                ${OWNERS.map((o) => {
+                  const isRec = isBand && x.owner && x.owner === o;
+                  return `<button class="act-btn ${isRec ? 'finish' : ''}" title="${isBand ? `${o} 담당 · 검수중(90%)으로 등록` : `${o} 담당으로 반영`}" onclick="quickApproveInbox(${x.rowNum}, '${o}')">${o}${isRec ? ' ✓' : ''}</button>`;
+                }).join('')}
                 <button class="btn btn-xs btn-ghost" onclick="dismissInbox(${x.rowNum})">제외</button>
               </div>
             </div>`;
@@ -7195,22 +7213,26 @@
     function quickApproveInbox(rowNum, owner) {
       const item = APP.inbox.find((x) => x.rowNum === rowNum);
       if (!item) return;
+      const isBand = String(item.source || '').indexOf('밴드') !== -1;
       if (!IS_GAS) {
         item.status = '반영완료'; item.owner = owner;
         const toks = (item.mediaPreset || '').split(/[+,/\s]+/).filter(Boolean);
-        const media = {}; MEDIA_KEYS.forEach((k) => { media[k] = toks.indexOf(k) !== -1; });
+        const media = {}; MEDIA_KEYS.forEach((k) => { media[k] = !isBand && toks.indexOf(k) !== -1; });
         APP.items.push({
           rowNum: 9000 + APP.items.length, year: Number((item.date || '2026').slice(0, 4)) || 2026,
-          status: '탑재완료', biz: item.biz || '우리원', topic: item.topic || item.rawTitle, subtopic: item.subtopic || '', episode: item.episode || '',
-          owner, shootDate: '', uploadDate: item.date || localTodayIso(),
+          status: isBand ? '검수중' : '탑재완료', biz: item.biz || (isBand ? '교육영상자료개발' : '우리원'), topic: item.topic || item.rawTitle, subtopic: item.subtopic || '', episode: item.episode || '',
+          owner, shootDate: isBand ? (item.date || localTodayIso()) : '', uploadDate: isBand ? '' : (item.date || localTodayIso()),
           quarter: item.date ? Math.ceil(Number(item.date.slice(5, 7)) / 3) + '/4' : '',
           org: item.org || '', count: 1, media, regCount: MEDIA_KEYS.filter((k) => media[k]).length,
-          ytUrl: item.source.indexOf('유튜브') !== -1 ? item.link : '', webUrl: item.source.indexOf('유튜브') === -1 ? item.link : '', note: '자동수집',
+          ytUrl: !isBand && item.source.indexOf('유튜브') !== -1 ? item.link : '',
+          webUrl: !isBand && item.source.indexOf('유튜브') === -1 ? item.link : '',
+          bandUrl: isBand ? item.link : '',
+          note: isBand ? '밴드 검수 연동' : '자동수집',
         });
-        renderAll(); toast(`${owner} 담당으로 반영했습니다.`); return;
+        renderAll(); toast(isBand ? `${owner} 담당 · 검수중(90%)으로 등록했습니다.` : `${owner} 담당으로 반영했습니다.`); return;
       }
-      showLoading('반영 중...');
-      google.script.run.withSuccessHandler((res) => { applyData(res.data); hideLoading(); toast('반영 완료!'); }).withFailureHandler((e) => { hideLoading(); handleGasError(e); }).apiApproveInboxItem({ ...item, owner }, AUTH_TOKEN);
+      showLoading(isBand ? '검수중으로 반영 중...' : '반영 중...');
+      google.script.run.withSuccessHandler((res) => { applyData(res.data); hideLoading(); toast(isBand ? '검수중(90%)으로 반영 완료!' : '반영 완료!'); }).withFailureHandler((e) => { hideLoading(); handleGasError(e); }).apiApproveInboxItem({ ...item, owner }, AUTH_TOKEN);
     }
     function dismissInbox(rowNum) {
       if (!IS_GAS) { const it = APP.inbox.find((x) => x.rowNum === rowNum); if (it) it.status = '제외'; renderAll(); toast('제외했습니다.'); return; }
@@ -7223,7 +7245,7 @@
       const el = document.getElementById('queueCollectHint');
       if (!el) return;
       if (bgAutoCollecting) {
-        el.textContent = '유튜브 · 포털 신규 업로드 자동 확인 중...';
+        el.textContent = '유튜브 · 포털 · 네이버 밴드 자동 확인 중...';
         return;
       }
       const m = APP.collectMeta;
@@ -7274,7 +7296,7 @@
     }
     function runCollectNow() {
       if (!IS_GAS) { toast('미리보기 모드입니다. 시트 웹앱 배포 후 실시간 수집됩니다.'); return; }
-      showLoading('유튜브 · 홈페이지 수집 중...');
+      showLoading('유튜브 · 홈페이지 · 네이버 밴드 동기화 중...');
       google.script.run
         .withSuccessHandler((res) => {
           if (res && res.collectMeta) APP.collectMeta = res.collectMeta;
@@ -7400,11 +7422,12 @@
       const hasExtra = Boolean(
         (document.getElementById('m_ytUrl') && document.getElementById('m_ytUrl').value.trim()) ||
         (document.getElementById('m_webUrl') && document.getElementById('m_webUrl').value.trim()) ||
+        (document.getElementById('m_bandUrl') && document.getElementById('m_bandUrl').value.trim()) ||
         (document.getElementById('m_note') && document.getElementById('m_note').value.trim())
       );
       document.getElementById('advSummary').textContent = hasExtra
         ? '링크 · 비고 (입력됨 — 클릭해 확인/수정)'
-        : '링크 · 비고 추가 (유튜브 URL · 홈페이지 URL · 비고)';
+        : '링크 · 비고 추가 (유튜브 · 홈페이지 · 밴드 URL · 비고)';
       renderModalSubjectUI();
     }
     function setModalMode(mode) {
@@ -7851,6 +7874,7 @@
         document.getElementById('m_org').value = it.org || '';
         document.getElementById('m_ytUrl').value = it.ytUrl || '';
         document.getElementById('m_webUrl').value = it.webUrl || '';
+        document.getElementById('m_bandUrl').value = it.bandUrl || '';
         document.getElementById('m_note').value = it.note || '';
         const autoSubj = detectAutoSubject(it.org || '', it.biz);
         if (it.subject === '내부' || it.subject === '외부') {
@@ -7903,6 +7927,7 @@
       document.getElementById('m_subtopic').value = '';
       document.getElementById('m_ytUrl').value = '';
       document.getElementById('m_webUrl').value = '';
+      document.getElementById('m_bandUrl').value = '';
       document.getElementById('m_note').value = '';
       const schema = getBizSchema(mBiz);
       if (schema.template === 'school_inst') {
@@ -7940,6 +7965,7 @@
         media: { ...mMedia },
         ytUrl: document.getElementById('m_ytUrl').value.trim(),
         webUrl: document.getElementById('m_webUrl').value.trim(),
+        bandUrl: document.getElementById('m_bandUrl').value.trim(),
         note: document.getElementById('m_note').value.trim(),
       };
 
