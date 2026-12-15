@@ -4017,7 +4017,88 @@
         position: sticky; top: 0; z-index: 3; background: var(--surface-sub);
         box-shadow: inset 0 -1px 0 var(--border);
       }
+      #bizToolbarRow.is-split-aligned {
+        display: grid;
+        grid-template-columns: var(--biz-rail-w, 380px) minmax(0, 1fr);
+        gap: 16px;
+        align-items: center;
+      }
+      #bizToolbarRow.is-split-aligned #bizTabSeg {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+      }
+      #bizToolbarRow.is-split-aligned #bizTabSeg button {
+        width: 100%; justify-content: center; padding-left: 6px; padding-right: 6px;
+      }
     }
+    .biz-tb-right {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; min-width: 0; flex: 1; flex-wrap: wrap;
+    }
+    .biz-tb-filters {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0;
+    }
+    .biz-tb-ctrls {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .td-media-cell { white-space: nowrap; width: 1%; }
+    .media-inline-list {
+      display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .media-inline-pill {
+      display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 5px;
+      font-size: 10.8px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+      border: 1px solid transparent; line-height: 1.35;
+    }
+    .cell-shoot {
+      font-variant-numeric: tabular-nums; font-size: 12.2px; font-weight: 600;
+      color: var(--muted); white-space: nowrap;
+    }
+    .yr-carry-badge {
+      display: inline-flex; align-items: center; padding: 1px 5px; border-radius: 5px;
+      font-size: 10px; font-weight: 800; background: #fef3c7; color: #b45309;
+      border: 1px solid #fcd34d; margin-left: 4px; vertical-align: middle;
+    }
+    .yr-prevshoot-badge {
+      display: inline-flex; align-items: center; padding: 1px 5px; border-radius: 5px;
+      font-size: 10px; font-weight: 800; background: #dbeafe; color: #1d4ed8;
+      border: 1px solid #93c5fd; margin-left: 4px; vertical-align: middle;
+    }
+    .data-tbl tbody tr:hover .cell-title {
+      color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+    }
+    /* 하이브리드 연도 걸침 감지 배너 (콘텐츠 등록·수정 모달) */
+    .yr-detect-bar {
+      display: none; margin-top: 8px; border-radius: 10px; padding: 9px 12px;
+      background: #fffbeb; border: 1.5px solid #f59e0b;
+      align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .yr-detect-bar.open { display: flex; }
+    .yr-detect-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .yr-detect-ic {
+      width: 26px; height: 26px; border-radius: 7px; background: #f59e0b; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0;
+    }
+    .yr-detect-txt { font-size: 12px; font-weight: 700; color: #78350f; line-height: 1.35; }
+    .yr-detect-txt small { display: block; font-size: 10.8px; color: #92400e; font-weight: 600; }
+    .yr-detect-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+    .yr-attr-chip {
+      border: 1.5px solid #d97706; background: #fff; color: #92400e;
+      border-radius: 8px; padding: 5px 10px; cursor: pointer; font-family: inherit;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+      transition: all .14s; text-align: left;
+    }
+    .yr-attr-chip strong { font-size: 11.8px; font-weight: 800; line-height: 1.25; }
+    .yr-attr-chip span { font-size: 10.2px; font-weight: 600; opacity: 0.85; line-height: 1.2; }
+    .yr-attr-chip:hover { background: #fef9c3; }
+    .yr-attr-chip.active-shoot { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+    .yr-attr-chip.active-upload { background: var(--accent); border-color: var(--accent); color: #fff; }
+    html[data-theme="dark"] .yr-detect-bar { background: rgba(245, 158, 11, 0.14); border-color: rgba(251, 191, 36, 0.55); }
+    html[data-theme="dark"] .yr-detect-txt, html[data-theme="dark"] .yr-detect-txt small { color: #fde68a; }
+    html[data-theme="dark"] .yr-attr-chip { background: var(--surface); border-color: rgba(251, 191, 36, 0.55); color: #fde68a; }
+    html[data-theme="dark"] .yr-attr-chip.active-shoot { background: #334155; border-color: #94a3b8; color: #fff; }
+    html[data-theme="dark"] .yr-attr-chip.active-upload { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     /* #3 확인 필요 자동연결 카드 + 휴지통 제외 버튼 */
     .queue-row.is-autolinked { background: #fbfdff; }
@@ -4598,40 +4679,43 @@
             <!-- 전체 탭 전용: 주체별 제작 건수(내부/외부) & 매체별 탑재 건수 -->
             <div id="bizAllBreakdown" class="biz-all-break" style="display:none;"></div>
 
-            <div class="toolbar-row">
-              <div class="filter-group">
-                <div class="seg" id="bizTabSeg">
-                  <button class="active" data-bt="ALL" onclick="setBizTab('ALL')">전체 (<span id="btAll">0</span>)</button>
-                  <button data-bt="TODO" onclick="setBizTab('TODO')">할 일 (<span id="btTodo">0</span>)</button>
-                  <button data-bt="DONE" onclick="setBizTab('DONE')">완료 (<span id="btDone">0</span>)</button>
-                </div>
-                <input type="search" id="fSearch" placeholder="주제, 소주제, 학교명 검색..." oninput="renderBiz()">
-                <select id="fOwner" onchange="syncMineToggle();renderBiz()">
-                  <option value="ALL">전체 담당</option>
-                </select>
-                <button type="button" id="btnMineOnly" class="btn btn-sm btn-mine-toggle" onclick="toggleMineOnly()">내 담당만</button>
+            <div class="toolbar-row" id="bizToolbarRow">
+              <div class="seg" id="bizTabSeg">
+                <button class="active" data-bt="ALL" onclick="setBizTab('ALL')">전체 (<span id="btAll">0</span>)</button>
+                <button data-bt="TODO" onclick="setBizTab('TODO')">할 일 (<span id="btTodo">0</span>)</button>
+                <button data-bt="DONE" onclick="setBizTab('DONE')">완료 (<span id="btDone">0</span>)</button>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <div class="biz-sort-ctrl" id="bizSortCtrl">
-                  <span class="biz-sort-lbl">정렬</span>
-                  <select class="biz-sort-sel" id="bizSortKeySel" onchange="setBizSortKey(this.value)">
-                    <option value="default">기본 정렬</option>
-                    <option value="date">날짜순</option>
-                    <option value="title">콘텐츠명</option>
-                    <option value="status">진행 상태순</option>
-                    <option value="owner">담당자순</option>
+              <div class="biz-tb-right">
+                <div class="biz-tb-filters">
+                  <input type="search" id="fSearch" placeholder="주제, 소주제, 학교명 검색..." oninput="renderBiz()">
+                  <select id="fOwner" onchange="syncMineToggle();renderBiz()">
+                    <option value="ALL">전체 담당</option>
                   </select>
-                  <button type="button" class="biz-sort-dir-btn" id="bizSortDirBtn" onclick="toggleBizSortDir()" title="오름차순 / 내림차순 전환">
-                    <span id="bizSortDirArrow">⇅</span>
-                    <span id="bizSortDirText">오름/내림</span>
-                  </button>
-                  <button type="button" class="biz-sort-reset-btn" id="bizSortResetBtn" style="display:none;" onclick="resetBizSort()" title="기본 정렬로 초기화">초기화</button>
+                  <button type="button" id="btnMineOnly" class="btn btn-sm btn-mine-toggle" onclick="toggleMineOnly()">내 담당만</button>
                 </div>
-                <div id="bizViewControls" style="display:flex;align-items:center;gap:8px;">
-                  <button class="btn btn-sm" id="btnExpandAll" style="display:none;" onclick="toggleExpandAll()">모두 펼치기</button>
-                  <div class="seg">
-                    <button id="vmGroup" class="active" onclick="setViewMode('group')">주제별 보기</button>
-                    <button id="vmTable" onclick="setViewMode('table')">전체 표</button>
+                <div class="biz-tb-ctrls">
+                  <div class="biz-sort-ctrl" id="bizSortCtrl">
+                    <span class="biz-sort-lbl">정렬</span>
+                    <select class="biz-sort-sel" id="bizSortKeySel" onchange="setBizSortKey(this.value)">
+                      <option value="default">기본 정렬</option>
+                      <option value="date">탑재일순</option>
+                      <option value="shootDate">촬영일순</option>
+                      <option value="title">콘텐츠명</option>
+                      <option value="status">진행 상태순</option>
+                      <option value="owner">담당자순</option>
+                    </select>
+                    <button type="button" class="biz-sort-dir-btn" id="bizSortDirBtn" onclick="toggleBizSortDir()" title="오름차순 / 내림차순 전환">
+                      <span id="bizSortDirArrow">⇅</span>
+                      <span id="bizSortDirText">오름/내림</span>
+                    </button>
+                    <button type="button" class="biz-sort-reset-btn" id="bizSortResetBtn" style="display:none;" onclick="resetBizSort()" title="기본 정렬로 초기화">초기화</button>
+                  </div>
+                  <div id="bizViewControls" style="display:flex;align-items:center;gap:8px;">
+                    <button class="btn btn-sm" id="btnExpandAll" style="display:none;" onclick="toggleExpandAll()">모두 펼치기</button>
+                    <div class="seg">
+                      <button id="vmGroup" class="active" onclick="setViewMode('group')">주제별 보기</button>
+                      <button id="vmTable" onclick="setViewMode('table')">전체 표</button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -5360,6 +5444,19 @@
                 <div id="m_mediaCol" class="h-col" style="flex:1;min-width:258px;">
                   <div class="h-lbl-row"><span class="h-lbl">탑재 매체</span></div>
                   <div class="media-grid-8" id="mediaChips"></div>
+                </div>
+              </div>
+
+              <!-- 연도 걸침 감지 시에만 자동 표시되는 하이브리드 귀속연도 선택 바 -->
+              <input type="hidden" id="m_attrYear">
+              <div id="m_yrDetectBar" class="yr-detect-bar">
+                <div class="yr-detect-l">
+                  <div class="yr-detect-ic">📅</div>
+                  <div class="yr-detect-txt" id="m_yrDetectText">연도 걸침 감지</div>
+                </div>
+                <div class="yr-detect-choices">
+                  <button type="button" class="yr-attr-chip" id="m_btnAttrShoot" onclick="selectModalAttrYear('shoot')"></button>
+                  <button type="button" class="yr-attr-chip" id="m_btnAttrUpload" onclick="selectModalAttrYear('upload')"></button>
                 </div>
               </div>
             </div>
@@ -10015,9 +10112,13 @@
       return arr.sort((a, b) => {
         let cmp = 0;
         if (bizSortKey === 'date') {
-          const da = a.uploadDate || a.shootDate || (bizSortDir === 'asc' ? '9999-99-99' : '0000-00-00');
-          const db = b.uploadDate || b.shootDate || (bizSortDir === 'asc' ? '9999-99-99' : '0000-00-00');
+          const da = a.uploadDate || (bizSortDir === 'asc' ? '9999-99-99' : '0000-00-00');
+          const db = b.uploadDate || (bizSortDir === 'asc' ? '9999-99-99' : '0000-00-00');
           cmp = da.localeCompare(db);
+        } else if (bizSortKey === 'shootDate') {
+          const sa = a.shootDate || (bizSortDir === 'asc' ? '9999-99-99' : '0000-00-00');
+          const sb = b.shootDate || (bizSortDir === 'asc' ? '9999-99-99' : '0000-00-00');
+          cmp = sa.localeCompare(sb);
         } else if (bizSortKey === 'owner') {
           cmp = String(a.owner || 'ㅎ').localeCompare(String(b.owner || 'ㅎ'), 'ko');
         } else if (bizSortKey === 'status') {
@@ -10031,6 +10132,25 @@
       });
     }
 
+    function fmtTableShortDate(iso, refYear) {
+      if (!iso) return '';
+      const s = String(iso);
+      const y = Number(s.slice(0, 4));
+      if (refYear && y && y !== Number(refYear)) {
+        return s.slice(2, 4) + '.' + s.slice(5, 7) + '.' + s.slice(8, 10);
+      }
+      return fmtDate(s);
+    }
+
+    function renderMediaInlinePills(mediaObj) {
+      const checked = MEDIA_KEYS.filter((k) => mediaObj && mediaObj[k]);
+      if (!checked.length) return '';
+      return '<div class="media-inline-list">' + checked.map((k) => {
+        const col = MEDIA_COLORS[k] || '#475569';
+        return `<span class="media-inline-pill" style="color:${col};background:${col}14;border-color:${col}33;">${esc(k)}</span>`;
+      }).join('') + '</div>';
+    }
+
     function renderTableHtml(rows, inGroup) {
       const thSort = (key, label, styleStr) => {
         const active = bizSortKey === key;
@@ -10041,21 +10161,30 @@
         <table class="data-tbl">
           <thead>
             <tr>
-              ${thSort('date', '날짜', 'width:78px;')}
-              ${thSort('owner', '담당', 'width:78px;')}
-              ${thSort('status', '진행 상태', 'width:150px;')}
+              ${thSort('date', '탑재일', 'width:86px;white-space:nowrap;')}
+              ${thSort('owner', '담당', 'width:74px;white-space:nowrap;')}
+              ${thSort('status', '진행 상태', 'width:146px;white-space:nowrap;')}
               ${thSort('title', '콘텐츠', '')}
-              <th style="width:144px;">탑재 매체</th>
-              <th style="width:104px;">링크</th>
-              <th style="width:94px;text-align:right;">다음 단계</th>
+              ${thSort('shootDate', '촬영일', 'width:82px;white-space:nowrap;')}
+              <th style="width:1%;white-space:nowrap;">탑재 매체</th>
+              <th style="width:1%;white-space:nowrap;">링크</th>
             </tr>
           </thead>
           <tbody>
             ${rows.map((it) => {
               const title = getBizDisplayTitle(it, inGroup);
-              const dt = it.uploadDate ? fmtDate(it.uploadDate) : it.shootDate ? fmtDate(it.shootDate) : '-';
-              const mText = MEDIA_KEYS.filter((k) => it.media[k]).join(' · ') || '-';
-              const next = NEXT_STEP[it.status];
+              const itemYr = Number(it.year) || 0;
+              const upYr = it.uploadDate ? Number(String(it.uploadDate).slice(0, 4)) : 0;
+              const shYr = it.shootDate ? Number(String(it.shootDate).slice(0, 4)) : 0;
+              const isCarryOver = Boolean(upYr && itemYr && upYr > itemYr);
+              const isPrevShoot = Boolean(shYr && itemYr && shYr < itemYr);
+              const dtHtml = it.uploadDate
+                ? `${fmtTableShortDate(it.uploadDate, itemYr)}${isCarryOver ? '<span class="yr-carry-badge" title="전년도 사업 귀속 이월 탑재">이월</span>' : ''}`
+                : '';
+              const shootHtml = it.shootDate
+                ? `${fmtTableShortDate(it.shootDate, itemYr)}${isPrevShoot ? `<span class="yr-prevshoot-badge" title="${shYr}년 촬영">${shYr}</span>` : ''}`
+                : '';
+              const mText = MEDIA_KEYS.filter((k) => it.media && it.media[k]).join(' · ');
               const meta = getStatusMeta(it.status);
               const excl = isItemTopicExcluded(it);
               const segsHtml = STATUSES.map((st, idx) => {
@@ -10064,7 +10193,6 @@
                 const fillCol = excl ? '#cbd5e1' : meta.color;
                 return `<button type="button" class="step5-seg ${filled ? 'on' : ''}" style="${filled ? 'background:' + fillCol + ';' : ''}" title="${sm.label} (${sm.pct}%)으로 변경" onclick="event.stopPropagation();setItemStatus(${it.rowNum},'${st}')"></button>`;
               }).join('');
-              const nextLbl = next ? (getStatusMeta(next).label + (next === '탑재완료' ? '' : ' →')) : '';
               const showBizBadge = selectedBiz === 'ALL';
               const bm = showBizBadge ? getBizBadgeMeta(it.biz) : null;
               const safeBiz = showBizBadge ? String(it.biz || '').replace(/\\/g, '\\\\').replace(/\x27/g, "\\'") : '';
@@ -10073,8 +10201,8 @@
                 : '';
               return `
                 <tr class="${excl ? 'is-excluded' : ''}" onclick="openModal(${it.rowNum})">
-                  <td class="cell-date">${dt}</td>
-                  <td class="cell-muted" style="font-weight:600;color:var(--text-sub);">${esc(it.owner || '-')}</td>
+                  <td class="cell-date" style="white-space:nowrap;">${dtHtml}</td>
+                  <td class="cell-muted" style="font-weight:600;color:var(--text-sub);white-space:nowrap;">${esc(it.owner || '-')}</td>
                   <td>
                     <div class="step5-wrap">
                       <div class="step5-top">
@@ -10087,19 +10215,17 @@
                   <td>
                     <div class="cell-title-row">
                       ${bizBadgeHtml}
-                      <div class="cell-title" title="${esc(title)}">${esc(title)}${it.count > 1 ? ` <span style="color:var(--accent);font-size: 13px;">×${it.count}</span>` : ''}</div>
+                      <div class="cell-title" title="${esc(title)} (클릭해 수정)">${esc(title)}${it.count > 1 ? ` <span style="color:var(--accent);font-size: 13px;">×${it.count}</span>` : ''}</div>
                       ${(!inGroup && excl) ? '<span class="excl-pill">집계 제외</span>' : ''}
                     </div>
                   </td>
-                  <td class="cell-muted" title="${esc(mText)}">${esc(mText)}</td>
+                  <td class="cell-shoot">${shootHtml}</td>
+                  <td class="td-media-cell" title="${esc(mText)}">${renderMediaInlinePills(it.media)}</td>
                   <td style="white-space:nowrap;">
                     ${it.ytUrl ? `<a class="link-chip" href="${esc(it.ytUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">YT</a>` : ''}
                     ${it.webUrl ? `<a class="link-chip" href="${esc(it.webUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">웹</a>` : ''}
                     ${it.bandUrl ? `<a class="link-chip band" href="${esc(it.bandUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="네이버 밴드 검수 글 열기">BAND</a>` : ''}
                     ${!it.ytUrl && !it.webUrl && !it.bandUrl ? '<span class="cell-muted">-</span>' : ''}
-                  </td>
-                  <td style="text-align:right;">
-                    ${next ? `<button class="act-btn ${next === '탑재완료' ? 'finish' : ''}" onclick="event.stopPropagation(); advanceStep(${it.rowNum})">${esc(nextLbl)}</button>` : '<span class="cell-muted" style="color:var(--success);font-weight:700;">완료</span>'}
                   </td>
                 </tr>`;
             }).join('')}
@@ -10438,11 +10564,32 @@
               </div>
             </div>`;
         }
+        const tbRow = document.getElementById('bizToolbarRow');
+        if (tbRow) tbRow.classList.toggle('is-split-aligned', groups.length > 0);
+        syncBizToolbarRailWidth();
+        if (typeof requestAnimationFrame === 'function') requestAnimationFrame(syncBizToolbarRailWidth);
       } else {
         gw.style.display = 'none'; tw.style.display = '';
+        const tbRow = document.getElementById('bizToolbarRow');
+        if (tbRow) tbRow.classList.remove('is-split-aligned');
         const sorted = sortBizRows(filtered, false);
         tw.innerHTML = sorted.length ? renderTableHtml(sorted, false) : '<div style="text-align:center;color:var(--muted);padding:40px;">표시할 항목이 없습니다.</div>';
       }
+    }
+
+    function syncBizToolbarRailWidth() {
+      const pageBiz = document.getElementById('page-biz');
+      const tbRow = document.getElementById('bizToolbarRow');
+      if (!pageBiz || !tbRow || !tbRow.classList.contains('is-split-aligned')) return;
+      const rail = typeof document.querySelector === 'function' ? document.querySelector('#bizGroupWrap .biz-grp-rail') : null;
+      if (rail && rail.offsetWidth > 100) {
+        pageBiz.style.setProperty('--biz-rail-w', rail.offsetWidth + 'px');
+      }
+    }
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', () => {
+        if (currentPage === 'biz') syncBizToolbarRailWidth();
+      });
     }
 
     function setItemStatus(rowNum, targetStatus) {
@@ -11075,6 +11222,7 @@
       const uNat = document.getElementById('m_mainDate');
       const uDisp = document.getElementById('m_mainDateDisp');
       if (uNat && uDisp) uDisp.value = isoToKoDate(uNat.value);
+      updateModalYearAttrUI();
     }
     function onKoreanDateText(natId, dispId) {
       const nat = document.getElementById(natId);
@@ -11083,6 +11231,48 @@
       const iso = parseKoDateToIso(disp.value);
       nat.value = iso;
       disp.value = iso ? isoToKoDate(iso) : '';
+      updateModalYearAttrUI();
+    }
+    function updateModalYearAttrUI() {
+      const bar = document.getElementById('m_yrDetectBar');
+      const hid = document.getElementById('m_attrYear');
+      const sVal = (document.getElementById('m_shootDate') && document.getElementById('m_shootDate').value) || '';
+      const uVal = (document.getElementById('m_mainDate') && document.getElementById('m_mainDate').value) || '';
+      if (!bar || !hid) return;
+      const sY = sVal ? Number(sVal.slice(0, 4)) : 0;
+      const uY = uVal ? Number(uVal.slice(0, 4)) : 0;
+      if (!sY || !uY || sY === uY) {
+        bar.classList.remove('open');
+        hid.value = '';
+        return;
+      }
+      let curAttr = Number(hid.value) || 0;
+      if (curAttr !== sY && curAttr !== uY) curAttr = uY;
+      const txt = document.getElementById('m_yrDetectText');
+      if (txt) {
+        txt.innerHTML = `연도 걸침 감지: 촬영 <strong>${sY}년</strong> → 탑재 <strong>${uY}년</strong><small>어느 해 실적으로 집계할지 선택하세요 (중복 집계 방지)</small>`;
+      }
+      const bShoot = document.getElementById('m_btnAttrShoot');
+      const bUpload = document.getElementById('m_btnAttrUpload');
+      if (bShoot) {
+        bShoot.innerHTML = `<strong>${sY}년 사업 귀속</strong><span>${sY} 목표·시리즈 유지 (이월)</span>`;
+        bShoot.className = 'yr-attr-chip' + (curAttr === sY ? ' active-shoot' : '');
+      }
+      if (bUpload) {
+        bUpload.innerHTML = `<strong>${uY}년 실적 귀속 (기본)</strong><span>${uY}년 신규 실적으로 반영</span>`;
+        bUpload.className = 'yr-attr-chip' + (curAttr === uY ? ' active-upload' : '');
+      }
+      bar.classList.add('open');
+    }
+    function selectModalAttrYear(which) {
+      const hid = document.getElementById('m_attrYear');
+      const sVal = (document.getElementById('m_shootDate') && document.getElementById('m_shootDate').value) || '';
+      const uVal = (document.getElementById('m_mainDate') && document.getElementById('m_mainDate').value) || '';
+      const sY = sVal ? Number(sVal.slice(0, 4)) : 0;
+      const uY = uVal ? Number(uVal.slice(0, 4)) : 0;
+      if (!hid || !sY || !uY) return;
+      hid.value = which === 'shoot' ? String(sY) : String(uY);
+      updateModalYearAttrUI();
     }
     let _koCalNatId = null;
     let _koCalYear = 2026;
@@ -11713,6 +11903,8 @@
       document.getElementById('m_rowNum').value = it ? rowNum : '';
       document.getElementById('m_inboxRowNum').value = '';
       document.getElementById('m_thumbUrl').value = it ? (it.thumbUrl || '') : '';
+      const attrEl = document.getElementById('m_attrYear');
+      if (attrEl) attrEl.value = (it && it.attrYear) ? String(it.attrYear) : '';
       document.getElementById('btnDel').style.display = it ? 'inline-flex' : 'none';
       document.getElementById('advBody').classList.remove('open');
       document.getElementById('advArrow').textContent = '▾';
@@ -11861,6 +12053,10 @@
       const schema = getBizSchema(mBiz);
       const md = document.getElementById('m_mainDate').value;
       const sd = document.getElementById('m_shootDate').value;
+      const rawAttrY = Number((document.getElementById('m_attrYear') && document.getElementById('m_attrYear').value) || 0);
+      const shootY = sd ? Number(sd.slice(0, 4)) : 0;
+      const uploadY = md ? Number(md.slice(0, 4)) : 0;
+      const effAttrYear = (shootY && uploadY && shootY !== uploadY && (rawAttrY === shootY || rawAttrY === uploadY)) ? rawAttrY : '';
       const base = {
         status: mStatus,
         biz: mBiz,
@@ -11868,6 +12064,7 @@
         owner: mOwner,
         shootDate: sd,
         uploadDate: md,
+        attrYear: effAttrYear,
         org: document.getElementById('m_org').value.trim(),
         subject: mSubject,
         media: { ...mMedia },
@@ -11965,8 +12162,12 @@
     }
     function saveItemPayload(payload, okMsg, keepOpen) {
       const regCount = MEDIA_KEYS.filter((k) => payload.media && payload.media[k]).length * (Number(payload.count) || 1);
-      const year = payload.uploadDate ? Number(payload.uploadDate.slice(0, 4)) : payload.shootDate ? Number(payload.shootDate.slice(0, 4)) : 2026;
-      const quarter = payload.uploadDate ? Math.ceil(Number(payload.uploadDate.slice(5, 7)) / 3) + '/4' : '';
+      const attrY = Number(payload.attrYear) || 0;
+      const autoY = payload.uploadDate ? Number(payload.uploadDate.slice(0, 4)) : payload.shootDate ? Number(payload.shootDate.slice(0, 4)) : 2026;
+      const year = (attrY >= 2020 && attrY <= 2100) ? attrY : autoY;
+      const quarter = payload.uploadDate
+        ? ((attrY && Number(payload.uploadDate.slice(0, 4)) > attrY) ? '4/4' : (Math.ceil(Number(payload.uploadDate.slice(5, 7)) / 3) + '/4'))
+        : '';
 
       // #14 Optimistic UI: 실패 시 복원용 스냅샷
       const prevItems = (APP.items || []).map((x) => ({ ...x, media: { ...(x.media || {}) } }));
@@ -12048,8 +12249,12 @@
       if (!IS_GAS) {
         payloads.forEach((p) => {
           const regCount = MEDIA_KEYS.filter((k) => p.media[k]).length * p.count;
-          const year = p.uploadDate ? Number(p.uploadDate.slice(0, 4)) : p.shootDate ? Number(p.shootDate.slice(0, 4)) : 2026;
-          const quarter = p.uploadDate ? Math.ceil(Number(p.uploadDate.slice(5, 7)) / 3) + '/4' : '';
+          const attrY = Number(p.attrYear) || 0;
+          const autoY = p.uploadDate ? Number(p.uploadDate.slice(0, 4)) : p.shootDate ? Number(p.shootDate.slice(0, 4)) : 2026;
+          const year = (attrY >= 2020 && attrY <= 2100) ? attrY : autoY;
+          const quarter = p.uploadDate
+            ? ((attrY && Number(p.uploadDate.slice(0, 4)) > attrY) ? '4/4' : (Math.ceil(Number(p.uploadDate.slice(5, 7)) / 3) + '/4'))
+            : '';
           APP.items.push({ ...p, rowNum: 9000 + APP.items.length, regCount, year, quarter });
         });
         closeModal(); renderAll(); toast(`${n}건 일괄 등록했습니다.`); return;
