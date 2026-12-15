@@ -3888,9 +3888,10 @@
 
     /* #4 콘텐츠 관리(데스크톱): 상단 고정 + 콘텐츠 목록 영역만 독립 슬림 스크롤 */
     @media (min-width: 1025px) {
-      body.biz-mode { height: 100vh; overflow: hidden; }
-      body.biz-mode .app { height: 100vh; overflow: hidden; }
-      body.biz-mode .main { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+      body.biz-mode { height: 100vh; max-height: 100vh; overflow: hidden; }
+      body.biz-mode .app-shell { height: 100vh; max-height: 100vh; overflow: hidden; }
+      body.biz-mode .main { height: 100vh; max-height: 100vh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+      body.biz-mode .topbar { flex-shrink: 0; }
       body.biz-mode .content {
         flex: 1; min-height: 0; display: flex; flex-direction: column;
         padding: 12px 24px 14px; overflow: hidden;
@@ -3911,38 +3912,57 @@
         flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
       }
       body.biz-mode .biz-split {
-        flex: 1; min-height: 0; height: 100%; align-items: stretch; overflow: hidden;
+        flex: 1; min-height: 0; height: 100%;
+        grid-template-rows: minmax(0, 1fr);
+        align-items: stretch; overflow: hidden;
       }
       body.biz-mode .biz-grp-rail {
         position: static; max-height: none; height: 100%; min-height: 0;
         display: flex; flex-direction: column; overflow: hidden;
       }
       body.biz-mode .biz-grp-list {
-        flex: 1; min-height: 0; max-height: none; overflow-y: auto;
-        scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+        flex: 1; min-height: 0; max-height: none; overflow-y: auto; overscroll-behavior: contain;
+        scrollbar-width: thin; scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
       }
       body.biz-mode .biz-detail-card {
         height: 100%; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
       }
       body.biz-mode .biz-detail-head { flex-shrink: 0; }
       body.biz-mode .biz-detail-body {
-        flex: 1; min-height: 0; overflow: auto;
-        scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+        flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain;
+        scrollbar-width: thin; scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
       }
       body.biz-mode #bizTableWrap {
-        flex: 1; min-height: 0; overflow: auto !important;
-        scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+        flex: 1; min-height: 0; overflow: auto !important; overscroll-behavior: contain;
+        scrollbar-width: thin; scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
       }
       body.biz-mode #bizQueuePane {
         flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
       }
       body.biz-mode #bizQueuePane .toolbar-row { flex-shrink: 0; margin-bottom: 10px; }
       body.biz-mode #queueCard {
-        flex: 1; min-height: 0; overflow-y: auto !important;
-        scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+        flex: 1; min-height: 0; overflow-y: auto !important; overscroll-behavior: contain;
+        scrollbar-width: thin; scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
       }
-      body.biz-mode table.tbl thead th {
+      body.biz-mode .biz-grp-list::-webkit-scrollbar,
+      body.biz-mode .biz-detail-body::-webkit-scrollbar,
+      body.biz-mode #bizTableWrap::-webkit-scrollbar,
+      body.biz-mode #queueCard::-webkit-scrollbar { width: 7px; height: 7px; }
+      body.biz-mode .biz-grp-list::-webkit-scrollbar-thumb,
+      body.biz-mode .biz-detail-body::-webkit-scrollbar-thumb,
+      body.biz-mode #bizTableWrap::-webkit-scrollbar-thumb,
+      body.biz-mode #queueCard::-webkit-scrollbar-thumb {
+        background: rgba(100, 116, 139, 0.38); border-radius: 99px;
+      }
+      body.biz-mode .biz-grp-list::-webkit-scrollbar-thumb:hover,
+      body.biz-mode .biz-detail-body::-webkit-scrollbar-thumb:hover,
+      body.biz-mode #bizTableWrap::-webkit-scrollbar-thumb:hover,
+      body.biz-mode #queueCard::-webkit-scrollbar-thumb:hover {
+        background: rgba(71, 85, 105, 0.62);
+      }
+      body.biz-mode table.data-tbl thead th {
         position: sticky; top: 0; z-index: 3; background: var(--surface-sub);
+        box-shadow: inset 0 -1px 0 var(--border);
       }
     }
 
@@ -10096,13 +10116,13 @@
       const qPane = document.getElementById('bizQueuePane');
       const lPane = document.getElementById('bizListPane');
       if (selectedBiz === 'QUEUE') {
-        qPane.style.display = 'block';
+        qPane.style.display = '';
         lPane.style.display = 'none';
         renderQueue();
         return;
       }
       qPane.style.display = 'none';
-      lPane.style.display = 'block';
+      lPane.style.display = '';
 
       const bizAll = selectedBiz === 'ALL' ? yearAll : yearAll.filter((x) => x.biz === selectedBiz);
       let dev = 0, reg = 0, ready = 0, todo = 0, done = 0;
@@ -10254,7 +10274,7 @@
       const effMode = selectedBiz === 'ALL' ? 'table' : viewMode;
 
       if (effMode === 'group') {
-        gw.style.display = 'block'; tw.style.display = 'none';
+        gw.style.display = ''; tw.style.display = 'none';
         const gmap = {};
         filtered.forEach((it) => {
           const k = getGroupKey(it);
@@ -10363,7 +10383,7 @@
             </div>`;
         }
       } else {
-        gw.style.display = 'none'; tw.style.display = 'block';
+        gw.style.display = 'none'; tw.style.display = '';
         const sorted = sortBizRows(filtered, false);
         tw.innerHTML = sorted.length ? renderTableHtml(sorted, false) : '<div style="text-align:center;color:var(--muted);padding:40px;">표시할 항목이 없습니다.</div>';
       }
