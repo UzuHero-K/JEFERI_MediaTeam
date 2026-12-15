@@ -4042,7 +4042,7 @@
     .biz-tb-ctrls {
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     }
-    .td-media-cell { white-space: nowrap; width: 1%; }
+    .td-media-cell { white-space: nowrap; }
     .media-inline-list {
       display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 4px; white-space: nowrap;
     }
@@ -10157,17 +10157,33 @@
         const ico = active ? (bizSortDir === 'asc' ? '▲' : '▼') : '⇅';
         return `<th class="th-sort ${active ? 'is-active' : ''}" style="${styleStr || ''}" onclick="clickBizThSort('${key}')" title="${label} 기준 오름/내림차순 정렬">${label}<span class="th-sort-ico">${ico}</span></th>`;
       };
+      let maxMediaW = 92;
+      let maxLinkW = 68;
+      (rows || []).forEach((it) => {
+        const checked = MEDIA_KEYS.filter((k) => it.media && it.media[k]);
+        if (checked.length) {
+          const w = checked.reduce((acc, k) => acc + Math.max(26, k.length * 11 + 14), 0) + (checked.length - 1) * 4 + 28;
+          if (w > maxMediaW) maxMediaW = w;
+        }
+        let lw = 28;
+        if (it.ytUrl) lw += 32;
+        if (it.webUrl) lw += 32;
+        if (it.bandUrl) lw += 48;
+        if (lw > maxLinkW) maxLinkW = lw;
+      });
+      maxMediaW = Math.min(440, Math.round(maxMediaW));
+      maxLinkW = Math.min(144, Math.round(maxLinkW));
       return `
         <table class="data-tbl">
           <thead>
             <tr>
-              ${thSort('date', '탑재일', 'width:86px;white-space:nowrap;')}
-              ${thSort('owner', '담당', 'width:74px;white-space:nowrap;')}
-              ${thSort('status', '진행 상태', 'width:146px;white-space:nowrap;')}
+              ${thSort('date', '탑재일', 'width:84px;white-space:nowrap;')}
+              ${thSort('owner', '담당', 'width:70px;white-space:nowrap;')}
+              ${thSort('status', '진행 상태', 'width:138px;white-space:nowrap;')}
               ${thSort('title', '콘텐츠', '')}
-              ${thSort('shootDate', '촬영일', 'width:82px;white-space:nowrap;')}
-              <th style="width:1%;white-space:nowrap;">탑재 매체</th>
-              <th style="width:1%;white-space:nowrap;">링크</th>
+              ${thSort('shootDate', '촬영일', 'width:78px;white-space:nowrap;')}
+              <th style="width:${maxMediaW}px;white-space:nowrap;">탑재 매체</th>
+              <th style="width:${maxLinkW}px;white-space:nowrap;">링크</th>
             </tr>
           </thead>
           <tbody>
