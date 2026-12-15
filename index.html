@@ -3760,6 +3760,357 @@
     html[data-theme="dark"] .biz-total-box.is-over { background: rgba(16, 185, 129, 0.12); border-bottom-color: rgba(16, 185, 129, 0.35); }
     html[data-theme="dark"] .biz-over-pill { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
     html[data-theme="dark"] .biz-goal-tag { background: rgba(99, 102, 241, 0.25); color: #c7d2fe; }
+
+    /* ==================== v2.04 Comprehensive UX Polish (17 Upgrades) ==================== */
+    /* #12 홈 KPI 폴더 탭 0px 밀림 제거 + 아래 차트 상자 좌우 테두리 KPI 카드 기준 정렬 */
+    .dash-kpi-folder { background: #f1f5f9; }
+    .dash-kpi-rail {
+      background: #f1f5f9; border-bottom: none;
+      padding: 8px 10px 0; gap: 6px; position: relative;
+    }
+    .dash-kpi-tab {
+      border: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1;
+      border-radius: 10px 10px 0 0; padding: 8px 11px 9px !important;
+      margin-bottom: 0 !important; transition: background .14s, opacity .14s;
+    }
+    .dash-kpi-tab::before {
+      content: ''; position: absolute; left: -1px; right: -1px; top: -1px; height: 3px;
+      border-radius: 10px 10px 0 0; background: transparent; pointer-events: none;
+    }
+    .dash-kpi-tab.is-active {
+      border-color: #cbd5e1; border-top: 1px solid #cbd5e1 !important; border-bottom-color: var(--surface) !important;
+      margin-bottom: 0 !important; padding-bottom: 9px !important; z-index: 4;
+    }
+    .dash-kpi-tab.is-active::before { background: var(--accent); }
+    .dash-kpi-tab.is-active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px;
+      background: var(--surface); pointer-events: none;
+    }
+    .dash-chart-stage {
+      margin: -1px 10px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 0 0 11px 11px;
+      position: relative; z-index: 2;
+    }
+    @media (max-width: 720px) {
+      .dash-kpi-rail { padding: 0 !important; }
+      .dash-chart-stage { margin: 0 !important; border-left: none !important; border-right: none !important; border-radius: 0 !important; }
+    }
+    html[data-theme="dark"] .dash-kpi-folder,
+    html[data-theme="dark"] .dash-kpi-rail { background: #0f172a; }
+    html[data-theme="dark"] .dash-kpi-tab { border-color: #263244; }
+    html[data-theme="dark"] .dash-kpi-tab.is-active { border-color: #334155; border-top-color: #334155 !important; border-bottom-color: var(--surface) !important; }
+    html[data-theme="dark"] .dash-chart-stage { border-color: #334155; }
+
+    /* #1 & #2 콘텐츠 관리 2줄 미니 진행바 사업 탭 + 확인 필요 0건 종 아이콘 */
+    .biz-tabs-bar { align-items: stretch; }
+    .biz-tab-div { height: auto; margin: 4px 0; }
+    .biz-pill-all.v2-all { flex-direction: column; gap: 2px; padding: 5px 12px; }
+    .biz-pill-sub { font-size: 10.8px; font-weight: 700; opacity: 0.85; font-variant-numeric: tabular-nums; }
+    .biz-tab-eq.v2-tab {
+      position: relative; flex-direction: column; gap: 2px; padding: 6px 6px 8px;
+      overflow: hidden; border-radius: 9px;
+    }
+    .biz-tab-eq.v2-tab .biz-tab-lbl { font-size: 12.8px; font-weight: 800; max-width: 100%; }
+    .biz-tab-meta {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .biz-tab-frac { font-weight: 700; color: var(--muted); }
+    .biz-tab-eq.v2-tab.active .biz-tab-frac { color: #1e40af; }
+    .biz-goal-dot {
+      display: inline-block; width: 5px; height: 5px; border-radius: 99px; background: #6366f1;
+      margin-right: 3px; vertical-align: middle;
+    }
+    .biz-tab-pct {
+      font-size: 10.5px; font-weight: 900; padding: 0 5px; border-radius: 99px;
+      background: #e2e8f0; color: #334155; line-height: 16px;
+    }
+    .biz-tab-eq.v2-tab.active .biz-tab-pct { background: var(--accent); color: #fff; }
+    .biz-tab-pct.is-over { background: #d1fae5; color: #047857; }
+    .biz-tab-eq.v2-tab.active .biz-tab-pct.is-over { background: #059669; color: #fff; }
+    .biz-tab-bar {
+      position: absolute; left: 8px; right: 8px; bottom: 2px; height: 2.5px;
+      border-radius: 99px; background: #e2e8f0; overflow: hidden;
+    }
+    .biz-tab-bar i { display: block; height: 100%; border-radius: 99px; background: #94a3b8; }
+    .biz-tab-eq.v2-tab.active .biz-tab-bar i { background: var(--accent); }
+    .biz-tab-eq.v2-tab.is-over .biz-tab-bar i { background: #10b981; }
+    .biz-pill-queue.is-zero {
+      width: 40px; padding: 0; align-self: center; height: 38px; border-radius: 9px;
+      background: var(--surface-sub); border: 1px solid var(--border); color: var(--muted);
+    }
+    .biz-pill-queue.is-zero:hover { border-color: #94a3b8; color: var(--text); background: var(--surface); }
+    .biz-pill-queue.is-zero.active { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+    .biz-manage-btn { align-self: center; }
+
+    /* #15 콘텐츠 관리 요약 바 개발·등록 고정 폭 + 3안 볼드 캡슐 미터 */
+    .biz-metrics .bm.bm-dev { width: 112px; justify-content: space-between; padding-right: 12px; border-right: 1px solid var(--border); }
+    .biz-metrics .bm.bm-reg { width: 124px; justify-content: space-between; padding-right: 12px; border-right: 1px solid var(--border); }
+    .biz-metrics .bm strong { text-align: right; min-width: 58px; }
+    .cap-wrap { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .cap-sub { font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cap-meter {
+      position: relative; width: 204px; height: 34px; border-radius: 99px;
+      background: #e2e8f0; overflow: hidden; border: 1px solid #cbd5e1;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 13px;
+    }
+    .cap-fill {
+      position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px;
+      background: linear-gradient(90deg, #3b82f6, #1d4ed8); transition: width 0.3s ease;
+    }
+    .cap-fill.is-over { background: linear-gradient(90deg, #10b981, #059669); }
+    .cap-lbl, .cap-pct {
+      position: relative; z-index: 2; color: #fff; text-shadow: 0 1px 2px rgba(15, 23, 42, 0.35);
+    }
+    .cap-lbl { font-size: 11.5px; font-weight: 800; }
+    .cap-pct { font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .cap-meter.is-low .cap-pct { color: var(--text); text-shadow: none; }
+    .cap-meter.is-very-low .cap-lbl { color: var(--text-sub); text-shadow: none; }
+
+    /* #16 사업별 주제 목록: 막대 길이 완전 통일 + % 그래프 바로 옆 우측 정렬 + 건수 우측 정렬 */
+    .biz-grp-item-bot {
+      display: grid !important; grid-template-columns: minmax(0, 1fr) 36px 58px;
+      align-items: center; gap: 6px;
+    }
+    .biz-grp-pct {
+      font-size: 11.5px; font-weight: 900; font-variant-numeric: tabular-nums;
+      text-align: right; white-space: nowrap;
+    }
+    .biz-grp-cnt {
+      font-size: 11px; font-weight: 600; color: var(--muted);
+      font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap;
+    }
+    .biz-grp-excl-stat {
+      grid-column: 2 / 4; font-size: 11px; font-weight: 700; color: var(--muted);
+      text-align: right; white-space: nowrap;
+    }
+
+    /* #4 콘텐츠 관리(데스크톱): 상단 고정 + 콘텐츠 목록 영역만 독립 슬림 스크롤 */
+    @media (min-width: 1025px) {
+      body.biz-mode { height: 100vh; overflow: hidden; }
+      body.biz-mode .app { height: 100vh; overflow: hidden; }
+      body.biz-mode .main { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+      body.biz-mode .content {
+        flex: 1; min-height: 0; display: flex; flex-direction: column;
+        padding: 12px 24px 14px; overflow: hidden;
+      }
+      body.biz-mode #page-biz.active {
+        flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+      }
+      body.biz-mode #bizTabsBar { flex-shrink: 0; margin-bottom: 10px; }
+      body.biz-mode #bizListPane {
+        flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+      }
+      body.biz-mode #bizListPane .biz-summary,
+      body.biz-mode #bizListPane #bizAllBreakdown,
+      body.biz-mode #bizListPane .toolbar-row { flex-shrink: 0; }
+      body.biz-mode #bizListPane .biz-summary { margin-bottom: 10px; padding: 11px 18px; }
+      body.biz-mode #bizListPane .toolbar-row { margin-bottom: 10px; }
+      body.biz-mode #bizGroupWrap {
+        flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+      }
+      body.biz-mode .biz-split {
+        flex: 1; min-height: 0; height: 100%; align-items: stretch; overflow: hidden;
+      }
+      body.biz-mode .biz-grp-rail {
+        position: static; max-height: none; height: 100%; min-height: 0;
+        display: flex; flex-direction: column; overflow: hidden;
+      }
+      body.biz-mode .biz-grp-list {
+        flex: 1; min-height: 0; max-height: none; overflow-y: auto;
+        scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+      }
+      body.biz-mode .biz-detail-card {
+        height: 100%; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+      }
+      body.biz-mode .biz-detail-head { flex-shrink: 0; }
+      body.biz-mode .biz-detail-body {
+        flex: 1; min-height: 0; overflow: auto;
+        scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+      }
+      body.biz-mode #bizTableWrap {
+        flex: 1; min-height: 0; overflow: auto !important;
+        scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+      }
+      body.biz-mode #bizQueuePane {
+        flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+      }
+      body.biz-mode #bizQueuePane .toolbar-row { flex-shrink: 0; margin-bottom: 10px; }
+      body.biz-mode #queueCard {
+        flex: 1; min-height: 0; overflow-y: auto !important;
+        scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+      }
+      body.biz-mode table.tbl thead th {
+        position: sticky; top: 0; z-index: 3; background: var(--surface-sub);
+      }
+    }
+
+    /* #3 확인 필요 자동연결 카드 + 휴지통 제외 버튼 */
+    .queue-row.is-autolinked { background: #fbfdff; }
+    .q-src-badge {
+      display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 800;
+      padding: 2px 7px; border-radius: 99px;
+    }
+    .q-src-yt { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .q-src-web { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .q-src-band { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .q-state-pill {
+      display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800;
+      padding: 2px 7px; border-radius: 99px;
+    }
+    .q-state-pill.linked { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+    .q-state-pill.unlinked { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .q-linked-box {
+      display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px;
+      font-size: 11.8px; font-weight: 700; color: #1e3a8a; background: #eff6ff;
+      border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 7px;
+    }
+    .q-linked-chg {
+      font-size: 10.5px; font-weight: 800; color: #047857; background: #d1fae5;
+      padding: 1px 6px; border-radius: 99px;
+    }
+    .q-trash-btn {
+      width: 30px; height: 30px; padding: 0; border-radius: 7px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid transparent; background: transparent; color: #94a3b8; cursor: pointer;
+    }
+    .q-trash-btn:hover { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
+
+    /* #7 내 업무 알림 창 860px 1줄 정돈 */
+    .notif-row-v2 {
+      display: grid; grid-template-columns: 102px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+      padding: 8px 11px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface);
+      cursor: pointer; transition: all .12s;
+    }
+    .notif-row-v2:hover { border-color: var(--accent); background: var(--surface-sub); }
+    .notif-row-v2 .badge { justify-content: center; text-align: center; white-space: nowrap; }
+    .notif-t-v2 {
+      font-size: 13.2px; font-weight: 700; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .notif-m-v2 {
+      font-size: 11.8px; font-weight: 600; color: var(--muted);
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    /* #9 연간 목표 입력칸 겹침 해결 */
+    .bmc-goal-inp { width: 98px !important; padding: 0 28px 0 10px !important; }
+    .bmc-goal-inp::placeholder { color: #94a3b8; font-weight: 600; font-size: 11.8px; }
+    .bmc-goal-unit { right: 9px !important; }
+    .bmc-rename-banner {
+      padding: 8px 12px; border-radius: 9px; font-size: 12px; font-weight: 700; line-height: 1.45;
+      background: #fffbeb; border: 1.5px solid #fcd34d; color: #92400e;
+    }
+
+    /* #10 설정 창 탭 전환 시 오른쪽·아래로만 확장 (0px 이동 고정) */
+    #settingsModalBg.anchor-fixed {
+      align-items: flex-start; justify-content: flex-start; padding: 0; overflow: auto;
+    }
+    .modal.modal-settings-box {
+      width: 760px; max-width: calc(100vw - 32px); transition: width .16s ease;
+    }
+    .modal.modal-settings-wide { width: 1080px !important; max-width: calc(100vw - 32px) !important; }
+
+    /* #11 첫 접속 시 내 업무 알림 종 흔들림 + 펄스 + 1줄 말풍선 넛지 */
+    .sb-user-card { position: relative; }
+    .sb-bell-btn.ring-once svg { animation: sbBellRing 0.85s ease-in-out 2; transform-origin: top center; }
+    .sb-bell-btn.has-alert::before {
+      content: ''; position: absolute; inset: -3px; border-radius: 10px;
+      border: 2px solid rgba(248, 113, 113, 0.72); animation: sbBellPulse 1.7s infinite; pointer-events: none;
+    }
+    @keyframes sbBellRing {
+      0%, 100% { transform: rotate(0); }
+      15% { transform: rotate(18deg); }
+      30% { transform: rotate(-16deg); }
+      45% { transform: rotate(12deg); }
+      60% { transform: rotate(-10deg); }
+      75% { transform: rotate(5deg); }
+    }
+    @keyframes sbBellPulse {
+      0% { transform: scale(1); opacity: 0.85; }
+      70% { transform: scale(1.24); opacity: 0; }
+      100% { transform: scale(1.24); opacity: 0; }
+    }
+    .sb-nudge-bubble {
+      position: fixed; z-index: 160; width: max-content; max-width: calc(100vw - 280px);
+      background: #1e293b; color: #f8fafc; border: 1.5px solid #f87171;
+      border-radius: 11px; padding: 11px 14px; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.38);
+      display: none; flex-direction: column; gap: 8px;
+    }
+    .sb-nudge-bubble.show { display: flex; }
+    .sb-nudge-bubble::before {
+      content: ''; position: absolute; left: -7px; top: 18px; width: 11px; height: 11px;
+      background: #1e293b; border-left: 1.5px solid #f87171; border-bottom: 1.5px solid #f87171;
+      transform: rotate(45deg);
+    }
+    .sb-nudge-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      font-size: 12.5px; font-weight: 800; color: #fca5a5; white-space: nowrap;
+    }
+    .sb-nudge-meta { font-size: 11px; font-weight: 700; color: #cbd5e1; white-space: nowrap; }
+    .sb-nudge-text { font-size: 12.2px; color: #e2e8f0; white-space: nowrap; }
+    .sb-nudge-acts { display: flex; gap: 6px; }
+    .sb-nudge-btn {
+      flex: 1; border: none; background: #ef4444; color: #fff; font-size: 11.8px; font-weight: 800;
+      padding: 6px 12px; border-radius: 7px; cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+    .sb-nudge-close {
+      border: 1px solid #475569; background: transparent; color: #cbd5e1; font-size: 11.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+
+    /* #6 & #13 인앱 전용 확인 팝업 & 시리즈 일괄 변경 모달 + #14 미세 저장 배지 */
+    .app-cfm-bg {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(2px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 260;
+    }
+    .app-cfm-bg.open { display: flex; }
+    .app-cfm-box {
+      width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 15px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3); overflow: hidden;
+    }
+    .app-cfm-body { padding: 20px 22px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .app-cfm-head { display: flex; align-items: center; gap: 10px; }
+    .app-cfm-ic {
+      width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center;
+      justify-content: center; font-size: 18px; flex-shrink: 0; background: #fef2f2; color: #dc2626;
+    }
+    .app-cfm-ic.info { background: #eff6ff; color: #2563eb; }
+    .app-cfm-title { font-size: 15.5px; font-weight: 900; color: var(--text); }
+    .app-cfm-target {
+      font-size: 12.5px; font-weight: 700; color: var(--text-sub); background: var(--surface-sub);
+      border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; word-break: keep-all;
+    }
+    .app-cfm-sub { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .app-cfm-foot {
+      padding: 12px 18px; background: var(--surface-sub); border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 7px; flex-wrap: wrap;
+    }
+    .series-cfm-list {
+      background: var(--surface-sub); border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px 11px; display: flex; flex-direction: column; gap: 4px; max-height: 132px; overflow-y: auto;
+      font-size: 11.8px; color: var(--text-sub);
+    }
+    .fast-sync-pill {
+      position: fixed; top: 14px; right: 20px; z-index: 250;
+      display: none; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px;
+      background: #0f172a; color: #f8fafc; font-size: 12px; font-weight: 700;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25); pointer-events: none;
+    }
+    .fast-sync-pill.show { display: inline-flex; }
+    .fast-sync-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #60a5fa;
+      animation: sbBellPulse 1s infinite;
+    }
+    .fast-sync-pill.done .fast-sync-dot { background: #34d399; animation: none; }
+
+    html[data-theme="dark"] .queue-row.is-autolinked { background: #131d31; }
+    html[data-theme="dark"] .q-linked-box { background: rgba(37, 99, 235, 0.16); border-color: rgba(96, 165, 250, 0.35); color: #bfdbfe; }
+    html[data-theme="dark"] .cap-meter { background: #1e293b; border-color: #334155; }
+    html[data-theme="dark"] .biz-tab-bar { background: #1e293b; }
+    html[data-theme="dark"] .biz-tab-pct { background: #1e293b; color: #cbd5e1; }
+    html[data-theme="dark"] .bmc-rename-banner { background: rgba(245, 158, 11, 0.16); border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
   </style>
 </head>
 <body>
@@ -3835,16 +4186,16 @@
         </button>
 
         <div class="sb-section">Operations</div>
-        <button class="sb-btn" id="nav-car" onclick="goPage('car')">
-          <span class="sb-btn-l">
-            <svg class="ic" viewBox="0 0 24 24"><path d="M5 17H3a1 1 0 0 1-1-1v-4l2-5h12l2 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="17" r="2"/><circle cx="15" cy="17" r="2"/><path d="M9 17h4"/></svg>
-            <span>관용차량 관리</span>
-          </span>
-        </button>
         <button class="sb-btn" id="nav-drone" onclick="goPage('drone')">
           <span class="sb-btn-l">
             <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 9V5M12 19v-4M9 12H5M19 12h-4"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
             <span>학교 드론 관제</span>
+          </span>
+        </button>
+        <button class="sb-btn" id="nav-car" onclick="goPage('car')">
+          <span class="sb-btn-l">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M5 17H3a1 1 0 0 1-1-1v-4l2-5h12l2 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="17" r="2"/><circle cx="15" cy="17" r="2"/><path d="M9 17h4"/></svg>
+            <span>관용차량 관리</span>
           </span>
         </button>
         <button class="sb-btn" id="nav-ops" onclick="goPage('ops')">
@@ -4152,18 +4503,20 @@
           <!-- 콘텐츠 목록 / 묶어보기 뷰 -->
           <div id="bizListPane">
             <div class="biz-summary">
-              <div class="biz-metrics" style="gap:16px;">
-                <div class="bm"><span>개발</span><strong id="bDev">0</strong></div>
-                <div class="bm"><span>등록</span><strong id="bReg" style="color:var(--accent);">0</strong></div>
+              <div class="biz-metrics" style="gap:14px;">
+                <div class="bm bm-dev"><span>개발</span><strong id="bDev">0</strong></div>
+                <div class="bm bm-reg"><span>등록</span><strong id="bReg" style="color:var(--accent);">0</strong></div>
                 <div class="biz-stage-pills" id="bizStagePills"></div>
               </div>
-              <div class="biz-prog-box">
-                <div class="pipe-bar" id="bPipeBar" style="width:140px;"></div>
-                <div class="biz-prog-meta">
-                  <span class="biz-prog-pct" id="bPct">0%</span>
-                  <span class="biz-prog-sub" id="bPctSub">공정률 · 탑재 0/0</span>
+              <div class="cap-wrap" id="bCapWrap">
+                <span class="cap-sub" id="bPctSub">공정률 · 탑재 0/0</span>
+                <div class="cap-meter" id="bCapMeter">
+                  <div class="cap-fill" id="bCapFill" style="width:0%;"></div>
+                  <span class="cap-lbl" id="bCapLbl">공정률</span>
+                  <span class="cap-pct" id="bPct">0%</span>
                 </div>
               </div>
+              <div id="bPipeBar" style="display:none;"></div>
               <span id="bReady" style="display:none;">0</span>
               <span id="bTodo" style="display:none;">0</span>
               <div style="display:none;"><div id="bBarDone"></div><div id="bBarReady"></div></div>
@@ -5134,8 +5487,8 @@
   </div>
 
   <!-- 설정 모달 (팀원 관리 + 사업 관리·목표 설정 + 로그인 설정 탭) -->
-  <div id="settingsModalBg" class="modal-bg" onclick="if(event.target===this) closeSettingsModal()">
-    <div class="modal" id="settingsModalBox" style="max-width:760px;">
+  <div id="settingsModalBg" class="modal-bg anchor-fixed" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="modal modal-settings-box" id="settingsModalBox">
       <div class="modal-head">
         <h3 style="margin:0;font-size:17px;font-weight:800;">설정</h3>
         <button type="button" class="btn btn-sm btn-ghost" onclick="closeSettingsModal()">✕</button>
@@ -5197,9 +5550,9 @@
     </div>
   </div>
 
-  <!-- 내 업무 알림 센터 모달 -->
+  <!-- 내 업무 알림 센터 모달 (860px 와이드 1줄 정돈) -->
   <div id="myNotifModalBg" class="modal-bg" onclick="if(event.target===this) closeMyNotifModal()">
-    <div class="modal" style="max-width:560px;">
+    <div class="modal" style="max-width:860px;">
       <div class="modal-head">
         <h3 id="myNotifTitle" style="margin:0;font-size:17px;font-weight:800;">내 업무 알림</h3>
         <button type="button" class="btn btn-sm btn-ghost" onclick="closeMyNotifModal()">✕</button>
@@ -5211,6 +5564,52 @@
       </div>
     </div>
   </div>
+
+  <!-- 전용 인앱 확인 팝업 (구글 사이트 iframe에서도 100% 정상 작동) -->
+  <div id="appConfirmBg" class="app-cfm-bg" onclick="if(event.target===this) closeAppConfirm(false)">
+    <div class="app-cfm-box">
+      <div class="app-cfm-body">
+        <div class="app-cfm-head">
+          <span class="app-cfm-ic" id="appCfmIcon">🗑</span>
+          <div class="app-cfm-title" id="appCfmTitle">확인</div>
+        </div>
+        <div class="app-cfm-target" id="appCfmTarget" style="display:none;"></div>
+        <div class="app-cfm-sub" id="appCfmSub"></div>
+      </div>
+      <div class="app-cfm-foot">
+        <button type="button" class="btn btn-sm" onclick="closeAppConfirm(false)">취소</button>
+        <button type="button" class="btn btn-sm btn-danger" id="appCfmOkBtn" onclick="closeAppConfirm(true)">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 시리즈명 일괄 변경 확인 모달 -->
+  <div id="seriesRenameBg" class="app-cfm-bg" onclick="if(event.target===this) closeSeriesRenamePrompt('cancel')">
+    <div class="app-cfm-box" style="max-width:500px;">
+      <div class="app-cfm-body">
+        <div class="app-cfm-head">
+          <span class="app-cfm-ic info">🔄</span>
+          <div>
+            <div class="app-cfm-title" id="srTitle">같은 시리즈 콘텐츠가 더 있습니다</div>
+            <div class="app-cfm-sub" style="margin-top:2px;">관련된 모든 회차의 시리즈명을 함께 변경할까요?</div>
+          </div>
+        </div>
+        <div class="app-cfm-target" id="srDiffBox"></div>
+        <div class="series-cfm-list" id="srSibList"></div>
+      </div>
+      <div class="app-cfm-foot">
+        <button type="button" class="btn btn-sm" onclick="closeSeriesRenamePrompt('cancel')">취소</button>
+        <button type="button" class="btn btn-sm" onclick="closeSeriesRenamePrompt('one')">이 1건만 변경</button>
+        <button type="button" class="btn btn-sm btn-primary" id="srAllBtn" onclick="closeSeriesRenamePrompt('all')">전체 모두 변경</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 사이드바 종 알림 1줄 말풍선 넛지 -->
+  <div id="sbNudgeBubble" class="sb-nudge-bubble"></div>
+
+  <!-- 백그라운드 즉시 저장 상태 배지 -->
+  <div id="fastSyncPill" class="fast-sync-pill"><span class="fast-sync-dot"></span><span id="fastSyncText">저장 중...</span></div>
 
   <!-- 업데이트 내역 (Changelog) 모달 -->
   <div id="changelogModalBg" class="modal-bg" onclick="if(event.target===this) closeChangelogModal()">
@@ -5937,21 +6336,93 @@
       else alert('오류: ' + msg);
       return false;
     }
+    /* ==================== Universal In-App Confirm + Fast Sync Pill ==================== */
+    let _appCfmCallback = null;
+    function openAppConfirm(opts, onConfirm) {
+      const bg = document.getElementById('appConfirmBg');
+      if (!bg) { if (onConfirm) onConfirm(); return; }
+      const o = typeof opts === 'string' ? { title: opts } : (opts || {});
+      _appCfmCallback = onConfirm || null;
+      const ic = document.getElementById('appCfmIcon');
+      if (ic) {
+        ic.textContent = o.icon || (o.kind === 'info' ? '🔔' : '🗑');
+        ic.className = 'app-cfm-ic' + (o.kind === 'info' ? ' info' : '');
+      }
+      const ttl = document.getElementById('appCfmTitle');
+      if (ttl) ttl.textContent = o.title || '확인';
+      const tgt = document.getElementById('appCfmTarget');
+      if (tgt) {
+        if (o.target) { tgt.textContent = o.target; tgt.style.display = 'block'; }
+        else { tgt.textContent = ''; tgt.style.display = 'none'; }
+      }
+      const sub = document.getElementById('appCfmSub');
+      if (sub) sub.textContent = o.sub || '';
+      const okBtn = document.getElementById('appCfmOkBtn');
+      if (okBtn) {
+        okBtn.textContent = o.okText || '삭제';
+        okBtn.className = 'btn btn-sm ' + (o.kind === 'info' ? 'btn-primary' : 'btn-danger');
+      }
+      bg.classList.add('open');
+    }
+    function closeAppConfirm(confirmed) {
+      const bg = document.getElementById('appConfirmBg');
+      if (bg) bg.classList.remove('open');
+      const cb = _appCfmCallback;
+      _appCfmCallback = null;
+      if (confirmed && typeof cb === 'function') cb();
+    }
+
+    let _fastSyncTimer = null;
+    let _fastSyncActive = 0;
+    function showFastSync(msg) {
+      _fastSyncActive++;
+      clearTimeout(_fastSyncTimer);
+      const pill = document.getElementById('fastSyncPill');
+      const txt = document.getElementById('fastSyncText');
+      if (txt) txt.textContent = msg || '저장 중...';
+      if (pill) { pill.classList.remove('done'); pill.classList.add('show'); }
+    }
+    function doneFastSync(msg) {
+      _fastSyncActive = Math.max(0, _fastSyncActive - 1);
+      const pill = document.getElementById('fastSyncPill');
+      const txt = document.getElementById('fastSyncText');
+      if (_fastSyncActive > 0) return;
+      if (txt) txt.textContent = msg || '저장됨';
+      if (pill) { pill.classList.add('done', 'show'); }
+      clearTimeout(_fastSyncTimer);
+      _fastSyncTimer = setTimeout(() => {
+        if (pill) pill.classList.remove('show', 'done');
+      }, 1500);
+    }
+    function hideFastSyncNow() {
+      _fastSyncActive = Math.max(0, _fastSyncActive - 1);
+      clearTimeout(_fastSyncTimer);
+      const pill = document.getElementById('fastSyncPill');
+      if (pill && _fastSyncActive === 0) pill.classList.remove('show', 'done');
+    }
+
     function logoutUser() {
       if (!IS_GAS) { toast('미리보기 모드에서는 로그아웃이 비활성화되어 있습니다.'); return; }
-      if (!confirm('로그아웃하시겠습니까?')) return;
-      const tok = AUTH_TOKEN;
-      saveStoredAuthToken('');
-      try { if (typeof localStorage !== 'undefined') localStorage.removeItem(LOCAL_CACHE_KEY); } catch (e) {}
-      google.script.run
-        .withSuccessHandler((res) => {
-          if (res && res.loginUrl) AUTH_BOOT.loginUrl = res.loginUrl;
-          showAuthGate('로그아웃되었습니다. 다시 이용하려면 Google 계정으로 로그인해 주세요.');
-        })
-        .withFailureHandler(() => {
-          showAuthGate('로그아웃되었습니다.');
-        })
-        .apiLogout(tok);
+      openAppConfirm({
+        icon: '🚪',
+        kind: 'info',
+        title: '로그아웃하시겠습니까?',
+        sub: '다시 이용하려면 허용된 팀원 Google 계정으로 로그인해 주세요.',
+        okText: '로그아웃',
+      }, () => {
+        const tok = AUTH_TOKEN;
+        saveStoredAuthToken('');
+        try { if (typeof localStorage !== 'undefined') localStorage.removeItem(LOCAL_CACHE_KEY); } catch (e) {}
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res && res.loginUrl) AUTH_BOOT.loginUrl = res.loginUrl;
+            showAuthGate('로그아웃되었습니다. 다시 이용하려면 Google 계정으로 로그인해 주세요.');
+          })
+          .withFailureHandler(() => {
+            showAuthGate('로그아웃되었습니다.');
+          })
+          .apiLogout(tok);
+      });
     }
 
     function isMyEvent(parsed) {
@@ -6038,6 +6509,9 @@
             ${rows.length ? rows.join('') : '<div class="sb-issue-ok">✓ 현재 확인 필요한 내 이슈 없음</div>'}
           </div>
         </div>`;
+      if (alertCnt > 0 && !_didShowNotifNudge) {
+        setTimeout(() => maybeShowNotifNudge(notif), 450);
+      }
     }
     function openMyBizItems() {
       openBiz('ALL');
@@ -6063,7 +6537,50 @@
       const active = Boolean(CURRENT_USER && CURRENT_USER.name && fo.value === CURRENT_USER.name);
       btn.classList.toggle('active', active);
     }
+    let _didShowNotifNudge = false;
+    let _notifNudgeTimer = null;
+    function dismissNotifNudge() {
+      clearTimeout(_notifNudgeTimer);
+      const b = document.getElementById('sbNudgeBubble');
+      if (b) b.classList.remove('show');
+    }
+    function maybeShowNotifNudge(n) {
+      if (_didShowNotifNudge || !n || !n.totalAlerts || typeof document.querySelector !== 'function') return;
+      if (typeof window !== 'undefined' && window.innerWidth <= 920) return;
+      const bell = document.querySelector('#sbUserCard .sb-bell-btn');
+      const bubble = document.getElementById('sbNudgeBubble');
+      if (!bell || !bubble) return;
+      _didShowNotifNudge = true;
+      bell.classList.remove('ring-once');
+      void bell.offsetWidth;
+      bell.classList.add('ring-once');
+
+      const parts = [];
+      if (n.myIssues.length) parts.push(`확인필요 ${n.myIssues.length}`);
+      if (n.myTodos.length) parts.push(`진행중 ${n.myTodos.length}`);
+      if (n.myEvents.length) parts.push(`일정 ${n.myEvents.length}`);
+
+      bubble.innerHTML = `
+        <div class="sb-nudge-top">
+          <span>🔔 확인할 내 업무 ${n.totalAlerts}건</span>
+          ${parts.length ? `<span class="sb-nudge-meta">${esc(parts.join(' · '))}</span>` : ''}
+        </div>
+        <div class="sb-nudge-text">오늘 확인이 필요한 내 콘텐츠와 예정 일정이 있습니다.</div>
+        <div class="sb-nudge-acts">
+          <button type="button" class="sb-nudge-btn" onclick="dismissNotifNudge();openMyNotifModal();">지금 확인하기</button>
+          <button type="button" class="sb-nudge-close" onclick="dismissNotifNudge()">닫기</button>
+        </div>`;
+
+      const rect = bell.getBoundingClientRect();
+      bubble.style.left = Math.round(rect.right + 14) + 'px';
+      bubble.style.top = Math.max(12, Math.round(rect.top - 10)) + 'px';
+      bubble.classList.add('show');
+      clearTimeout(_notifNudgeTimer);
+      _notifNudgeTimer = setTimeout(dismissNotifNudge, 9000);
+    }
+
     function openMyNotifModal() {
+      dismissNotifNudge();
       const u = CURRENT_USER || { name: '팀원', nick: '' };
       const n = computeMyNotifications();
       document.getElementById('myNotifTitle').textContent = `${u.name || u.nick}님의 업무 알림 (${n.totalAlerts}건)`;
@@ -6074,13 +6591,11 @@
           <div>
             <div class="notif-sec-title"><span>내 콘텐츠 확인 필요 (누락 · 보완)</span><span style="color:var(--danger);">${n.myIssues.length}건</span></div>
             <div class="notif-list">
-              ${n.myIssues.slice(0, 12).map((q) => `
-                <div class="notif-item" onclick="closeMyNotifModal();${q.item ? `openModal(${q.item.rowNum})` : `openBiz('QUEUE')`}">
-                  <div style="min-width:0;">
-                    <div class="notif-item-t">${esc(q.title)}</div>
-                    <div class="notif-item-s">${esc(q.tag)} · ${esc(q.sub)}</div>
-                  </div>
+              ${n.myIssues.slice(0, 15).map((q) => `
+                <div class="notif-row-v2" title="${esc(q.title)}" onclick="closeMyNotifModal();${q.item ? `openModal(${q.item.rowNum})` : `openBiz('QUEUE')`}">
                   <span class="badge b-danger">${esc(q.tag)}</span>
+                  <div class="notif-t-v2">${esc(q.title)}</div>
+                  <div class="notif-m-v2">${esc(q.sub)}</div>
                 </div>`).join('')}
             </div>
           </div>`);
@@ -6090,14 +6605,17 @@
           <div>
             <div class="notif-sec-title"><span>내 진행중 · 탑재대기 콘텐츠</span><span style="color:var(--warn);">${n.myTodos.length}건</span></div>
             <div class="notif-list">
-              ${n.myTodos.slice(0, 12).map((it) => `
-                <div class="notif-item" onclick="closeMyNotifModal();openModal(${it.rowNum})">
-                  <div style="min-width:0;">
-                    <div class="notif-item-t">${esc(it.topic)}${it.subtopic ? ' · ' + esc(it.subtopic) : ''}</div>
-                    <div class="notif-item-s">${esc(it.biz)} · ${it.shootDate ? '촬영 ' + fmtDate(it.shootDate) : '일정 미정'}</div>
-                  </div>
-                  <span class="badge ${it.status === '개발완료' ? 'b-purple' : 'b-warn'}">${esc(it.status)}</span>
-                </div>`).join('')}
+              ${n.myTodos.slice(0, 15).map((it) => {
+                const stLbl = it.status === '개발완료' ? '탑재대기' : it.status;
+                const bCls = it.status === '개발완료' ? 'b-purple' : (it.status === '검수중' ? 'b-info' : 'b-warn');
+                const ttl = it.topic + (it.subtopic ? ' · ' + it.subtopic : '');
+                return `
+                <div class="notif-row-v2" title="${esc(ttl)}" onclick="closeMyNotifModal();openModal(${it.rowNum})">
+                  <span class="badge ${bCls}">${esc(stLbl)}</span>
+                  <div class="notif-t-v2">${esc(ttl)}</div>
+                  <div class="notif-m-v2">${esc(it.biz)} · ${it.shootDate ? '촬영 ' + fmtDate(it.shootDate) : '일정 미정'}</div>
+                </div>`;
+              }).join('')}
             </div>
           </div>`);
       }
@@ -6106,13 +6624,11 @@
           <div>
             <div class="notif-sec-title"><span>오늘 · 7일 이내 내 일정</span><span style="color:var(--accent);">${n.myEvents.length}건</span></div>
             <div class="notif-list">
-              ${n.myEvents.slice(0, 12).map((x) => `
-                <div class="notif-item" onclick="closeMyNotifModal();jumpToSchedDate('${x.e.startDate}')">
-                  <div style="min-width:0;">
-                    <div class="notif-item-t">${esc(x.p.clean)}</div>
-                    <div class="notif-item-s">${fmtKorDate(x.e.startDate)}${x.e.allDay ? ' · 종일' : ' · ' + esc(x.e.startTime)} · ${esc(x.p.membersLabel)}</div>
-                  </div>
+              ${n.myEvents.slice(0, 15).map((x) => `
+                <div class="notif-row-v2" title="${esc(x.p.clean)}" onclick="closeMyNotifModal();jumpToSchedDate('${x.e.startDate}')">
                   <span class="badge ${x.isToday ? 'b-info' : 'b-muted'}">${x.isToday ? '오늘' : esc(x.p.label)}</span>
+                  <div class="notif-t-v2">${esc(x.p.clean)}</div>
+                  <div class="notif-m-v2">${fmtKorDate(x.e.startDate)}${x.e.allDay ? ' · 종일' : ' · ' + esc(x.e.startTime)} · ${esc(x.p.membersLabel)}</div>
                 </div>`).join('')}
             </div>
           </div>`);
@@ -6630,6 +7146,7 @@
         document.body.classList.toggle('no-topbar', hideTopbar);
         document.body.classList.toggle('dash-mode', currentPage === 'dash');
         document.body.classList.toggle('sched-mode', currentPage === 'sched');
+        document.body.classList.toggle('biz-mode', currentPage === 'biz');
         document.body.classList.toggle('fullbleed-mode', currentPage === 'car' || currentPage === 'drone');
         document.body.classList.toggle('tools-mode', currentPage === 'tools');
       }
@@ -7064,13 +7581,17 @@
           }
         });
       }
-      APP.inbox.filter((x) => x.status === '신규' || x.status === '반영대기').forEach((x) => {
+      APP.inbox.filter((x) => x.status === '신규' || x.status === '반영대기' || x.status === '확인대기').forEach((x) => {
         const isBand = String(x.source || '').indexOf('밴드') !== -1;
-        const isUpd = x.matchInfo.indexOf('⚠️') === 0;
-        const tag = isBand ? '밴드 검수' : (isUpd ? '예정 할 일 업로드됨' : '신규 업로드');
+        const isYt = !isBand && (String(x.source || '').indexOf('유튜브') !== -1 || String(x.link || '').indexOf('youtube.com') !== -1 || String(x.link || '').indexOf('youtu.be') !== -1);
+        const isAutoLinked = x.status === '확인대기';
+        const mHit = String(x.matchInfo || '').match(/\((\d+)행/);
+        const linkedRowNum = mHit ? Number(mHit[1]) : 0;
+        const isUpd = String(x.matchInfo || '').indexOf('⚠️') === 0;
+        const tag = isAutoLinked ? '자동 연결됨' : (isBand ? '밴드 검수' : (isUpd ? '예정 할 일 업로드됨' : '신규 업로드'));
         const subParts = [x.source, x.date, x.biz];
         if (isBand && x.owner) subParts.push(`작성자 ${x.owner}`);
-        list.push({ kind: 'INBOX', isBand, tag, title: x.rawTitle, sub: subParts.filter(Boolean).join(' · '), link: x.link, inbox: x });
+        list.push({ kind: 'INBOX', isBand, isYt, isAutoLinked, linkedRowNum, tag, title: x.rawTitle, sub: subParts.filter(Boolean).join(' · '), link: x.link, inbox: x });
       });
       return list;
     }
@@ -8975,8 +9496,16 @@
     function editEvByKey(mapKey) { const ev = window._evMap && window._evMap[mapKey]; if (ev) openEvModal(ev); }
     function deleteEvByKey(mapKey) {
       const ev = window._evMap && window._evMap[mapKey];
-      if (!ev || !confirm(`'${parseCalEvent(ev).clean}' 일정을 삭제할까요?`)) return;
-      performDeleteEv(ev.calKey, ev.id);
+      if (!ev) return;
+      openAppConfirm({
+        icon: '🗑',
+        title: '이 일정을 삭제할까요?',
+        target: `[${ev.calName || (ev.calKey === 'dept' ? '미래교육기획부' : '미디어지원팀')}] ${parseCalEvent(ev).clean || ev.title}`,
+        sub: '구글 캘린더에서도 즉시 삭제되며 되돌릴 수 없습니다.',
+        okText: '삭제',
+      }, () => {
+        performDeleteEv(ev.calKey, ev.id);
+      });
     }
     function openContentFromEventKey(mapKey) {
       const ev = window._evMap && window._evMap[mapKey];
@@ -9127,50 +9656,95 @@
         description: document.getElementById('ev_desc').value.trim(),
         viewYear: schedYear,
         viewMonth: schedMonth,
+        fast: true,
       };
       selectedSchedDay = startDate;
-      if (!IS_GAS) {
-        if (id) {
-          APP.calendarEvents = APP.calendarEvents.filter((x) => !(x.id === id && x.calKey === (origCalKey || evCalKey)));
-          APP.calendarEvents.push({ ...payload, id });
-        } else {
-          APP.calendarEvents.push({ ...payload, id: 'local_' + Date.now() });
-        }
-        closeEvModal(); renderAll(); toast(id ? '일정을 수정했습니다. (미리보기)' : '일정을 추가했습니다. (미리보기)'); return;
+      const prevEvents = (APP.calendarEvents || []).slice();
+      const tempId = id || ('tmp_ev_' + Date.now());
+      const optimisticEv = { ...payload, id: tempId };
+
+      if (id) {
+        APP.calendarEvents = (APP.calendarEvents || []).filter((x) => !(x.id === id && x.calKey === (origCalKey || evCalKey)));
       }
-      showLoading('구글 캘린더에 저장 중...');
+      APP.calendarEvents = (APP.calendarEvents || []).concat([optimisticEv]);
+      APP.calendarEvents.sort((a, b) => (a.startDate + (a.startTime || '00:00')).localeCompare(b.startDate + (b.startTime || '00:00')));
+      closeEvModal();
+      renderAll();
+
+      if (!IS_GAS) {
+        toast(id ? '일정을 수정했습니다. (미리보기)' : '일정을 추가했습니다. (미리보기)');
+        return;
+      }
+      showFastSync(id ? '일정 수정 반영 중...' : '구글 캘린더에 저장 중...');
       google.script.run
         .withSuccessHandler((res) => {
-          mergeCalendarBucket(res.year || schedYear, res.keys || [evCalKey], res.calendarEvents || []);
-          if (res.calendarStatus) APP.calendarStatus = res.calendarStatus;
-          closeEvModal(); hideLoading(); renderAll(); saveLocalSnapshot();
-          toast(res.writtenBy && AUTH_BOOT.authEnabled ? `${res.writtenBy} 명의로 구글 캘린더에 저장했습니다.` : (id ? '구글 캘린더 일정을 수정했습니다.' : '구글 캘린더에 일정을 추가했습니다.'));
+          if (res && res.fast) {
+            if (res.id && !id) {
+              const target = (APP.calendarEvents || []).find((x) => x.id === tempId);
+              if (target) target.id = res.id;
+              renderAll();
+            }
+          } else if (res && Array.isArray(res.calendarEvents)) {
+            mergeCalendarBucket(res.year || schedYear, res.keys || [evCalKey], res.calendarEvents);
+            if (res.calendarStatus) APP.calendarStatus = res.calendarStatus;
+            renderAll();
+          }
+          saveLocalSnapshot();
+          doneFastSync('캘린더 저장됨');
+          toast(res && res.writtenBy && AUTH_BOOT.authEnabled ? `${res.writtenBy} 명의로 저장했습니다.` : (id ? '일정을 수정했습니다.' : '일정을 추가했습니다.'));
         })
-        .withFailureHandler((err) => { hideLoading(); handleGasError(err); })
+        .withFailureHandler((err) => {
+          APP.calendarEvents = prevEvents;
+          renderAll();
+          hideFastSyncNow();
+          handleGasError(err);
+        })
         .apiSaveCalendarEvent(payload, AUTH_TOKEN);
     }
 
     function deleteEvModal() {
       const id = document.getElementById('ev_id').value;
       const calKey = document.getElementById('ev_origCalKey').value || evCalKey;
-      if (!id || !confirm('이 일정을 삭제할까요?')) return;
-      closeEvModal();
-      performDeleteEv(calKey, id);
+      const titleTxt = (document.getElementById('ev_title') && document.getElementById('ev_title').value) || '선택한 일정';
+      if (!id) return;
+      openAppConfirm({
+        icon: '🗑',
+        title: '이 일정을 삭제할까요?',
+        target: titleTxt,
+        sub: '구글 캘린더에서도 즉시 삭제되며 되돌릴 수 없습니다.',
+        okText: '삭제',
+      }, () => {
+        closeEvModal();
+        performDeleteEv(calKey, id);
+      });
     }
     function performDeleteEv(calKey, id) {
+      const prevEvents = (APP.calendarEvents || []).slice();
+      APP.calendarEvents = (APP.calendarEvents || []).filter((x) => !(x.id === id && x.calKey === calKey));
+      renderAll();
       if (!IS_GAS) {
-        APP.calendarEvents = APP.calendarEvents.filter((x) => !(x.id === id && x.calKey === calKey));
-        renderAll(); toast('일정을 삭제했습니다. (미리보기)'); return;
+        toast('일정을 삭제했습니다. (미리보기)');
+        return;
       }
-      showLoading('일정 삭제 중...');
+      showFastSync('일정 삭제 중...');
       google.script.run
         .withSuccessHandler((res) => {
-          mergeCalendarBucket(res.year || schedYear, res.keys || [calKey], res.calendarEvents || []);
-          if (res.calendarStatus) APP.calendarStatus = res.calendarStatus;
-          hideLoading(); renderAll(); saveLocalSnapshot(); toast('구글 캘린더 일정을 삭제했습니다.');
+          if (res && !res.fast && Array.isArray(res.calendarEvents)) {
+            mergeCalendarBucket(res.year || schedYear, res.keys || [calKey], res.calendarEvents);
+            if (res.calendarStatus) APP.calendarStatus = res.calendarStatus;
+            renderAll();
+          }
+          saveLocalSnapshot();
+          doneFastSync('삭제됨');
+          toast('구글 캘린더 일정을 삭제했습니다.');
         })
-        .withFailureHandler((err) => { hideLoading(); handleGasError(err); })
-        .apiDeleteCalendarEvent(calKey, id, schedYear, schedMonth, AUTH_TOKEN);
+        .withFailureHandler((err) => {
+          APP.calendarEvents = prevEvents;
+          renderAll();
+          hideFastSyncNow();
+          handleGasError(err);
+        })
+        .apiDeleteCalendarEvent(calKey, id, schedYear, schedMonth, AUTH_TOKEN, true);
     }
 
     /* ==================== 3. CONTENT HUB (8 BIZ TABS) ==================== */
@@ -9189,31 +9763,61 @@
     function renderBizTabs(allYearItems) {
       const qCnt = buildQueueItems().length;
       const visBiz = getVisibleBizList(allYearItems);
-      const allUnits = sumCountedUnits(allYearItems);
-      const allPlan = sumItemUnits(allYearItems.filter((x) => !isCountedItem(x)));
-      const allBtn = `
-        <button type="button" class="biz-pill-tab biz-pill-all ${selectedBiz === 'ALL' ? 'active' : ''}" title="전체 ${allUnits.toLocaleString()}편${allPlan ? ' (촬영예정 ' + allPlan + '편 제외)' : ''}" onclick="openBiz('ALL')">
-          <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-          <span>전체</span>
-          <span class="biz-tab-cnt">${allUnits.toLocaleString()}</span>
-        </button>`;
+      const calcDevUnits = (list) => list.reduce((acc, it) => {
+        if (isItemTopicExcluded(it)) return acc;
+        const ok = it.status === '개발완료' || (it.status === '탑재완료' && it.uploadDate && it.regCount > 0);
+        return acc + (ok ? (Number(it.count) > 0 ? Number(it.count) : 1) : 0);
+      }, 0);
+
+      let totDevAll = 0;
+      let totDenomAll = 0;
       const midBtns = visBiz.map((b) => {
         const bList = allYearItems.filter((x) => x.biz === b);
         const cnt = sumCountedUnits(bList);
+        const devU = calcDevUnits(bList);
+        const g = (PRESETS[b] && Number(PRESETS[b].goal) > 0) ? Number(PRESETS[b].goal) : 0;
+        const denom = g > 0 ? g : cnt;
+        const pct = denom > 0 ? Math.round((devU / denom) * 100) : 0;
+        const isOver = g > 0 && pct > 100;
+        totDevAll += devU;
+        totDenomAll += denom;
         const planCnt = sumItemUnits(bList.filter((x) => !isCountedItem(x)));
         const sb = b.replace(/\\/g, '\\\\').replace(/\x27/g, "\\'");
+        const tip = g > 0
+          ? `${esc(b)} — 개발(탑재대기 포함) ${devU}편 / 연간 목표 ${g}편 (${pct}%)${planCnt ? ' · 촬영예정 ' + planCnt + '편 제외' : ''}`
+          : `${esc(b)} — 개발(탑재대기 포함) ${devU}편 / 전체 ${cnt}편 (${pct}%)${planCnt ? ' · 촬영예정 ' + planCnt + '편 제외' : ''}`;
         return `
-          <button type="button" class="biz-tab-eq ${selectedBiz === b ? 'active' : ''}" title="${esc(b)} ${cnt.toLocaleString()}편${planCnt ? ' (촬영예정 ' + planCnt + '편 제외)' : ''}" onclick="openBiz('${sb}')">
+          <button type="button" class="biz-tab-eq v2-tab ${selectedBiz === b ? 'active' : ''} ${isOver ? 'is-over' : ''}" title="${tip}" onclick="openBiz('${sb}')">
             <span class="biz-tab-lbl">${esc(b)}</span>
-            <span class="biz-tab-cnt">${cnt.toLocaleString()}</span>
+            <div class="biz-tab-meta">
+              <span class="biz-tab-frac">${g > 0 ? '<i class="biz-goal-dot" title="연간 목표 기준"></i>' : ''}${devU}/${denom}</span>
+              <span class="biz-tab-pct ${isOver ? 'is-over' : ''}">${pct}%</span>
+            </div>
+            <span class="biz-tab-bar"><i style="width:${Math.min(100, pct)}%;"></i></span>
           </button>`;
       }).join('');
-      const queueBtn = `
-        <button type="button" class="biz-pill-tab biz-pill-queue ${qCnt > 0 ? 'has-alert' : ''} ${selectedBiz === 'QUEUE' ? 'active' : ''}" onclick="openBiz('QUEUE')">
-          <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span>확인 필요</span>
-          <span class="biz-tab-cnt">${qCnt}</span>
+
+      const allPct = totDenomAll > 0 ? Math.round((totDevAll / totDenomAll) * 100) : 0;
+      const allBtn = `
+        <button type="button" class="biz-pill-tab biz-pill-all v2-all ${selectedBiz === 'ALL' ? 'active' : ''}" title="전체 개발 ${totDevAll}/${totDenomAll} (${allPct}%)" onclick="openBiz('ALL')">
+          <span style="display:inline-flex;align-items:center;gap:5px;">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>전체</span>
+          </span>
+          <span class="biz-pill-sub">${totDevAll}/${totDenomAll} · ${allPct}%</span>
         </button>`;
+
+      const bellSvg = `<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`;
+      const queueBtn = qCnt > 0
+        ? `<button type="button" class="biz-pill-tab biz-pill-queue has-alert ${selectedBiz === 'QUEUE' ? 'active' : ''}" onclick="openBiz('QUEUE')">
+             ${bellSvg}
+             <span>확인 필요</span>
+             <span class="biz-tab-cnt">${qCnt}</span>
+           </button>`
+        : `<button type="button" class="biz-pill-tab biz-pill-queue is-zero ${selectedBiz === 'QUEUE' ? 'active' : ''}" title="확인 필요 0건 (클릭해 확인 완료 내역 보기)" onclick="openBiz('QUEUE')">
+             ${bellSvg}
+           </button>`;
+
       document.getElementById('bizTabsBar').innerHTML = `
         ${allBtn}
         <span class="biz-tab-div"></span>
@@ -9529,9 +10133,31 @@
       document.getElementById('btDone').textContent = done.toLocaleString();
       const pipeEl = document.getElementById('bPipeBar');
       if (pipeEl) pipeEl.innerHTML = renderPipeBarSegments(bizPs);
-      document.getElementById('bPct').textContent = `공정 ${bizPs.progPct}%`;
+      const curGoal = (selectedBiz !== 'ALL' && PRESETS[selectedBiz] && Number(PRESETS[selectedBiz].goal) > 0)
+        ? Number(PRESETS[selectedBiz].goal)
+        : 0;
+      const capPct = curGoal > 0 ? Math.round((dev / curGoal) * 100) : bizPs.progPct;
+      const capOver = curGoal > 0 && capPct > 100;
+      const capClamp = Math.min(100, Math.max(0, capPct));
+      const capMeter = document.getElementById('bCapMeter');
+      const capFill = document.getElementById('bCapFill');
+      const capLbl = document.getElementById('bCapLbl');
+      if (capFill) {
+        capFill.style.width = capClamp + '%';
+        capFill.classList.toggle('is-over', capOver);
+      }
+      if (capMeter) {
+        capMeter.classList.toggle('is-low', capClamp < 72);
+        capMeter.classList.toggle('is-very-low', capClamp < 32);
+      }
+      if (capLbl) capLbl.textContent = curGoal > 0 ? (capOver ? '초과달성' : '목표달성') : '공정률';
+      document.getElementById('bPct').textContent = `${capPct}%`;
       const pctSubEl = document.getElementById('bPctSub');
-      if (pctSubEl) pctSubEl.textContent = `탑재완료 ${bizPs.doneU.toLocaleString()}/${bizPs.totU.toLocaleString()} (${bizPs.donePct}%)${exclUnits ? ' · 제외 ' + exclUnits.toLocaleString() + '편 미포함' : ''}`;
+      if (pctSubEl) {
+        pctSubEl.textContent = curGoal > 0
+          ? `목표 ${curGoal.toLocaleString()}편 · 탑재 ${bizPs.doneU.toLocaleString()}편${exclUnits ? ' · 제외 ' + exclUnits.toLocaleString() : ''}`
+          : `탑재 ${bizPs.doneU.toLocaleString()}/${bizPs.totU.toLocaleString()}편${exclUnits ? ' · 제외 ' + exclUnits.toLocaleString() : ''}`;
+      }
 
       const pillsEl = document.getElementById('bizStagePills');
       if (pillsEl) {
@@ -9683,7 +10309,9 @@
                 </div>
                 <div class="biz-grp-item-bot">
                   <div class="pipe-bar">${renderPipeBarSegments(ps)}</div>
-                  <span class="biz-grp-item-stat" style="color:${pctColor};">${g.excluded ? `제외 · ${g.totU}편` : `<b>${ps.progPct}%</b> <span style="font-weight:600;color:var(--muted);">(${ps.doneU}/${ps.totU})</span>`}</span>
+                  ${g.excluded
+                    ? `<span class="biz-grp-excl-stat">제외 · ${g.totU}편</span>`
+                    : `<span class="biz-grp-pct" style="color:${pctColor};">${ps.progPct}%</span><span class="biz-grp-cnt">(${ps.doneU}/${ps.totU})</span>`}
                 </div>
               </button>`;
           }).join('');
@@ -9715,7 +10343,6 @@
                     ${activeGroup.excluded ? '<span class="excl-pill">총합 집계 제외됨</span>' : (activeGroup.mineCnt > 0 ? '<span class="mine-pill" style="margin-left:0;">내 담당</span>' : '')}
                   </div>
                   <div class="biz-detail-r">
-                    <div class="pipe-bar" style="width:110px;">${renderPipeBarSegments(agPs)}</div>
                     <span class="group-stat" style="min-width:auto;color:${activeGroup.excluded ? 'var(--muted)' : (agAllDone ? 'var(--success)' : 'var(--accent)')};">공정 ${agPs.progPct}% <span style="font-weight:600;color:var(--muted);">(탑재 ${agPs.doneU}/${agPs.totU})</span></span>
                     <button type="button" class="topic-excl-btn ${activeGroup.excluded ? 'is-excl' : ''}" title="이 주제 전체를 홈·콘텐츠 관리 총합 집계에서 제외/포함 (성과 보고서에는 정상 포함)" onclick="toggleTopicExclude('${agBizSafe}', '${agSk}')">
                       <span class="sw"></span>
@@ -9778,22 +10405,60 @@
         document.querySelectorAll('#qSeg button').forEach((b) => b.classList.toggle('active', b.dataset.qf === 'ALL'));
       }
 
+      const trashSvg = `<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`;
       const list = queueFilter === 'DISMISSED' ? dismissedIssues : (queueFilter === 'ISSUE' ? issues : queueFilter === 'INBOX' ? inboxes : all);
       document.getElementById('queueCard').innerHTML = list.map((t) => {
         if (t.kind === 'INBOX') {
           const x = t.inbox;
           const isBand = Boolean(t.isBand || String(x.source || '').indexOf('밴드') !== -1);
-          const tagCls = isBand ? 'cat-band' : (t.tag.indexOf('예정') !== -1 ? 'cat-leave' : 'cat-shoot');
+          const isYt = Boolean(t.isYt || (!isBand && (String(x.source || '').indexOf('유튜브') !== -1 || String(x.link || '').indexOf('youtube.com') !== -1 || String(x.link || '').indexOf('youtu.be') !== -1)));
+          const srcCls = isBand ? 'q-src-band' : (isYt ? 'q-src-yt' : 'q-src-web');
+          const srcTxt = isBand ? '🟢 네이버 밴드' : (isYt ? '🔴 유튜브' : ('🔵 ' + (x.source || '홈페이지')));
           const thumbMini = isBand && x.thumbUrl
             ? `<a href="${esc(t.link || '#')}" target="_blank" rel="noopener noreferrer" title="네이버 밴드 게시글 열기"><img class="q-band-thumb" src="${esc(x.thumbUrl)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'"></a>`
             : '';
+
+          if (t.isAutoLinked) {
+            const linkedItem = t.linkedRowNum ? (APP.items || []).find((m) => m.rowNum === t.linkedRowNum) : null;
+            const linkedLabel = linkedItem
+              ? `${linkedItem.topic}${linkedItem.subtopic ? ' — ' + linkedItem.subtopic : ''}${linkedItem.owner ? ' · ' + linkedItem.owner : ''}`
+              : (x.matchInfo || '기존 콘텐츠에 자동 연결됨');
+            return `
+              <div class="queue-row is-autolinked">
+                <div class="q-band-wrap">
+                  ${thumbMini}
+                  <div style="min-width:0;">
+                    <div class="queue-meta">
+                      <span class="q-src-badge ${srcCls}">${esc(srcTxt)}</span>
+                      <span class="q-state-pill linked">🔗 자동 연결됨</span>
+                      <span>${esc(t.sub)}</span>
+                      ${t.link ? `<a href="${esc(t.link)}" target="_blank" rel="noopener noreferrer" style="color:${isBand ? '#059669' : 'var(--accent)'};text-decoration:none;font-weight:700;">${isBand ? 'BAND ↗' : '원문 ↗'}</a>` : ''}
+                    </div>
+                    <div class="queue-title">${esc(t.title)}</div>
+                    <div class="q-linked-box">
+                      <span style="color:var(--accent);font-weight:900;">↳ 연결된 콘텐츠:</span>
+                      <span>${esc(linkedLabel)}</span>
+                      ${x.matchInfo ? `<span class="q-linked-chg">${esc(x.matchInfo)}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <div class="queue-btns">
+                  <button type="button" class="act-btn finish" title="자동 연결 이상 없음 — 확인 처리" onclick="ackInboxItem(${x.rowNum})">✓ 확인</button>
+                  ${t.linkedRowNum ? `<button type="button" class="act-btn" title="연결된 콘텐츠 수정 창 열기" onclick="openModal(${t.linkedRowNum})">콘텐츠 수정</button>` : ''}
+                  <button type="button" class="act-btn" title="다른 기존 콘텐츠로 다시 연결" onclick="openBandLinkModal(${x.rowNum})">다른 콘텐츠로 연결</button>
+                  <button type="button" class="q-trash-btn" title="수집 목록에서 제외 (자동 연결 해제)" onclick="dismissInbox(${x.rowNum})">${trashSvg}</button>
+                </div>
+              </div>`;
+          }
+
           return `
             <div class="queue-row">
               <div class="q-band-wrap">
                 ${thumbMini}
                 <div style="min-width:0;">
                   <div class="queue-meta">
-                    <span class="cat-tag ${tagCls}">${esc(t.tag)}</span>
+                    <span class="q-src-badge ${srcCls}">${esc(srcTxt)}</span>
+                    <span class="q-state-pill unlinked">미연결 신규</span>
                     <span>${esc(t.sub)}</span>
                     ${t.link ? `<a href="${esc(t.link)}" target="_blank" rel="noopener noreferrer" style="color:${isBand ? '#059669' : 'var(--accent)'};text-decoration:none;font-weight:700;">${isBand ? 'BAND ↗' : '원문 ↗'}</a>` : ''}
                   </div>
@@ -9801,12 +10466,9 @@
                 </div>
               </div>
               <div class="queue-btns">
-                ${isBand
-                  ? `<button class="act-btn" title="이미 등록된 콘텐츠에 검수중(90%) + BAND 링크 연결" onclick="openBandLinkModal(${x.rowNum})">기존 콘텐츠 연결</button>
-                     <button class="act-btn finish" title="제목·작성자·BAND 링크가 채워진 새 콘텐츠 등록 창 열기" onclick="openModalFromBandInbox(${x.rowNum})">새 콘텐츠 등록</button>`
-                  : OWNERS.map((o) => `<button class="act-btn" title="${o} 담당으로 반영" onclick="quickApproveInbox(${x.rowNum}, '${o}')">${o}</button>`).join('')
-                }
-                <button class="btn btn-xs btn-ghost" onclick="dismissInbox(${x.rowNum})">제외</button>
+                <button type="button" class="act-btn" title="이미 등록된 콘텐츠에 연결" onclick="openBandLinkModal(${x.rowNum})">기존 콘텐츠 연결</button>
+                <button type="button" class="act-btn finish" title="제목·날짜·링크가 채워진 새 콘텐츠 등록 창 열기" onclick="openModalFromBandInbox(${x.rowNum})">새 콘텐츠 등록</button>
+                <button type="button" class="q-trash-btn" title="수집 목록에서 제외" onclick="dismissInbox(${x.rowNum})">${trashSvg}</button>
               </div>
             </div>`;
         }
@@ -9822,10 +10484,33 @@
               <button class="btn btn-xs" onclick="openModal(${t.item.rowNum})">수정</button>
               ${t.dismissed
                 ? `<button class="btn btn-xs btn-ghost" title="다시 확인 필요 목록으로 복원" onclick="restoreQueueIssue('${safeKey}')">복원</button>`
-                : `<button class="btn btn-xs btn-ghost" title="이상 없음 — 이 확인 알림을 해제합니다" onclick="dismissQueueIssue('${safeKey}')">확인 완료</button>`}
+                : `<button class="btn btn-xs btn-ghost" title="이상 없음 — 이 확인 알림을 해제합니다" onclick="dismissQueueIssue('${safeKey}')">✓ 확인</button>`}
             </div>
           </div>`;
       }).join('') || '<div style="text-align:center;padding:48px;color:var(--muted);">확인할 항목이 없습니다.</div>';
+    }
+
+    function ackInboxItem(rowNum) {
+      const it = (APP.inbox || []).find((x) => x.rowNum === rowNum);
+      if (!it) return;
+      const prevStatus = it.status;
+      it.status = '반영완료';
+      renderAll();
+      toast('확인 처리했습니다.');
+      if (!IS_GAS) return;
+      showFastSync('확인 저장 중...');
+      google.script.run
+        .withSuccessHandler(() => {
+          saveLocalSnapshot();
+          doneFastSync('저장됨');
+        })
+        .withFailureHandler((err) => {
+          it.status = prevStatus;
+          renderAll();
+          hideFastSyncNow();
+          handleGasError(err);
+        })
+        .apiAckInboxItem(rowNum, AUTH_TOKEN);
     }
 
     function persistDismissedIssues(nextSet, prevArr, okMsg) {
@@ -10015,23 +10700,30 @@
     function openModalFromBandInbox(inboxRowNum) {
       const item = APP.inbox.find((x) => x.rowNum === inboxRowNum);
       if (!item) return;
+      const isBand = String(item.source || '').indexOf('밴드') !== -1;
+      const isYt = !isBand && (String(item.source || '').indexOf('유튜브') !== -1 || String(item.link || '').indexOf('youtube.com') !== -1 || String(item.link || '').indexOf('youtu.be') !== -1);
       openModal();
-      document.getElementById('modalTitle').textContent = '밴드 검수 콘텐츠 등록';
+      document.getElementById('modalTitle').textContent = isBand ? '밴드 검수 콘텐츠 등록' : '자동 수집 콘텐츠 등록';
       document.getElementById('m_inboxRowNum').value = String(inboxRowNum);
       const bizCand = item.biz && ACTIVE_BIZ_LIST.indexOf(item.biz) !== -1 ? item.biz : mBiz;
       mBiz = bizCand;
       if (item.owner && OWNERS.indexOf(item.owner) !== -1) mOwner = item.owner;
-      mStatus = '검수중';
+      mStatus = isBand ? '검수중' : '탑재완료';
       mMedia = {};
-      MEDIA_KEYS.forEach((k) => { mMedia[k] = false; });
+      const presetTokens = String(item.mediaPreset || '').split(/[,+/ ]+/).map((s) => s.trim()).filter(Boolean);
+      MEDIA_KEYS.forEach((k) => {
+        mMedia[k] = !isBand && (presetTokens.indexOf(k) !== -1 || (isYt && k === '유튜브'));
+      });
       document.getElementById('m_title').value = item.topic || item.rawTitle || '';
       document.getElementById('m_subtopic').value = item.subtopic || '';
       document.getElementById('m_episode').value = item.episode || '';
-      document.getElementById('m_shootDate').value = item.date || localTodayIso();
-      document.getElementById('m_mainDate').value = '';
-      document.getElementById('m_bandUrl').value = item.link || '';
+      document.getElementById('m_shootDate').value = isBand ? (item.date || localTodayIso()) : '';
+      document.getElementById('m_mainDate').value = isBand ? '' : (item.date || localTodayIso());
+      document.getElementById('m_bandUrl').value = isBand ? (item.link || '') : '';
+      document.getElementById('m_ytUrl').value = isYt ? (item.link || '') : '';
+      document.getElementById('m_webUrl').value = (!isBand && !isYt) ? (item.link || '') : '';
       document.getElementById('m_thumbUrl').value = item.thumbUrl || '';
-      document.getElementById('m_note').value = '밴드 검수 연동';
+      document.getElementById('m_note').value = isBand ? '밴드 검수 연동' : (item.source ? item.source + ' 자동수집' : '자동수집');
       if (PRESETS[mBiz] && PRESETS[mBiz].org) document.getElementById('m_org').value = PRESETS[mBiz].org;
       _modalSubjectManual = false;
       mSubject = detectAutoSubject(document.getElementById('m_org').value, mBiz);
@@ -10946,6 +11638,38 @@
         : (schema.template === 'title_inst' ? document.getElementById('m_title') : document.getElementById('m_subtopic'));
       if (focusEl) focusEl.focus();
     }
+    let _seriesRenameCb = null;
+    function openSeriesRenamePrompt(oldTopic, newTopic, siblings, onChoice) {
+      const bg = document.getElementById('seriesRenameBg');
+      if (!bg) { if (onChoice) onChoice('one'); return; }
+      _seriesRenameCb = onChoice || null;
+      const ttl = document.getElementById('srTitle');
+      if (ttl) ttl.textContent = `같은 시리즈 콘텐츠가 ${siblings.length}건 더 있습니다`;
+      const diff = document.getElementById('srDiffBox');
+      if (diff) {
+        diff.innerHTML = `<span style="color:var(--muted);text-decoration:line-through;">${esc(oldTopic)}</span> <span style="margin:0 6px;color:var(--accent);font-weight:900;">→</span> <strong style="color:var(--navy-900);">${esc(newTopic)}</strong>`;
+      }
+      const list = document.getElementById('srSibList');
+      if (list) {
+        const shown = siblings.slice(0, 6);
+        list.innerHTML = shown.map((x) => {
+          const ep = x.episode && x.episode !== '0' ? `[${esc(x.episode)}차시] ` : '';
+          const sub = esc(x.subtopic || x.topic || '(제목 없음)');
+          return `<div class="series-cfm-row"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${ep}${sub}</span><span style="flex-shrink:0;color:var(--subtle);font-size:11px;">${esc(x.owner || '')}</span></div>`;
+        }).join('') + (siblings.length > 6 ? `<div class="series-cfm-row" style="justify-content:center;color:var(--muted);font-weight:700;">외 ${siblings.length - 6}건 더 있음</div>` : '');
+      }
+      const allBtn = document.getElementById('srAllBtn');
+      if (allBtn) allBtn.textContent = `전체 ${siblings.length + 1}건 모두 변경`;
+      bg.classList.add('open');
+    }
+    function closeSeriesRenamePrompt(choice) {
+      const bg = document.getElementById('seriesRenameBg');
+      if (bg) bg.classList.remove('open');
+      const cb = _seriesRenameCb;
+      _seriesRenameCb = null;
+      if (cb) cb(choice || 'cancel');
+    }
+
     function saveModal(e) {
       if (e && e.preventDefault) e.preventDefault();
       const keepOpen = _modalKeepOpen;
@@ -11026,40 +11750,115 @@
         document.getElementById('m_episode').value.trim()
       );
       const srcInboxRowNum = Number((document.getElementById('m_inboxRowNum') && document.getElementById('m_inboxRowNum').value) || 0);
-      saveItemPayload({
+      const singlePayload = {
         ...base,
         rowNum: rowNum ? Number(rowNum) : null,
         sourceInboxRowNum: srcInboxRowNum || undefined,
         topic: topicVal,
         subtopic: spSingle.subtopic,
         episode: spSingle.episode,
-      }, rowNum ? '수정했습니다.' : (srcInboxRowNum ? '검수중(90%) 콘텐츠로 등록했습니다.' : '등록했습니다.'), keepOpen);
+      };
+
+      // #13 시리즈(주제)명 수정 시 동일 시리즈 회차 일괄 변경 확인
+      if (rowNum) {
+        const origItem = (APP.items || []).find((x) => x.rowNum === Number(rowNum));
+        if (origItem && origItem.topic && origItem.topic !== topicVal && origItem.biz === base.biz) {
+          const sibs = (APP.items || []).filter((x) => x.rowNum !== origItem.rowNum && x.biz === origItem.biz && x.topic === origItem.topic);
+          if (sibs.length > 0) {
+            openSeriesRenamePrompt(origItem.topic, topicVal, sibs, (choice) => {
+              if (choice === 'cancel') return;
+              if (choice === 'all') {
+                saveItemPayload({ ...singlePayload, renameSeriesFrom: origItem.topic }, `시리즈명 ${sibs.length + 1}건을 모두 변경했습니다.`, keepOpen);
+              } else {
+                saveItemPayload(singlePayload, '수정했습니다.', keepOpen);
+              }
+            });
+            return;
+          }
+        }
+      }
+
+      saveItemPayload(singlePayload, rowNum ? '수정했습니다.' : (srcInboxRowNum ? '검수중(90%) 콘텐츠로 등록했습니다.' : '등록했습니다.'), keepOpen);
     }
     function saveItemPayload(payload, okMsg, keepOpen) {
-      if (!IS_GAS) {
-        const regCount = MEDIA_KEYS.filter((k) => payload.media[k]).length * payload.count;
-        const year = payload.uploadDate ? Number(payload.uploadDate.slice(0, 4)) : payload.shootDate ? Number(payload.shootDate.slice(0, 4)) : 2026;
-        const quarter = payload.uploadDate ? Math.ceil(Number(payload.uploadDate.slice(5, 7)) / 3) + '/4' : '';
-        if (payload.rowNum) { const i = APP.items.findIndex((x) => x.rowNum === payload.rowNum); if (i !== -1) APP.items[i] = { ...APP.items[i], ...payload, regCount, year, quarter }; }
-        else APP.items.push({ ...payload, rowNum: 9000 + APP.items.length, regCount, year, quarter });
-        if (payload.sourceInboxRowNum) {
-          const inb = APP.inbox.find((x) => x.rowNum === payload.sourceInboxRowNum);
-          if (inb) inb.status = '반영완료';
+      const regCount = MEDIA_KEYS.filter((k) => payload.media && payload.media[k]).length * (Number(payload.count) || 1);
+      const year = payload.uploadDate ? Number(payload.uploadDate.slice(0, 4)) : payload.shootDate ? Number(payload.shootDate.slice(0, 4)) : 2026;
+      const quarter = payload.uploadDate ? Math.ceil(Number(payload.uploadDate.slice(5, 7)) / 3) + '/4' : '';
+
+      // #14 Optimistic UI: 실패 시 복원용 스냅샷
+      const prevItems = (APP.items || []).map((x) => ({ ...x, media: { ...(x.media || {}) } }));
+      const prevInbox = (APP.inbox || []).map((x) => ({ ...x }));
+      const prevExcl = Array.from(EXCLUDED_TOPICS);
+      let tempRowNum = null;
+
+      if (payload.rowNum) {
+        const i = APP.items.findIndex((x) => x.rowNum === payload.rowNum);
+        if (i !== -1) APP.items[i] = { ...APP.items[i], ...payload, regCount, year, quarter };
+        if (payload.renameSeriesFrom && payload.renameSeriesFrom !== payload.topic) {
+          APP.items.forEach((x) => {
+            if (x.biz === payload.biz && x.topic === payload.renameSeriesFrom) {
+              x.topic = payload.topic;
+            }
+          });
+          const oldKey = getTopicExcludeId(payload.biz, payload.renameSeriesFrom);
+          const newKey = getTopicExcludeId(payload.biz, payload.topic);
+          if (EXCLUDED_TOPICS.has(oldKey)) {
+            const nextEx = Array.from(EXCLUDED_TOPICS).map((k) => (k === oldKey ? newKey : k));
+            APP.excludedTopics = nextEx;
+            applyExcludedTopics(nextEx);
+          }
         }
-        if (keepOpen) { renderAll(); resetModalForNextEntry(); toast(okMsg + ' 다음 항목을 입력해 주세요.'); }
-        else { closeModal(); renderAll(); toast(okMsg); }
-        return;
+      } else {
+        tempRowNum = IS_GAS ? -(Date.now() + Math.floor(Math.random() * 1000)) : (9000 + APP.items.length);
+        APP.items.push({ ...payload, rowNum: tempRowNum, regCount, year, quarter });
       }
-      showLoading('저장 중...');
+      if (payload.sourceInboxRowNum) {
+        const inb = (APP.inbox || []).find((x) => x.rowNum === payload.sourceInboxRowNum);
+        if (inb) inb.status = '반영완료';
+      }
+
+      // 즉시 화면 반영 (0ms)
+      if (keepOpen) {
+        renderAll();
+        resetModalForNextEntry();
+        toast(okMsg + ' 다음 항목을 입력해 주세요.');
+      } else {
+        closeModal();
+        renderAll();
+        toast(okMsg);
+      }
+
+      if (!IS_GAS) return;
+
+      showFastSync('시트 저장 중...');
       google.script.run
         .withSuccessHandler((res) => {
-          applyData(res.data, false);
-          hideLoading();
-          if (keepOpen) { resetModalForNextEntry(); toast(okMsg + ' 다음 항목을 입력해 주세요.'); }
-          else { closeModal(); toast(okMsg); }
+          if (tempRowNum !== null && res && res.rowNum) {
+            const created = (APP.items || []).find((x) => x.rowNum === tempRowNum);
+            if (created) created.rowNum = Number(res.rowNum);
+          }
+          if (res && Array.isArray(res.excludedTopics)) {
+            APP.excludedTopics = res.excludedTopics;
+            applyExcludedTopics(res.excludedTopics);
+          }
+          if (res && res.data) {
+            applyData(res.data, false);
+          } else {
+            saveLocalSnapshot();
+            if (tempRowNum !== null) renderAll();
+          }
+          doneFastSync('저장 완료');
         })
-        .withFailureHandler((e) => { hideLoading(); handleGasError(e); })
-        .apiSaveItem(payload, AUTH_TOKEN);
+        .withFailureHandler((e) => {
+          APP.items = prevItems;
+          APP.inbox = prevInbox;
+          APP.excludedTopics = prevExcl;
+          applyExcludedTopics(prevExcl);
+          hideFastSyncNow();
+          renderAll();
+          handleGasError(e);
+        })
+        .apiSaveItem({ ...payload, fast: true }, AUTH_TOKEN);
     }
     function saveItemsBatchPayload(payloads) {
       const n = payloads.length;
@@ -11085,10 +11884,38 @@
     }
     function deleteModal() {
       const r = Number(document.getElementById('m_rowNum').value);
-      if (!r || !confirm('삭제할까요?')) return;
-      if (!IS_GAS) { APP.items = APP.items.filter((x) => x.rowNum !== r); closeModal(); renderAll(); toast('삭제했습니다.'); return; }
-      showLoading('삭제 중...');
-      google.script.run.withSuccessHandler((res) => { closeModal(); applyData(res.data); hideLoading(); toast('삭제했습니다.'); }).withFailureHandler((e) => { hideLoading(); handleGasError(e); }).apiDeleteItem(r, AUTH_TOKEN);
+      if (!r) return;
+      const it = (APP.items || []).find((x) => x.rowNum === r);
+      const label = it ? `${it.biz || ''} · ${it.topic || ''}${it.subtopic ? ' — ' + it.subtopic : ''}` : `행 #${r}`;
+      openAppConfirm({
+        title: '이 콘텐츠를 삭제할까요?',
+        target: label,
+        sub: '삭제된 콘텐츠는 시트와 목록에서 즉시 제거됩니다.',
+        okText: '삭제',
+      }, () => {
+        const prevItems = (APP.items || []).map((x) => ({ ...x, media: { ...(x.media || {}) } }));
+        APP.items = (APP.items || [])
+          .filter((x) => x.rowNum !== r)
+          .map((x) => (x.rowNum > r ? { ...x, rowNum: x.rowNum - 1 } : x));
+        closeModal();
+        renderAll();
+        toast('삭제했습니다.');
+        if (!IS_GAS) return;
+        showFastSync('삭제 반영 중...');
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res && res.data) applyData(res.data, false);
+            else saveLocalSnapshot();
+            doneFastSync('삭제 완료');
+          })
+          .withFailureHandler((e) => {
+            APP.items = prevItems;
+            hideFastSyncNow();
+            renderAll();
+            handleGasError(e);
+          })
+          .apiDeleteItem(r, AUTH_TOKEN, true);
+      });
     }
 
     /* ==================== 5. OFFICIAL REPORTS (FORMS 4, 2, 3) ==================== */
@@ -12710,6 +13537,33 @@
       media: '탑재 매체',
     };
 
+    function anchorSettingsModalBox() {
+      const box = document.getElementById('settingsModalBox');
+      if (!box) return;
+      const vw = window.innerWidth || 1280;
+      const vh = window.innerHeight || 800;
+      const maxW = Math.min(1080, vw - 32);
+      const left = Math.max(16, Math.round((vw - maxW) / 2));
+      const top = Math.max(20, Math.min(68, Math.round((vh - 680) / 2)));
+      box.style.marginLeft = left + 'px';
+      box.style.marginTop = top + 'px';
+      box.style.marginBottom = '24px';
+    }
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', () => {
+        const bg = document.getElementById('settingsModalBg');
+        if (bg && bg.classList.contains('open')) anchorSettingsModalBox();
+      });
+    }
+
+    function renderBizRenameBannerHtml(b) {
+      if (!b || !b.origName) return '';
+      const nextName = String(b.name || '').trim();
+      if (!nextName || nextName === b.origName) return '';
+      const cnt = (APP.items || []).filter((x) => x.biz === b.origName).length;
+      return `<div class="bmc-rename-banner">🔄 <strong>'${esc(b.origName)}' → '${esc(nextName)}'</strong> 사업명 변경 감지 — 저장 시 기존 콘텐츠 <strong>${cnt}건</strong>과 자동수집함·제외설정이 새 이름으로 자동 일괄 변경됩니다.</div>`;
+    }
+
     function openSettingsModal(tab) {
       settingsTab = tab || 'team';
       teamDraft = (TEAM_CONFIG.members || []).map((m) => ({
@@ -12722,6 +13576,7 @@
         const base = BIZ_TEMPLATES[b.template] || BIZ_TEMPLATES.default;
         const rf = (b.fields && typeof b.fields === 'object') ? b.fields : {};
         return {
+          origName: b.name || '',
           name: b.name || '',
           active: b.active !== false,
           org: b.org || '',
@@ -12754,6 +13609,7 @@
       renderTeamDraft();
       renderBizDraft();
       renderAuthSettingsPane();
+      anchorSettingsModalBox();
       document.getElementById('settingsModalBg').classList.add('open');
     }
     function closeSettingsModal() {
@@ -12830,6 +13686,8 @@
       if (field === 'name') {
         const sp = document.querySelector('#bmCustomizerList .bmc-item.active .bmc-item-name');
         if (sp) sp.textContent = val || '(이름 없음)';
+        const slot = document.getElementById('bmRenameBannerSlot');
+        if (slot) slot.innerHTML = renderBizRenameBannerHtml(b);
       }
       renderBizDraftPreview();
     }
@@ -12904,6 +13762,7 @@
     }
     function addBizDraftRow() {
       bizDraft.push({
+        origName: '',
         name: '신규 사업 ' + (bizDraft.length + 1),
         active: true,
         org: '미디어지원팀',
@@ -12971,7 +13830,7 @@
                 <input type="text" id="bmNameInp" class="bmc-name-inp" value="${esc(b.name)}" placeholder="사업명 *" oninput="updateBizDraftText('name', this.value)">
                 <span class="bmc-lbl" style="color:var(--accent);">🎯 연간 목표</span>
                 <span class="bmc-goal-wrap">
-                  <input type="number" class="bmc-goal-inp" min="0" value="${b.goal || ''}" placeholder="미설정" oninput="updateBizDraftGoal(this.value)">
+                  <input type="text" inputmode="numeric" class="bmc-goal-inp" value="${b.goal || ''}" placeholder="미설정" oninput="this.value=this.value.replace(/[^0-9]/g,'');updateBizDraftGoal(this.value)">
                   <span class="bmc-goal-unit">편</span>
                 </span>
                 <button type="button" class="bm-state-btn ${b.active ? 'on' : ''}" style="height:28px;padding:0 8px;font-size:11.2px;" onclick="toggleBizDraftActive(${bizDraftIdx})" title="숨김 처리하면 탭에서 감춰지고 기존 데이터는 유지됩니다">${b.active ? '사용 ON' : '숨김 OFF'}</button>
@@ -12995,6 +13854,7 @@
                 `}
               </div>
             </div>
+            <div id="bmRenameBannerSlot">${renderBizRenameBannerHtml(b)}</div>
 
             <div class="ed-sec">
               <div class="ed-sec-title">
@@ -13256,19 +14116,24 @@
     }
     function disableOAuthConfig() {
       if (!IS_GAS) { toast('미리보기 모드입니다.'); return; }
-      if (!confirm('Google 로그인 잠금을 해제할까요? (누구나 링크로 접근할 수 있게 됩니다)')) return;
-      showLoading('설정 변경 중...');
-      google.script.run
-        .withSuccessHandler((res) => {
-          hideLoading();
-          AUTH_CFG_CACHE = res;
-          AUTH_BOOT.authEnabled = false;
-          renderAuthSettingsPane();
-          renderSidebarUserCard();
-          toast('Google 로그인 잠금이 해제되었습니다.');
-        })
-        .withFailureHandler((err) => { hideLoading(); handleGasError(err); })
-        .apiSaveOAuthConfig({ disable: true }, AUTH_TOKEN);
+      openAppConfirm({
+        title: 'Google 로그인 잠금을 해제할까요?',
+        sub: '해제하면 링크를 아는 누구나 로그인 없이 접근할 수 있게 됩니다.',
+        okText: '잠금 해제',
+      }, () => {
+        showLoading('설정 변경 중...');
+        google.script.run
+          .withSuccessHandler((res) => {
+            hideLoading();
+            AUTH_CFG_CACHE = res;
+            AUTH_BOOT.authEnabled = false;
+            renderAuthSettingsPane();
+            renderSidebarUserCard();
+            toast('Google 로그인 잠금이 해제되었습니다.');
+          })
+          .withFailureHandler((err) => { hideLoading(); handleGasError(err); })
+          .apiSaveOAuthConfig({ disable: true }, AUTH_TOKEN);
+      });
     }
     function renderTeamDraft() {
       const wrap = document.getElementById('tmRowsWrap');
@@ -13322,9 +14187,56 @@
       teamDraft.splice(idx, 1);
       renderTeamDraft();
     }
+    function applyClientBizRenames(renameList, serverExcl, serverDis) {
+      const rMap = {};
+      (renameList || []).forEach((r) => {
+        if (r && r.from && r.to && r.from !== r.to) rMap[r.from] = r.to;
+      });
+      const keys = Object.keys(rMap);
+      let moved = 0;
+      if (keys.length > 0) {
+        (APP.items || []).forEach((it) => {
+          if (it && it.biz && rMap[it.biz]) {
+            it.biz = rMap[it.biz];
+            moved++;
+          }
+        });
+        (APP.inbox || []).forEach((inb) => {
+          if (inb && inb.biz && rMap[inb.biz]) inb.biz = rMap[inb.biz];
+        });
+        if (selectedBiz && rMap[selectedBiz]) selectedBiz = rMap[selectedBiz];
+      }
+      if (Array.isArray(serverExcl)) {
+        APP.excludedTopics = serverExcl;
+        applyExcludedTopics(serverExcl);
+      } else if (keys.length > 0) {
+        const nextEx = Array.from(EXCLUDED_TOPICS).map((k) => {
+          const p = String(k || '').split('::');
+          if (p.length >= 2 && rMap[p[0]]) { p[0] = rMap[p[0]]; return p.join('::'); }
+          return k;
+        });
+        APP.excludedTopics = nextEx;
+        applyExcludedTopics(nextEx);
+      }
+      if (Array.isArray(serverDis)) {
+        APP.dismissedIssues = serverDis;
+        applyDismissedIssues(serverDis);
+      } else if (keys.length > 0) {
+        const nextDis = Array.from(DISMISSED_ISSUES).map((k) => {
+          const p = String(k || '').split('::');
+          if (p.length >= 2 && rMap[p[0]]) { p[0] = rMap[p[0]]; return p.join('::'); }
+          return k;
+        });
+        APP.dismissedIssues = nextDis;
+        applyDismissedIssues(nextDis);
+      }
+      return moved;
+    }
+
     function saveSettingsModal() {
       if (settingsTab === 'biz') {
         const cleanedBiz = [];
+        const renames = [];
         const seenBiz = new Set();
         for (let i = 0; i < bizDraft.length; i++) {
           const b = bizDraft[i];
@@ -13332,6 +14244,9 @@
           if (!name) { toast(`${i + 1}번째 사업명을 입력해 주세요.`); return; }
           if (seenBiz.has(name)) { toast(`사업명 '${name}'이(가) 중복되었습니다.`); return; }
           seenBiz.add(name);
+          if (b.origName && b.origName !== name) {
+            renames.push({ from: b.origName, to: name });
+          }
           const chips = String(b.presetChipsText || '').split(/[,|\n]+/).map((s) => s.trim()).filter(Boolean);
           const gNum = Number(b.goal);
           const rf = (b.fields && typeof b.fields === 'object') ? b.fields : {};
@@ -13362,17 +14277,19 @@
         }
         if (!cleanedBiz.some((x) => x.active)) { toast('최소 1개 이상의 사업은 사용(ON) 상태여야 합니다.'); return; }
         if (!IS_GAS) {
+          const moved = applyClientBizRenames(renames, null, null);
           APP.bizConfig = cleanedBiz;
           applyBizConfig(cleanedBiz);
           closeSettingsModal();
           renderAll();
-          toast('사업 설정을 적용했습니다. (미리보기 모드)');
+          toast(moved > 0 ? `사업 설정 저장 완료! 기존 콘텐츠 ${moved}건도 자동 변경되었습니다. (미리보기)` : '사업 설정을 적용했습니다. (미리보기 모드)');
           return;
         }
-        showLoading('사업 설정 저장 중...');
+        showLoading(renames.length > 0 ? '사업명 일괄 변경 및 설정 저장 중...' : '사업 설정 저장 중...');
         google.script.run
           .withSuccessHandler((res) => {
             hideLoading();
+            applyClientBizRenames(renames, res && res.excludedTopics, res && res.dismissedIssues);
             if (res && Array.isArray(res.bizConfig)) {
               APP.bizConfig = res.bizConfig;
               applyBizConfig(res.bizConfig);
@@ -13380,10 +14297,11 @@
             }
             closeSettingsModal();
             renderAll();
-            toast('사업 설정이 저장되었습니다.');
+            const rc = Number(res && res.renamedCount) || 0;
+            toast(rc > 0 ? `사업 설정 저장 완료! 기존 콘텐츠 ${rc}건의 사업명도 함께 변경되었습니다.` : '사업 설정이 저장되었습니다.');
           })
           .withFailureHandler((err) => { hideLoading(); handleGasError(err); })
-          .apiSaveBizConfig(cleanedBiz, AUTH_TOKEN);
+          .apiSaveBizConfig({ businesses: cleanedBiz, renames }, AUTH_TOKEN);
         return;
       }
 
@@ -15275,9 +16193,14 @@
       persistChangelog(next, id ? '업데이트 내역을 수정했습니다.' : '새 업데이트 내역을 등록했습니다.');
     }
     function deleteClEntry(id) {
-      if (!confirm('이 업데이트 내역을 삭제할까요?')) return;
-      const next = CHANGELOG.filter((x) => x.id !== id);
-      persistChangelog(next, '업데이트 내역을 삭제했습니다.');
+      openAppConfirm({
+        title: '이 업데이트 내역을 삭제할까요?',
+        sub: '삭제된 업데이트 내역은 복구할 수 없습니다.',
+        okText: '삭제',
+      }, () => {
+        const next = CHANGELOG.filter((x) => x.id !== id);
+        persistChangelog(next, '업데이트 내역을 삭제했습니다.');
+      });
     }
 
     init();
