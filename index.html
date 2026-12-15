@@ -3797,6 +3797,7 @@
                 <button class="active" data-qf="ALL" onclick="setQueueFilter('ALL')">전체 (<span id="qfAll">0</span>)</button>
                 <button data-qf="ISSUE" onclick="setQueueFilter('ISSUE')">누락 · 보완 (<span id="qfIssue">0</span>)</button>
                 <button data-qf="INBOX" onclick="setQueueFilter('INBOX')">신규 수집 (<span id="qfInbox">0</span>)</button>
+                <button data-qf="DISMISSED" id="qBtnDismissed" style="display:none;" onclick="setQueueFilter('DISMISSED')">확인 완료 (<span id="qfDismissed">0</span>)</button>
               </div>
               <span class="card-sub" id="queueCollectHint">담당자를 클릭하면 마스터 DB에 바로 반영됩니다</span>
             </div>
@@ -5014,6 +5015,13 @@
     let EXCLUDED_TOPICS = new Set();
     function applyExcludedTopics(arr) {
       EXCLUDED_TOPICS = new Set(Array.isArray(arr) ? arr.map((x) => String(x || '').trim()).filter(Boolean) : []);
+    }
+    let DISMISSED_ISSUES = new Set();
+    function applyDismissedIssues(arr) {
+      DISMISSED_ISSUES = new Set(Array.isArray(arr) ? arr.map((x) => String(x || '').trim()).filter(Boolean) : []);
+    }
+    function getIssueKey(it, tag) {
+      return String((it && it.rowNum) || 0) + '::' + String(tag || '').trim();
     }
     function getItemTopicKey(it) {
       if (!it) return '기타';
@@ -6262,6 +6270,7 @@
           bizConfig: APP.bizConfig || BIZ_CONFIG,
           aiTools: APP.aiTools || AI_TOOLS,
           excludedTopics: APP.excludedTopics || Array.from(EXCLUDED_TOPICS),
+          dismissedIssues: APP.dismissedIssues || Array.from(DISMISSED_ISSUES),
           changelog: APP.changelog || CHANGELOG,
           items: APP.items || [],
           inbox: APP.inbox || [],
@@ -6546,6 +6555,7 @@
         bizConfig: Array.isArray(data.bizConfig) ? data.bizConfig : (APP.bizConfig || null),
         aiTools: Array.isArray(data.aiTools) ? data.aiTools : (APP.aiTools || null),
         excludedTopics: Array.isArray(data.excludedTopics) ? data.excludedTopics : (APP.excludedTopics || []),
+        dismissedIssues: Array.isArray(data.dismissedIssues) ? data.dismissedIssues : (APP.dismissedIssues || []),
         collectMeta: data.collectMeta !== undefined ? data.collectMeta : (APP.collectMeta || null),
         changelog: Array.isArray(data.changelog) ? data.changelog : (APP.changelog || null),
       };
@@ -6556,6 +6566,7 @@
       applyBizConfig(APP.bizConfig);
       applyAiToolsConfig(APP.aiTools);
       applyExcludedTopics(APP.excludedTopics);
+      applyDismissedIssues(APP.dismissedIssues);
       if (!_didInitUserDefaults && CURRENT_USER && CURRENT_USER.name && OWNERS.indexOf(CURRENT_USER.name) !== -1) {
         reportOwner = CURRENT_USER.name;
         _didInitUserDefaults = true;
@@ -6605,20 +6616,26 @@
       else if (currentPage === 'report') renderReport();
     }
 
-    function buildQueueItems() {
+    function buildQueueItems(includeDismissed) {
       const list = [];
+      const pushIssue = (obj) => {
+        const key = getIssueKey(obj.item, obj.tag);
+        const dismissed = DISMISSED_ISSUES.has(key);
+        if (!includeDismissed && dismissed) return;
+        list.push({ ...obj, issueKey: key, dismissed });
+      };
       getYearItems().forEach((it) => {
-        if (!it.uploadDate && it.regCount > 0) list.push({ kind: 'ISSUE', tag: '탑재일 누락', title: it.topic + (it.subtopic ? ' · ' + it.subtopic : ''), sub: `${it.biz} · ${it.owner || '담당 미지정'}`, item: it });
-        else if (it.uploadDate && it.regCount === 0) list.push({ kind: 'ISSUE', tag: '매체 누락', title: it.topic + (it.subtopic ? ' · ' + it.subtopic : ''), sub: `${it.biz} · 탑재일 ${fmtDate(it.uploadDate)}`, item: it });
+        if (!it.uploadDate && it.regCount > 0) pushIssue({ kind: 'ISSUE', tag: '탑재일 누락', title: it.topic + (it.subtopic ? ' · ' + it.subtopic : ''), sub: `${it.biz} · ${it.owner || '담당 미지정'}`, item: it });
+        else if (it.uploadDate && it.regCount === 0) pushIssue({ kind: 'ISSUE', tag: '매체 누락', title: it.topic + (it.subtopic ? ' · ' + it.subtopic : ''), sub: `${it.biz} · 탑재일 ${fmtDate(it.uploadDate)}`, item: it });
         else if (it.status === '탑재완료' && (it.biz === '교육영상자료개발' || it.biz === '대입정보TV') && Boolean(it.media['교육영상']) !== Boolean(it.media['유튜브'])) {
-          list.push({ kind: 'ISSUE', tag: '교차 탑재 확인', title: it.topic + (it.subtopic ? ' · ' + it.subtopic : ''), sub: it.media['유튜브'] ? '유튜브만 체크됨' : '교육영상만 체크됨', item: it });
+          pushIssue({ kind: 'ISSUE', tag: '교차 탑재 확인', title: it.topic + (it.subtopic ? ' · ' + it.subtopic : ''), sub: it.media['유튜브'] ? '유튜브만 체크됨' : '교육영상만 체크됨', item: it });
         }
       });
       if (APP.compare && APP.compare.matchedMissingMedia) {
         APP.compare.matchedMissingMedia.forEach((r) => {
           const live = APP.items.find((x) => x.rowNum === r.sheet.rowNum);
           if (live && !live.media[r.crawled.media_col]) {
-            list.push({ kind: 'ISSUE', tag: `${r.crawled.media_col} 체크 누락`, title: live.topic + (live.subtopic ? ' · ' + live.subtopic : ''), sub: `홈페이지 ${fmtDate(r.crawled.date)} 등록됨`, quickMedia: r.crawled.media_col, quickUrl: r.crawled.link, item: live });
+            pushIssue({ kind: 'ISSUE', tag: `${r.crawled.media_col} 체크 누락`, title: live.topic + (live.subtopic ? ' · ' + live.subtopic : ''), sub: `홈페이지 ${fmtDate(r.crawled.date)} 등록됨`, quickMedia: r.crawled.media_col, quickUrl: r.crawled.link, item: live });
           }
         });
       }
@@ -9266,14 +9283,24 @@
 
     /* ==================== 4. ACTION QUEUE ==================== */
     function renderQueue() {
-      const all = buildQueueItems();
+      const allWithDismissed = buildQueueItems(true);
+      const dismissedIssues = allWithDismissed.filter((x) => x.kind === 'ISSUE' && x.dismissed);
+      const all = allWithDismissed.filter((x) => !x.dismissed);
       const issues = all.filter((x) => x.kind === 'ISSUE');
       const inboxes = all.filter((x) => x.kind === 'INBOX');
       document.getElementById('qfAll').textContent = all.length;
       document.getElementById('qfIssue').textContent = issues.length;
       document.getElementById('qfInbox').textContent = inboxes.length;
+      const disEl = document.getElementById('qfDismissed');
+      const disBtn = document.getElementById('qBtnDismissed');
+      if (disEl) disEl.textContent = dismissedIssues.length;
+      if (disBtn) disBtn.style.display = dismissedIssues.length > 0 ? 'inline-flex' : 'none';
+      if (queueFilter === 'DISMISSED' && !dismissedIssues.length) {
+        queueFilter = 'ALL';
+        document.querySelectorAll('#qSeg button').forEach((b) => b.classList.toggle('active', b.dataset.qf === 'ALL'));
+      }
 
-      const list = queueFilter === 'ISSUE' ? issues : queueFilter === 'INBOX' ? inboxes : all;
+      const list = queueFilter === 'DISMISSED' ? dismissedIssues : (queueFilter === 'ISSUE' ? issues : queueFilter === 'INBOX' ? inboxes : all);
       document.getElementById('queueCard').innerHTML = list.map((t) => {
         if (t.kind === 'INBOX') {
           const x = t.inbox;
@@ -9305,18 +9332,61 @@
               </div>
             </div>`;
         }
+        const safeKey = String(t.issueKey || '').replace(/\\/g, '\\\\').replace(/\x27/g, "\\'");
         return `
-          <div class="queue-row">
+          <div class="queue-row" style="${t.dismissed ? 'opacity:.72;' : ''}">
             <div>
-              <div class="queue-meta"><span class="cat-tag cat-holiday">${esc(t.tag)}</span><span>${esc(t.sub)}</span></div>
+              <div class="queue-meta"><span class="cat-tag ${t.dismissed ? 'cat-other' : 'cat-holiday'}">${esc(t.tag)}</span><span>${esc(t.sub)}</span></div>
               <div class="queue-title">${esc(t.title)}</div>
             </div>
             <div class="queue-btns">
-              ${t.quickMedia ? `<button class="act-btn finish" onclick="quickAddMedia(${t.item.rowNum}, '${t.quickMedia}', '${esc(t.quickUrl || '')}')">${esc(t.quickMedia)} 추가</button>` : ''}
+              ${!t.dismissed && t.quickMedia ? `<button class="act-btn finish" onclick="quickAddMedia(${t.item.rowNum}, '${t.quickMedia}', '${esc(t.quickUrl || '')}')">${esc(t.quickMedia)} 추가</button>` : ''}
               <button class="btn btn-xs" onclick="openModal(${t.item.rowNum})">수정</button>
+              ${t.dismissed
+                ? `<button class="btn btn-xs btn-ghost" title="다시 확인 필요 목록으로 복원" onclick="restoreQueueIssue('${safeKey}')">복원</button>`
+                : `<button class="btn btn-xs btn-ghost" title="이상 없음 — 이 확인 알림을 해제합니다" onclick="dismissQueueIssue('${safeKey}')">확인 완료</button>`}
             </div>
           </div>`;
       }).join('') || '<div style="text-align:center;padding:48px;color:var(--muted);">확인할 항목이 없습니다.</div>';
+    }
+
+    function persistDismissedIssues(nextSet, prevArr, okMsg) {
+      const nextArr = Array.from(nextSet);
+      DISMISSED_ISSUES = nextSet;
+      APP.dismissedIssues = nextArr;
+      renderAll();
+      toast(okMsg);
+      if (!IS_GAS) return;
+      saveLocalSnapshot();
+      google.script.run
+        .withSuccessHandler((res) => {
+          if (res && Array.isArray(res.dismissedIssues)) {
+            APP.dismissedIssues = res.dismissedIssues;
+            applyDismissedIssues(res.dismissedIssues);
+            saveLocalSnapshot();
+          }
+        })
+        .withFailureHandler((err) => {
+          APP.dismissedIssues = prevArr;
+          applyDismissedIssues(prevArr);
+          renderAll();
+          handleGasError(err, '확인 완료 저장 오류');
+        })
+        .apiSaveDismissedIssues(nextArr, AUTH_TOKEN);
+    }
+    function dismissQueueIssue(issueKey) {
+      if (!issueKey) return;
+      const prevArr = Array.from(DISMISSED_ISSUES);
+      const next = new Set(DISMISSED_ISSUES);
+      next.add(issueKey);
+      persistDismissedIssues(next, prevArr, '이상 없음으로 확인 완료 처리했습니다.');
+    }
+    function restoreQueueIssue(issueKey) {
+      if (!issueKey) return;
+      const prevArr = Array.from(DISMISSED_ISSUES);
+      const next = new Set(DISMISSED_ISSUES);
+      next.delete(issueKey);
+      persistDismissedIssues(next, prevArr, '확인 필요 목록으로 복원했습니다.');
     }
 
     function quickAddMedia(rowNum, mk, url) {
