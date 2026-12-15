@@ -3502,6 +3502,59 @@
     .ko-date-native {
       position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; right: 4px; bottom: 0;
     }
+    .ko-cal-pop {
+      position: fixed; z-index: 9500; width: 256px;
+      background: var(--surface); border: 1.5px solid var(--border-strong);
+      border-radius: 13px; box-shadow: 0 18px 42px rgba(15, 23, 42, 0.22);
+      padding: 12px; display: none; user-select: none;
+    }
+    .ko-cal-pop.open { display: block; }
+    .ko-cal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ko-cal-ym {
+      font-size: 13.5px; font-weight: 800; color: var(--text); letter-spacing: -0.02em;
+    }
+    .ko-cal-nav {
+      width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 7px;
+      background: var(--surface-sub); color: var(--text); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800; font-family: inherit;
+    }
+    .ko-cal-nav:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .ko-cal-wk {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
+      margin-bottom: 4px; text-align: center; font-size: 11px; font-weight: 800; color: var(--muted);
+    }
+    .ko-cal-wk span:first-child { color: #dc2626; }
+    .ko-cal-wk span:last-child { color: #2563eb; }
+    .ko-cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
+    }
+    .ko-cal-day {
+      height: 30px; border: 1.5px solid transparent; border-radius: 7px;
+      background: transparent; color: var(--text); font-size: 12.2px; font-weight: 700;
+      cursor: pointer; font-family: inherit; font-variant-numeric: tabular-nums;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ko-cal-day:hover { background: var(--accent-soft); color: var(--accent); }
+    .ko-cal-day.sun { color: #dc2626; }
+    .ko-cal-day.sat { color: #2563eb; }
+    .ko-cal-day.other { opacity: 0.34; }
+    .ko-cal-day.today { border-color: var(--accent); color: var(--accent); font-weight: 800; }
+    .ko-cal-day.sel { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; font-weight: 800; }
+    .ko-cal-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--border);
+    }
+    .ko-cal-fbtn {
+      border: 1px solid var(--border); background: var(--surface-sub); color: var(--muted);
+      border-radius: 6px; padding: 3px 9px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .ko-cal-fbtn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .ko-cal-fbtn.primary { border-color: rgba(37, 99, 235, 0.3); background: var(--accent-soft); color: var(--accent); }
     .h-subj-seg {
       display: grid; grid-template-columns: 1fr 1fr; height: 36px;
       background: #e2e8f0; border-radius: 8px; padding: 2px; gap: 2px;
@@ -5274,7 +5327,7 @@
                   <div class="h-lbl-row"><span class="h-lbl">촬영일</span></div>
                   <div class="ko-date-wrap">
                     <input type="text" id="m_shootDateDisp" class="h-inp" placeholder="YYYY. MM. DD." onchange="onKoreanDateText('m_shootDate','m_shootDateDisp')" onblur="onKoreanDateText('m_shootDate','m_shootDateDisp')">
-                    <button type="button" class="ko-date-btn" title="달력에서 선택" onclick="openKoDatePicker('m_shootDate')">📅</button>
+                    <button type="button" class="ko-date-btn" title="달력에서 선택" onclick="event.stopPropagation();openKoDatePicker('m_shootDate', this)">📅</button>
                     <input type="date" id="m_shootDate" class="ko-date-native" onchange="syncModalKoreanDates()">
                   </div>
                 </div>
@@ -5283,7 +5336,7 @@
                   <div class="h-lbl-row"><span class="h-lbl" id="dateFieldLabel">탑재일</span></div>
                   <div class="ko-date-wrap">
                     <input type="text" id="m_mainDateDisp" class="h-inp" placeholder="YYYY. MM. DD." onchange="onKoreanDateText('m_mainDate','m_mainDateDisp')" onblur="onKoreanDateText('m_mainDate','m_mainDateDisp')">
-                    <button type="button" class="ko-date-btn" title="달력에서 선택" onclick="openKoDatePicker('m_mainDate')">📅</button>
+                    <button type="button" class="ko-date-btn" title="달력에서 선택" onclick="event.stopPropagation();openKoDatePicker('m_mainDate', this)">📅</button>
                     <input type="date" id="m_mainDate" class="ko-date-native" onchange="syncModalKoreanDates()">
                   </div>
                 </div>
@@ -5627,6 +5680,9 @@
 
   <!-- 사이드바 종 알림 1줄 말풍선 넛지 -->
   <div id="sbNudgeBubble" class="sb-nudge-bubble"></div>
+
+  <!-- iframe 안전 한국형 미니 달력 팝오버 -->
+  <div id="koCalPop" class="ko-cal-pop" onclick="event.stopPropagation()"></div>
 
   <!-- 백그라운드 즉시 저장 상태 배지 -->
   <div id="fastSyncPill" class="fast-sync-pill"><span class="fast-sync-dot"></span><span id="fastSyncText">저장 중...</span></div>
@@ -11028,13 +11084,119 @@
       nat.value = iso;
       disp.value = iso ? isoToKoDate(iso) : '';
     }
-    function openKoDatePicker(natId) {
+    let _koCalNatId = null;
+    let _koCalYear = 2026;
+    let _koCalMonth = 0;
+
+    function closeKoDatePicker() {
+      const pop = document.getElementById('koCalPop');
+      if (pop) pop.classList.remove('open');
+      _koCalNatId = null;
+    }
+    function openKoDatePicker(natId, anchorBtn) {
       const nat = document.getElementById(natId);
-      if (!nat) return;
-      try {
-        if (typeof nat.showPicker === 'function') { nat.showPicker(); return; }
-      } catch (e) {}
-      try { nat.focus(); nat.click(); } catch (e2) {}
+      const pop = document.getElementById('koCalPop');
+      if (!nat || !pop) return;
+      if (_koCalNatId === natId && pop.classList.contains('open')) {
+        closeKoDatePicker();
+        return;
+      }
+      _koCalNatId = natId;
+      const curIso = nat.value || localTodayIso();
+      const parts = curIso.split('-');
+      _koCalYear = Number(parts[0]) || new Date().getFullYear();
+      _koCalMonth = (Number(parts[1]) || (new Date().getMonth() + 1)) - 1;
+      renderKoCalPop();
+      pop.classList.add('open');
+
+      const anchor = (anchorBtn && anchorBtn.closest && anchorBtn.closest('.ko-date-wrap')) || anchorBtn || nat.parentElement;
+      if (anchor && typeof anchor.getBoundingClientRect === 'function') {
+        const r = anchor.getBoundingClientRect();
+        const popW = pop.offsetWidth || 256;
+        const popH = pop.offsetHeight || 276;
+        const vw = window.innerWidth || 1280;
+        const vh = window.innerHeight || 800;
+        let left = Math.max(10, Math.min(vw - popW - 10, r.left));
+        let top = r.bottom + 6;
+        if (top + popH > vh - 10) top = Math.max(10, r.top - popH - 6);
+        pop.style.left = Math.round(left) + 'px';
+        pop.style.top = Math.round(top) + 'px';
+      }
+    }
+    function shiftKoCalMonth(delta) {
+      _koCalMonth += delta;
+      if (_koCalMonth < 0) { _koCalMonth = 11; _koCalYear--; }
+      else if (_koCalMonth > 11) { _koCalMonth = 0; _koCalYear++; }
+      renderKoCalPop();
+    }
+    function pickKoCalDate(iso) {
+      if (!_koCalNatId) return;
+      const nat = document.getElementById(_koCalNatId);
+      if (nat) nat.value = iso || '';
+      syncModalKoreanDates();
+      closeKoDatePicker();
+    }
+    function renderKoCalPop() {
+      const pop = document.getElementById('koCalPop');
+      if (!pop) return;
+      const nat = _koCalNatId ? document.getElementById(_koCalNatId) : null;
+      const selIso = (nat && nat.value) || '';
+      const todayIso = localTodayIso();
+      const firstDay = new Date(_koCalYear, _koCalMonth, 1).getDay();
+      const daysInMo = new Date(_koCalYear, _koCalMonth + 1, 0).getDate();
+      const prevDays = new Date(_koCalYear, _koCalMonth, 0).getDate();
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const cells = [];
+
+      for (let i = firstDay - 1; i >= 0; i--) {
+        const d = prevDays - i;
+        const py = _koCalMonth === 0 ? _koCalYear - 1 : _koCalYear;
+        const pm = _koCalMonth === 0 ? 12 : _koCalMonth;
+        cells.push({ iso: `${py}-${pad2(pm)}-${pad2(d)}`, day: d, other: true, dow: cells.length % 7 });
+      }
+      for (let d = 1; d <= daysInMo; d++) {
+        const iso = `${_koCalYear}-${pad2(_koCalMonth + 1)}-${pad2(d)}`;
+        cells.push({ iso, day: d, other: false, dow: cells.length % 7 });
+      }
+      let nd = 1;
+      while (cells.length % 7 !== 0) {
+        const ny = _koCalMonth === 11 ? _koCalYear + 1 : _koCalYear;
+        const nm = _koCalMonth === 11 ? 1 : _koCalMonth + 2;
+        cells.push({ iso: `${ny}-${pad2(nm)}-${pad2(nd)}`, day: nd, other: true, dow: cells.length % 7 });
+        nd++;
+      }
+
+      pop.innerHTML = `
+        <div class="ko-cal-head">
+          <button type="button" class="ko-cal-nav" title="이전 달" onclick="shiftKoCalMonth(-1)">‹</button>
+          <span class="ko-cal-ym">${_koCalYear}년 ${_koCalMonth + 1}월</span>
+          <button type="button" class="ko-cal-nav" title="다음 달" onclick="shiftKoCalMonth(1)">›</button>
+        </div>
+        <div class="ko-cal-wk"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="ko-cal-grid">
+          ${cells.map((c) => {
+            const cls = ['ko-cal-day'];
+            if (c.dow === 0) cls.push('sun');
+            if (c.dow === 6) cls.push('sat');
+            if (c.other) cls.push('other');
+            if (c.iso === todayIso) cls.push('today');
+            if (c.iso === selIso) cls.push('sel');
+            return `<button type="button" class="${cls.join(' ')}" onclick="pickKoCalDate('${c.iso}')">${c.day}</button>`;
+          }).join('')}
+        </div>
+        <div class="ko-cal-foot">
+          <button type="button" class="ko-cal-fbtn" onclick="pickKoCalDate('')">지우기</button>
+          <button type="button" class="ko-cal-fbtn primary" onclick="pickKoCalDate('${todayIso}')">오늘</button>
+        </div>`;
+    }
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('click', (ev) => {
+        const pop = document.getElementById('koCalPop');
+        if (!pop || !pop.classList.contains('open')) return;
+        const t = ev && ev.target;
+        if (t && t.closest && (t.closest('#koCalPop') || t.closest('.ko-date-btn'))) return;
+        closeKoDatePicker();
+      });
     }
 
     function centerContentModalForExpandedHeight() {
@@ -11622,6 +11784,7 @@
     }
     function closeModal() {
       _modalKeepOpen = false;
+      closeKoDatePicker();
       resetModalDragPos('modalBg');
       document.getElementById('modalBg').classList.remove('open');
     }
