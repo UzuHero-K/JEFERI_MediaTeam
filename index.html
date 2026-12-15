@@ -3415,6 +3415,351 @@
     html[data-theme="dark"] svg circle[stroke="#ffffff"] { stroke: #111827; }
     html[data-theme="dark"] .official-tbl th { background: #182234; color: #f1f5f9; border-color: #334155; }
     html[data-theme="dark"] .official-tbl td { border-color: #263244; color: #e2e8f0; }
+
+    /* ==================== v2.03 Draggable Modals + B안 Content Modal + Biz Customizer + Goal Progress ==================== */
+    .modal-bg.is-dragging { background: rgba(15, 23, 42, .18); backdrop-filter: none; }
+    .modal-bg.align-top-center { align-items: flex-start; overflow-y: auto; }
+    .modal.modal-form-horiz { max-width: 1120px; overflow: visible; }
+    .modal.modal-form-horiz .modal-head { padding: 13px 20px; border-radius: 14px 14px 0 0; }
+    .modal.modal-form-horiz .modal-body { padding: 14px 18px; gap: 11px; overflow: visible; }
+    .modal.modal-form-horiz .modal-foot { padding: 11px 20px; border-radius: 0 0 14px 14px; }
+    .modal-head.is-draggable { cursor: grab; user-select: none; }
+    .modal-head.is-draggable:active { cursor: grabbing; }
+    .modal-head.is-draggable button,
+    .modal-head.is-draggable input,
+    .modal-head.is-draggable select,
+    .modal-head.is-draggable .seg { cursor: pointer; }
+    .drag-grip {
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--subtle); font-size: 15px; letter-spacing: -2px; line-height: 1;
+      padding: 2px 4px; border-radius: 5px; user-select: none; flex-shrink: 0;
+    }
+    .modal-head.is-draggable:hover .drag-grip { color: var(--accent); background: var(--accent-soft); }
+    .drag-reset-btn {
+      display: none; align-items: center; gap: 3px; height: 26px; padding: 0 8px;
+      border: 1px solid var(--border); border-radius: 99px; background: var(--surface-sub);
+      color: var(--text-sub); font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .drag-reset-btn.visible { display: inline-flex; }
+    .drag-reset-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    /* B안 세로 2글자 띠 ('구분' · '내용') 콘텐츠 모달 */
+    .vstrip-card {
+      display: grid; grid-template-columns: 34px minmax(0, 1fr);
+      border: 1px solid var(--border); border-radius: 11px; background: var(--surface-sub); overflow: visible;
+    }
+    .vstrip-card.primary { border-color: var(--accent-line); background: #f8fbff; }
+    .vstrip-label {
+      display: flex; align-items: center; justify-content: center;
+      background: #e2e8f0; color: #334155; font-size: 12px; font-weight: 900;
+      writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 0.25em;
+      padding: 6px 0; border-radius: 10px 0 0 10px; user-select: none;
+    }
+    .vstrip-card.primary .vstrip-label { background: var(--accent); color: #fff; }
+    .vstrip-content {
+      padding: 10px 13px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+    }
+    .vstrip-top-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .vstrip-divider { height: 1px; background: var(--accent-line); opacity: 0.7; }
+    .h-row-content { display: flex; gap: 8px; align-items: flex-start; flex-wrap: nowrap; }
+    .h-row-meta { display: flex; gap: 7px; align-items: flex-start; flex-wrap: wrap; }
+    .h-col { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .h-lbl-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      height: 22px; flex-shrink: 0;
+    }
+    .h-lbl { font-size: 11.5px; font-weight: 800; color: var(--text-sub); white-space: nowrap; }
+    .h-inp, .h-sel {
+      width: 100%; height: 36px !important; padding: 0 9px;
+      border: 1px solid var(--border-strong, #cbd5e1); border-radius: 8px;
+      background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; font-family: inherit;
+    }
+    .h-inp:focus, .h-sel:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .h-inp-num { text-align: center; padding: 0 4px; font-weight: 800; -moz-appearance: textfield; }
+    .h-inp-num::-webkit-outer-spin-button, .h-inp-num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .h-sel { padding: 0 6px; font-weight: 700; font-size: 12.4px; cursor: pointer; }
+    .h-sel.st-plan { background: #f8fafc; color: #475569; border-color: #cbd5e1; }
+    .h-sel.st-edit { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+    .h-sel.st-review { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
+    .h-sel.st-ready { background: #f5f3ff; color: #6d28d9; border-color: #c4b5fd; }
+    .h-sel.st-done { background: #f0fdf4; color: #15803d; border-color: #86efac; }
+    .h-ep-box { position: relative; }
+    .h-ep-box input { padding-right: 26px !important; text-align: center; font-weight: 800; }
+    .h-ep-unit {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      font-size: 11px; font-weight: 700; color: var(--muted); pointer-events: none;
+    }
+    .ko-date-wrap { position: relative; display: flex; align-items: center; }
+    .ko-date-wrap .h-inp { padding-right: 30px; font-size: 12.2px; font-variant-numeric: tabular-nums; }
+    .ko-date-btn {
+      position: absolute; right: 3px; top: 50%; transform: translateY(-50%);
+      width: 26px; height: 28px; border: none; border-radius: 6px; background: transparent;
+      color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
+    }
+    .ko-date-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .ko-date-native {
+      position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; right: 4px; bottom: 0;
+    }
+    .h-subj-seg {
+      display: grid; grid-template-columns: 1fr 1fr; height: 36px;
+      background: #e2e8f0; border-radius: 8px; padding: 2px; gap: 2px;
+    }
+    .h-subj-seg button {
+      border: none; background: transparent; border-radius: 6px; font-family: inherit;
+      font-size: 11.8px; font-weight: 800; color: var(--muted); cursor: pointer; transition: all .12s;
+    }
+    .h-subj-seg button.on-in { background: #fff; color: var(--accent); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    .h-subj-seg button.on-out { background: #fff; color: #b45309; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    .media-grid-8 {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+    }
+    .m-chip-8 {
+      border: 1px solid var(--border-strong, #cbd5e1); background: var(--surface); color: var(--text-sub);
+      font-size: 11px; font-weight: 700; padding: 5px 2px; border-radius: 7px;
+      text-align: center; white-space: nowrap; cursor: pointer; user-select: none; font-family: inherit; transition: all .12s;
+    }
+    .m-chip-8:hover { border-color: var(--accent); color: var(--accent); }
+    .m-chip-8.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .h-combo-wrap { position: relative; }
+    .h-combo-wrap .h-inp { padding-right: 30px; }
+    .h-combo-arrow {
+      position: absolute; right: 3px; top: 50%; transform: translateY(-50%);
+      width: 26px; height: 28px; border: none; border-radius: 6px; background: transparent;
+      color: var(--muted); font-size: 11.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .h-combo-arrow:hover { background: var(--accent-soft); color: var(--accent); }
+
+    /* 설정 모달: 사업 관리 · 목표 설정 에디터 */
+    .modal.modal-settings-wide { max-width: 1080px !important; }
+    .bmc-shell {
+      display: grid; grid-template-columns: 204px minmax(0, 1fr);
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface);
+    }
+    .bmc-list {
+      border-right: 1px solid var(--border); background: var(--surface-sub); padding: 9px;
+      display: flex; flex-direction: column; gap: 4px; max-height: 520px; overflow-y: auto;
+    }
+    .bmc-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+      padding: 7px 9px; border-radius: 8px; cursor: pointer; font-family: inherit;
+      font-size: 12.2px; font-weight: 700; color: var(--text-sub);
+    }
+    .bmc-item:hover { background: var(--surface); border-color: var(--border); }
+    .bmc-item.active { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+    .bmc-item.inactive { opacity: 0.55; }
+    .bmc-badge {
+      font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 99px;
+      background: #e2e8f0; color: #475569; white-space: nowrap; flex-shrink: 0;
+    }
+    .bmc-item.active .bmc-badge { background: #dbeafe; color: #1d4ed8; }
+    .bmc-add-btn {
+      margin-top: auto; width: 100%; border: 1px dashed #cbd5e1; background: var(--surface);
+      color: var(--accent); font-size: 12px; font-weight: 800; padding: 7px; border-radius: 8px; cursor: pointer; font-family: inherit;
+    }
+    .bmc-add-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+    .bmc-editor { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .bmc-head-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 8px 11px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-sub);
+    }
+    .bmc-head-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 240px; }
+    .bmc-lbl { font-size: 11.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+    .bmc-name-inp {
+      width: 170px; height: 30px; padding: 0 9px; border: 1px solid #cbd5e1; border-radius: 7px;
+      background: var(--surface); color: var(--text); font-size: 13px; font-weight: 800; font-family: inherit;
+    }
+    .bmc-goal-wrap { position: relative; display: inline-flex; align-items: center; }
+    .bmc-goal-inp {
+      width: 78px; height: 30px; padding: 0 24px 0 8px; border: 1.5px solid #93c5fd; border-radius: 7px;
+      background: var(--surface); color: #1d4ed8; font-size: 12.8px; font-weight: 800; text-align: right; font-family: inherit;
+      -moz-appearance: textfield;
+    }
+    .bmc-goal-inp::-webkit-outer-spin-button, .bmc-goal-inp::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .bmc-goal-unit { position: absolute; right: 7px; font-size: 11px; font-weight: 700; color: var(--muted); pointer-events: none; }
+    .bmc-head-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .order-group { display: inline-flex; align-items: center; gap: 4px; }
+    .order-btns { display: inline-flex; border: 1px solid #cbd5e1; border-radius: 7px; overflow: hidden; background: var(--surface); }
+    .btn-order-sym {
+      height: 28px; width: 28px; padding: 0; border: none; background: var(--surface); color: var(--text-sub);
+      font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-family: inherit;
+    }
+    .btn-order-sym + .btn-order-sym { border-left: 1px solid var(--border); }
+    .btn-order-sym:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
+    .btn-order-sym:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn-del-biz {
+      height: 28px; padding: 0 9px; border: 1px solid #fecaca; background: #fef2f2; color: #dc2626;
+      border-radius: 7px; font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+    }
+    .btn-del-biz:hover:not(:disabled) { background: #fee2e2; border-color: #f87171; }
+    .btn-del-biz:disabled { opacity: 0.35; cursor: not-allowed; }
+    .del-confirm-box {
+      display: inline-flex; align-items: center; gap: 5px; padding: 2px 5px 2px 9px;
+      background: #fef2f2; border: 1px solid #fca5a5; border-radius: 7px; font-size: 11px; font-weight: 700; color: #991b1b;
+    }
+    .del-confirm-yes { border: none; background: #dc2626; color: #fff; font-size: 10.8px; font-weight: 800; padding: 3px 8px; border-radius: 5px; cursor: pointer; font-family: inherit; }
+    .del-confirm-no { border: 1px solid #cbd5e1; background: #fff; color: #475569; font-size: 10.8px; font-weight: 800; padding: 3px 7px; border-radius: 5px; cursor: pointer; font-family: inherit; }
+
+    .ed-sec { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+    .ed-sec-title { font-size: 11.8px; font-weight: 800; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .ed-sec-sub { font-size: 10.8px; font-weight: 600; color: var(--muted); }
+    .slot-blueprint { display: grid; grid-template-columns: 1.4fr 104px 1.2fr; gap: 8px; align-items: stretch; }
+    .slot-card {
+      position: relative; border: 1px dashed #93c5fd; background: #f8fbff; border-radius: 9px;
+      padding: 7px 9px; display: flex; flex-direction: column; gap: 5px; cursor: pointer; transition: all .14s;
+    }
+    .slot-card.is-off { border-color: var(--border); background: var(--surface-sub); opacity: 0.72; }
+    .slot-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 20px; }
+    .slot-role { font-size: 11px; font-weight: 800; color: #1d4ed8; white-space: nowrap; }
+    .slot-card.is-off .slot-role { color: var(--muted); }
+    .slot-seg { display: inline-flex; background: #e2e8f0; border-radius: 99px; padding: 2px; gap: 2px; }
+    .slot-seg button {
+      border: none; background: transparent; color: #475569; font-family: inherit;
+      font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 99px; cursor: pointer;
+    }
+    .slot-seg button.on { background: var(--accent); color: #fff; }
+    .slot-two-inp { display: grid; grid-template-columns: 1fr auto 1fr; gap: 4px; align-items: center; }
+    .slot-plus { font-size: 11.5px; font-weight: 900; color: var(--accent); }
+    .slot-foot { font-size: 10.2px; font-weight: 600; color: var(--muted); }
+    .ed-inp, .ed-sel {
+      width: 100%; height: 30px; padding: 0 8px; border: 1px solid #cbd5e1; border-radius: 7px;
+      background: var(--surface); color: var(--text); font-size: 12px; font-weight: 600; font-family: inherit;
+    }
+    .ed-inp:disabled { background: var(--surface-sub); color: var(--subtle); }
+    .mini-sw {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 10.8px; font-weight: 800;
+      color: var(--muted); cursor: pointer; user-select: none;
+    }
+    .mini-sw.on { color: var(--accent); }
+    .mini-sw i {
+      width: 24px; height: 14px; border-radius: 99px; background: #cbd5e1; position: relative; display: inline-block; transition: background .14s;
+    }
+    .mini-sw i::after {
+      content: ''; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; transition: transform .14s;
+    }
+    .mini-sw.on i { background: var(--accent); }
+    .mini-sw.on i::after { transform: translateX(10px); }
+    .toggle-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .t-chip {
+      position: relative; display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid #cbd5e1; background: var(--surface-sub); color: var(--muted);
+      font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 8px; cursor: pointer; font-family: inherit;
+    }
+    .t-chip.on { background: var(--accent-soft); border-color: #93c5fd; color: #1d4ed8; }
+    .t-chip.locked { background: var(--surface-sub); border-color: var(--border); color: var(--muted); }
+    .t-chip .chk {
+      width: 13px; height: 13px; border-radius: 4px; border: 1.5px solid #cbd5e1;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 9.5px; background: var(--surface);
+    }
+    .t-chip.on .chk { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .t-chip.locked .chk { background: #94a3b8; border-color: #94a3b8; color: #fff; }
+    .ed-grid-3 { display: grid; grid-template-columns: 120px minmax(130px, 1fr) minmax(250px, 1.55fr); gap: 9px; align-items: start; }
+    .def-wrap { position: relative; padding: 5px 7px; border-radius: 8px; border: 1.5px solid transparent; cursor: pointer; transition: all .14s; }
+
+    /* 양방향 스포트라이트 강조 */
+    .slot-card.spot-src, .def-wrap.spot-src {
+      border-style: solid; border-color: #f59e0b; background: #fffbeb;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); z-index: 4;
+    }
+    .t-chip.spot-src { border-color: #f59e0b !important; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22); z-index: 4; }
+    .slot-card.spot-src.from-preview::after,
+    .t-chip.spot-src.from-preview::after,
+    .def-wrap.spot-src.from-preview::after {
+      content: '▲ 여기서 수정'; position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+      background: #2563eb; color: #fff; font-size: 9.8px; font-weight: 800; padding: 1.5px 6px;
+      border-radius: 99px; white-space: nowrap; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35); pointer-events: none;
+    }
+    .bmc-preview-box {
+      border: 1.5px solid #93c5fd; border-radius: 11px; background: var(--surface); overflow: visible;
+    }
+    .bmc-pv-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 7px 12px; background: #eff6ff; border-bottom: 1px solid #bfdbfe; border-radius: 10px 10px 0 0;
+    }
+    .bmc-pv-pill { background: #2563eb; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; }
+    .bmc-pv-info { font-size: 11px; font-weight: 800; color: #b45309; background: #fef3c7; border: 1px solid #fcd34d; padding: 2px 8px; border-radius: 99px; }
+    .bmc-pv-body { padding: 16px 12px 11px; display: flex; flex-direction: column; gap: 8px; }
+    .pv-col { position: relative; padding: 4px 5px; margin: -4px -5px; border-radius: 8px; cursor: pointer; transition: all .14s; }
+    .pv-col:hover:not(.spot-hit) { background: rgba(219, 234, 254, 0.35); box-shadow: 0 0 0 1.5px #93c5fd; }
+    .pv-col.spot-hit { background: #fffbeb; box-shadow: 0 0 0 2px #f59e0b, 0 0 0 5px rgba(245, 158, 11, 0.18); z-index: 5; }
+    .pv-col.spot-hit::after {
+      content: '▼ 여기 적용됨'; position: absolute; top: -19px; left: 50%; transform: translateX(-50%);
+      background: #d97706; color: #fff; font-size: 9.8px; font-weight: 800; padding: 1.5px 6px;
+      border-radius: 99px; white-space: nowrap; pointer-events: none;
+    }
+    .pv-col.spot-hit.from-preview::after { content: '위 설정 확인 ↑'; background: #2563eb; }
+    .pv-col.spot-ghost { border: 1.5px dashed #f59e0b; background: #fffbeb; }
+    .pv-ghost-box {
+      height: 30px; border: 1.5px dashed #fbbf24; border-radius: 6px; background: rgba(254, 243, 199, 0.55);
+      display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #b45309; white-space: nowrap; padding: 0 5px;
+    }
+
+    /* 홈 사업별 진척 현황: 연간 목표 · 100% 초과달성 & 바로가기 버튼 */
+    .prog { position: relative; }
+    .prog-g.is-over { background: linear-gradient(90deg, #10b981 0%, #059669 75%, #047857 100%) !important; }
+    .prog-goal-mark {
+      position: absolute; top: 0; bottom: 0; width: 2px;
+      background: rgba(255, 255, 255, 0.92); box-shadow: 0 0 2px rgba(0, 0, 0, 0.3); pointer-events: none; z-index: 2;
+    }
+    .biz-val-pct.is-over { color: #059669 !important; }
+    .biz-over-pill {
+      display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 800;
+      padding: 0 4px; border-radius: 99px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; margin-left: 2px;
+    }
+    .biz-goal-tag {
+      display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 800;
+      padding: 0 4px; border-radius: 4px; background: #e0e7ff; color: #3730a3; margin-left: 4px; vertical-align: middle;
+    }
+    .biz-total-box.is-over { background: #ecfdf5; border-bottom-color: #a7f3d0; }
+    .dash-goal-btn {
+      border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--accent);
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; cursor: pointer; font-family: inherit;
+    }
+    .dash-goal-btn:hover { background: #dbeafe; }
+    .biz-manage-btn {
+      display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-sub);
+      font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer; font-family: inherit;
+    }
+    .biz-manage-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    @media (max-width: 960px) {
+      .h-row-content { flex-wrap: wrap; }
+      .bmc-shell { grid-template-columns: 1fr; }
+      .bmc-list { border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; flex-wrap: wrap; max-height: 120px; }
+      .bmc-item { width: auto; }
+      .slot-blueprint, .ed-grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .modal.modal-form-horiz .modal-head,
+      .modal.modal-form-horiz .modal-body,
+      .modal.modal-form-horiz .modal-foot { padding-left: 12px; padding-right: 12px; }
+      .vstrip-card { grid-template-columns: 26px minmax(0, 1fr); }
+      .vstrip-label { font-size: 11px; letter-spacing: 0.15em; }
+    }
+
+    html[data-theme="dark"] .vstrip-card { background: #131c2e; border-color: #263244; }
+    html[data-theme="dark"] .vstrip-card.primary { background: #111c33; border-color: #1e3a8a; }
+    html[data-theme="dark"] .vstrip-label { background: #1e293b; color: #cbd5e1; }
+    html[data-theme="dark"] .vstrip-card.primary .vstrip-label { background: #2563eb; color: #fff; }
+    html[data-theme="dark"] .h-inp, html[data-theme="dark"] .h-sel { background: #0f172a; border-color: #334155; color: #f1f5f9; }
+    html[data-theme="dark"] .h-subj-seg { background: #1e293b; }
+    html[data-theme="dark"] .h-subj-seg button.on-in,
+    html[data-theme="dark"] .h-subj-seg button.on-out { background: #0f172a; }
+    html[data-theme="dark"] .m-chip-8 { background: #0f172a; border-color: #334155; color: #cbd5e1; }
+    html[data-theme="dark"] .m-chip-8.on { background: #2563eb; border-color: #2563eb; color: #fff; }
+    html[data-theme="dark"] .slot-card { background: #131f36; border-color: #2563eb; }
+    html[data-theme="dark"] .slot-card.spot-src,
+    html[data-theme="dark"] .def-wrap.spot-src,
+    html[data-theme="dark"] .pv-col.spot-hit { background: rgba(245, 158, 11, 0.15); }
+    html[data-theme="dark"] .bmc-pv-head { background: #172554; border-bottom-color: #1e3a8a; }
+    html[data-theme="dark"] .biz-total-box.is-over { background: rgba(16, 185, 129, 0.12); border-bottom-color: rgba(16, 185, 129, 0.35); }
+    html[data-theme="dark"] .biz-over-pill { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+    html[data-theme="dark"] .biz-goal-tag { background: rgba(99, 102, 241, 0.25); color: #c7d2fe; }
   </style>
 </head>
 <body>
@@ -4421,17 +4766,21 @@
   </div>
 
   <!-- 콘텐츠 등록 / 수정 모달 -->
-  <div id="modalBg" class="modal-bg" onclick="if(event.target===this) closeModal()">
-    <div class="modal modal-form-wide">
-      <div class="modal-head">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <h3 id="modalTitle" style="margin:0;font-size: 17px;font-weight:800;">새 콘텐츠 등록</h3>
+  <div id="modalBg" class="modal-bg align-top-center" onclick="if(event.target===this) closeModal()">
+    <div class="modal modal-form-horiz">
+      <div class="modal-head is-draggable" data-drag-handle="modalBg" title="드래그해 창 이동 · 더블클릭 시 원위치">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <span class="drag-grip" aria-hidden="true">⋮⋮</span>
+          <h3 id="modalTitle" style="margin:0;font-size:16.5px;font-weight:800;">새 콘텐츠 등록</h3>
           <div class="seg" id="modalModeSeg" style="padding:2px;">
             <button type="button" class="active" data-mm="single" onclick="setModalMode('single')">단건 등록</button>
             <button type="button" data-mm="batch" onclick="setModalMode('batch')">여러 건 일괄 등록</button>
           </div>
         </div>
-        <button type="button" class="btn btn-sm btn-ghost" onclick="closeModal()">✕</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" id="modalBgDragReset" class="drag-reset-btn" onclick="resetModalDragPos('modalBg')" title="창 위치 초기화">⌖ 원위치</button>
+          <button type="button" class="btn btn-sm btn-ghost" onclick="closeModal()">✕</button>
+        </div>
       </div>
       <form id="modalForm" onsubmit="saveModal(event)">
         <div class="modal-body">
@@ -4439,124 +4788,152 @@
           <input type="hidden" id="m_inboxRowNum">
           <input type="hidden" id="m_thumbUrl">
 
-          <!-- STEP 1: 사업 선택 -->
-          <div class="m-sec">
-            <div class="m-sec-head">
-              <span class="m-sec-title"><span class="m-step-num">1</span>사업구분</span>
-              <button type="button" class="btn btn-xs btn-ghost" onclick="closeModal();openSettingsModal('biz')" style="padding:2px 7px;font-size:11.5px;color:var(--muted);">사업 추가·관리 ⚙</button>
-            </div>
-            <div class="chips" id="bizChips"></div>
-          </div>
-
-          <!-- STEP 2: 핵심 직접 입력 영역 -->
-          <div class="m-sec m-sec-primary">
-            <div class="m-sec-head">
-              <span class="m-sec-title"><span class="m-step-num primary">2</span>콘텐츠 내용 직접 입력</span>
-              <span class="m-sec-hint">아래 흰 입력칸에 바로 입력하세요</span>
-            </div>
-
-            <div id="m_inputGrid" class="m-input-grid is-2col">
-              <!-- 1번 칸: 일반 / 분류 / 지역 / 제목형 -->
-              <div id="m_topicStdWrap" class="m-combo-wrap" onclick="event.stopPropagation()">
-                <div class="m-field-head">
-                  <span class="f-label" id="m_topicLabel">주제 *</span>
-                  <button type="button" id="m_topicToggleBtn" class="m-help-btn" style="display:none;" onclick="toggleModalTopicHelper()">기존 강의 목록 ▾</button>
-                </div>
-                <div class="m-combo-inp-wrap">
-                  <input type="text" id="m_title" class="m-inp-strong" oninput="onModalTopicInput()">
-                  <button type="button" id="m_topicArrowBtn" class="m-combo-arrow" style="display:none;" title="목록 열기" onclick="toggleModalTopicHelper()">▾</button>
-                </div>
-                <div id="m_topicSuggest" class="m-suggest-wrap"></div>
-              </div>
-
-              <!-- 1번 칸: 학교명 + 강사명 자동조합형 (연구학교 · 연구대회 · 수석교사) -->
-              <div id="m_topicSchoolWrap" class="m-combo-wrap" style="display:none;" onclick="event.stopPropagation()">
-                <div class="m-field-head">
-                  <span class="f-label">학교명 · 강사명 *</span>
-                  <button type="button" id="m_schoolToggleBtn" class="m-help-btn" style="display:none;" onclick="toggleModalTopicHelper()">기존 학교 목록 ▾</button>
-                </div>
-                <div class="row2">
-                  <div><input type="text" id="m_school" class="m-inp-strong" placeholder="학교명 * (예: 간중초등학교)" oninput="syncSchoolInstToTitle()"></div>
-                  <div><input type="text" id="m_inst" class="m-inp-strong" placeholder="강사명 (예: 이지영)" oninput="syncSchoolInstToTitle()"></div>
-                </div>
-                <div class="m-composed-hint" id="m_composedHint"></div>
-                <div id="m_schoolSuggest" class="m-suggest-wrap"></div>
-              </div>
-
-              <!-- 2번 칸: 단건 입력 -->
-              <div id="m_subSingleWrap" class="m-combo-wrap" onclick="event.stopPropagation()">
-                <div class="m-field-head">
-                  <span class="f-label" id="m_subLabel">소주제</span>
-                  <span style="display:inline-flex;align-items:center;gap:5px;">
-                    <button type="button" id="m_nextEpBtn" class="m-help-btn ep-pill" style="display:none;" onclick="applyModalNextEpQuick()">+ 다음 차시</button>
-                    <button type="button" id="m_refToggleBtn" class="m-help-btn" style="display:none;" onclick="toggleModalRefHelper()">최근 등록 참고 ▾</button>
-                  </span>
-                </div>
-                <div class="m-sub-row">
-                  <div id="m_episodeWrap" class="m-ep-inline">
-                    <input type="text" id="m_episode" class="m-inp-strong" placeholder="1" aria-label="차시">
-                    <span class="m-ep-unit">차시</span>
-                  </div>
-                  <div class="m-combo-inp-wrap">
-                    <input type="text" id="m_subtopic" class="m-inp-strong" oninput="onModalSubInput()">
-                    <button type="button" id="m_refArrowBtn" class="m-combo-arrow" style="display:none;" title="최근 등록 참고 열기" onclick="toggleModalRefHelper()">▾</button>
-                  </div>
-                </div>
-                <div id="m_subPreview" class="m-ref-box"></div>
-              </div>
-
-              <!-- 2번 칸: 여러 건 일괄 입력 -->
-              <div id="m_subBatchWrap" class="m-combo-wrap" style="display:none;" onclick="event.stopPropagation()">
-                <div class="m-field-head">
-                  <span class="f-label" id="m_batchLabel">소주제 목록 (한 줄에 1건) *</span>
-                  <span style="display:inline-flex;align-items:center;gap:8px;">
-                    <span class="m-batch-cnt" id="m_batchCountBadge">0건</span>
-                    <button type="button" id="m_batchRefToggleBtn" class="m-help-btn" style="display:none;" onclick="toggleModalRefHelper()">최근 등록 참고 ▾</button>
-                  </span>
-                </div>
-                <textarea id="m_batchLines" class="m-inp-strong" rows="5" style="resize:vertical;" oninput="updateBatchPreview()"></textarea>
-                <div class="m-batch-meta">
-                  <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;">
-                    <input type="checkbox" id="m_batchAutoEp" onchange="updateBatchPreview()">
-                    <span>차시 자동 번호</span>
-                    <input type="number" id="m_batchStartEp" min="1" value="1" style="width:58px;height:26px;padding:0 6px;font-size:12px;" oninput="updateBatchPreview()">
-                    <span>차시부터</span>
-                  </label>
-                  <span style="font-size:11.5px;color:var(--muted);">엑셀/메모장 여러 줄 붙여넣기 지원</span>
-                </div>
-                <div id="m_batchRefPreview" class="m-ref-box"></div>
+          <!-- 구분 (B안 세로 2글자 띠) -->
+          <div class="vstrip-card">
+            <div class="vstrip-label">구분</div>
+            <div class="vstrip-content" style="justify-content:center;">
+              <div class="vstrip-top-row">
+                <div class="chips" id="bizChips"></div>
+                <button type="button" class="btn btn-xs btn-ghost" onclick="closeModal();openSettingsModal('biz')" style="padding:3px 8px;font-size:11.5px;color:var(--muted);flex-shrink:0;">사업 추가·관리 ⚙</button>
               </div>
             </div>
           </div>
 
-          <!-- STEP 3: 담당 · 진행 · 일정 · 매체 · 요청기관(내부/외부) -->
-          <div class="m-sec">
-            <div class="m-sec-head">
-              <span class="m-sec-title"><span class="m-step-num">3</span>담당 · 진행 · 일정 · 매체</span>
-            </div>
-            <div class="row2">
-              <div><span class="f-label">담당자</span><div class="chips" id="ownerChips"></div></div>
-              <div><span class="f-label">진행상태</span><div class="chips" id="statusChips"></div></div>
-            </div>
-            <div id="m_metaGrid" class="m-meta-grid">
-              <div><span class="f-label">촬영일</span><input type="date" id="m_shootDate" class="m-inp-strong" style="height:38px !important;font-size:13.5px !important;"></div>
-              <div><span class="f-label" id="dateFieldLabel">탑재일</span><input type="date" id="m_mainDate" class="m-inp-strong" style="height:38px !important;font-size:13.5px !important;"></div>
-              <div><span class="f-label">편수</span><input type="number" id="m_count" class="m-inp-strong" min="1" value="1" style="height:38px !important;font-size:13.5px !important;"></div>
-            </div>
-            <div><span class="f-label">탑재 매체</span><div class="chips" id="mediaChips"></div></div>
-            <div class="m-org-row">
-              <div>
-                <span class="f-label">요청기관</span>
-                <input type="text" id="m_org" class="m-inp-strong" placeholder="예: 미디어지원팀, 미래교육연구부, 전주교육지원청" style="height:38px !important;font-size:13.5px !important;" oninput="onModalOrgInput()">
-              </div>
-              <div class="m-subj-box">
-                <div class="m-subj-head">
-                  <span class="f-label" style="margin:0;">제작 주체</span>
-                  <span id="m_subjModeBadge" class="m-subj-mode">자동</span>
+          <!-- 내용 (B안 세로 2글자 파란 띠 · 2줄 가로 배치) -->
+          <div class="vstrip-card primary">
+            <div class="vstrip-label">내용</div>
+            <div class="vstrip-content">
+              <!-- 1행: 대표 주제 · 차시 · 세부 제목 · 편수 -->
+              <div id="m_inputGrid" class="h-row-content">
+                <!-- 대표 주제: 1칸 통합 콤보박스 (직접 입력 + 기존 목록 드롭다운) -->
+                <div id="m_topicStdWrap" class="h-col m-combo-wrap" style="flex:1.05;min-width:190px;" onclick="event.stopPropagation()">
+                  <div class="h-lbl-row">
+                    <span class="h-lbl" id="m_topicLabel">주제 *</span>
+                    <button type="button" id="m_topicToggleBtn" class="m-help-btn" style="display:none;" onclick="toggleModalTopicHelper()">기존 목록 ▾</button>
+                  </div>
+                  <div class="h-combo-wrap">
+                    <input type="text" id="m_title" class="h-inp" oninput="onModalTopicInput()">
+                    <button type="button" id="m_topicArrowBtn" class="h-combo-arrow" style="display:none;" title="기존 목록 열기" onclick="toggleModalTopicHelper()">▾</button>
+                  </div>
+                  <div id="m_topicSuggest" class="m-suggest-wrap"></div>
                 </div>
-                <div class="m-subj-seg" id="m_subjSeg">
-                  <button type="button" data-subj="내부" onclick="setModalSubject('내부')">내부</button>
-                  <button type="button" data-subj="외부" onclick="setModalSubject('외부')">외부</button>
+
+                <!-- 대표 주제: 2칸 자동 합치기 (예: 학교명 + 강사명) -->
+                <div id="m_topicSchoolWrap" class="h-col m-combo-wrap" style="display:none;flex:1.25;min-width:230px;" onclick="event.stopPropagation()">
+                  <div class="h-lbl-row">
+                    <span class="h-lbl" id="m_schoolLabel">학교명 · 강사명 *</span>
+                    <button type="button" id="m_schoolToggleBtn" class="m-help-btn" style="display:none;" onclick="toggleModalTopicHelper()">기존 목록 ▾</button>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:6px;">
+                    <input type="text" id="m_school" class="h-inp" placeholder="학교명 *" oninput="syncSchoolInstToTitle()">
+                    <input type="text" id="m_inst" class="h-inp" placeholder="강사명" oninput="syncSchoolInstToTitle()">
+                  </div>
+                  <div class="m-composed-hint" id="m_composedHint" style="font-size:11px;margin-top:0;"></div>
+                  <div id="m_schoolSuggest" class="m-suggest-wrap"></div>
+                </div>
+
+                <!-- 차시 번호 (라벨 없이 입력칸 내 '차시'만 깔끔하게 정렬) -->
+                <div id="m_episodeWrap" class="h-col" style="width:74px;flex-shrink:0;">
+                  <div class="h-lbl-row"><span class="h-lbl">&nbsp;</span></div>
+                  <div class="h-ep-box">
+                    <input type="text" id="m_episode" class="h-inp" placeholder="1" aria-label="차시">
+                    <span class="h-ep-unit">차시</span>
+                  </div>
+                </div>
+
+                <!-- 세부 제목: 단건 입력 -->
+                <div id="m_subSingleWrap" class="h-col m-combo-wrap" style="flex:1.4;min-width:210px;" onclick="event.stopPropagation()">
+                  <div class="h-lbl-row">
+                    <span class="h-lbl" id="m_subLabel">소주제</span>
+                    <button type="button" id="m_refToggleBtn" class="m-help-btn" style="display:none;" onclick="toggleModalRefHelper()">최근 참고 ▾</button>
+                  </div>
+                  <div class="h-combo-wrap">
+                    <input type="text" id="m_subtopic" class="h-inp" oninput="onModalSubInput()">
+                    <button type="button" id="m_refArrowBtn" class="h-combo-arrow" style="display:none;" title="최근 등록 참고 열기" onclick="toggleModalRefHelper()">▾</button>
+                  </div>
+                  <div id="m_subPreview" class="m-ref-box"></div>
+                </div>
+
+                <!-- 세부 제목: 여러 건 일괄 입력 -->
+                <div id="m_subBatchWrap" class="h-col m-combo-wrap" style="display:none;flex:1.6;min-width:280px;" onclick="event.stopPropagation()">
+                  <div class="h-lbl-row">
+                    <span class="h-lbl" id="m_batchLabel">소주제 목록 (한 줄에 1건) *</span>
+                    <span style="display:inline-flex;align-items:center;gap:6px;">
+                      <span class="m-batch-cnt" id="m_batchCountBadge">0건</span>
+                      <button type="button" id="m_batchRefToggleBtn" class="m-help-btn" style="display:none;" onclick="toggleModalRefHelper()">최근 참고 ▾</button>
+                    </span>
+                  </div>
+                  <textarea id="m_batchLines" class="m-inp-strong" rows="4" style="resize:vertical;padding:8px 10px;font-size:12.8px;" oninput="updateBatchPreview()"></textarea>
+                  <div class="m-batch-meta">
+                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;">
+                      <input type="checkbox" id="m_batchAutoEp" onchange="updateBatchPreview()">
+                      <span>차시 자동 번호</span>
+                      <input type="number" id="m_batchStartEp" min="1" value="1" style="width:54px;height:25px;padding:0 5px;font-size:12px;" oninput="updateBatchPreview()">
+                      <span>차시부터</span>
+                    </label>
+                    <span style="font-size:11px;color:var(--muted);">엑셀 여러 줄 붙여넣기 지원</span>
+                  </div>
+                  <div id="m_batchRefPreview" class="m-ref-box"></div>
+                </div>
+
+                <!-- 편수 (스피너 화살표 제거) -->
+                <div id="m_countCol" class="h-col" style="width:62px;flex-shrink:0;">
+                  <div class="h-lbl-row" style="justify-content:center;"><span class="h-lbl">편수</span></div>
+                  <input type="number" id="m_count" class="h-inp h-inp-num" min="1" value="1">
+                </div>
+              </div>
+
+              <div class="vstrip-divider"></div>
+
+              <!-- 2행: 담당자 · 진행상태 · 촬영일 · 탑재일 · 제작 주체 · 요청기관 · 탑재 매체(8개) -->
+              <div class="h-row-meta">
+                <div class="h-col" style="width:88px;flex-shrink:0;">
+                  <div class="h-lbl-row"><span class="h-lbl">담당자</span></div>
+                  <select id="m_ownerSel" class="h-sel" onchange="mOwner=this.value;"></select>
+                </div>
+
+                <div class="h-col" style="width:136px;flex-shrink:0;">
+                  <div class="h-lbl-row"><span class="h-lbl">진행상태</span></div>
+                  <select id="m_statusSel" class="h-sel" onchange="selectModalStatus(this.value)"></select>
+                </div>
+
+                <div id="m_shootDateCol" class="h-col" style="width:132px;flex-shrink:0;">
+                  <div class="h-lbl-row"><span class="h-lbl">촬영일</span></div>
+                  <div class="ko-date-wrap">
+                    <input type="text" id="m_shootDateDisp" class="h-inp" placeholder="YYYY. MM. DD." onchange="onKoreanDateText('m_shootDate','m_shootDateDisp')" onblur="onKoreanDateText('m_shootDate','m_shootDateDisp')">
+                    <button type="button" class="ko-date-btn" title="달력에서 선택" onclick="openKoDatePicker('m_shootDate')">📅</button>
+                    <input type="date" id="m_shootDate" class="ko-date-native" onchange="syncModalKoreanDates()">
+                  </div>
+                </div>
+
+                <div id="m_uploadDateCol" class="h-col" style="width:132px;flex-shrink:0;">
+                  <div class="h-lbl-row"><span class="h-lbl" id="dateFieldLabel">탑재일</span></div>
+                  <div class="ko-date-wrap">
+                    <input type="text" id="m_mainDateDisp" class="h-inp" placeholder="YYYY. MM. DD." onchange="onKoreanDateText('m_mainDate','m_mainDateDisp')" onblur="onKoreanDateText('m_mainDate','m_mainDateDisp')">
+                    <button type="button" class="ko-date-btn" title="달력에서 선택" onclick="openKoDatePicker('m_mainDate')">📅</button>
+                    <input type="date" id="m_mainDate" class="ko-date-native" onchange="syncModalKoreanDates()">
+                  </div>
+                </div>
+
+                <div id="m_subjectCol" class="h-col" style="width:94px;flex-shrink:0;">
+                  <div class="h-lbl-row">
+                    <span class="h-lbl">제작 주체</span>
+                    <span id="m_subjModeBadge" class="m-subj-mode" style="font-size:9.5px;padding:1px 5px;">자동</span>
+                  </div>
+                  <div class="h-subj-seg" id="m_subjSeg">
+                    <button type="button" data-subj="내부" onclick="setModalSubject('내부')">내부</button>
+                    <button type="button" data-subj="외부" onclick="setModalSubject('외부')">외부</button>
+                  </div>
+                </div>
+
+                <div id="m_orgCol" class="h-col" style="width:128px;flex-shrink:0;">
+                  <div class="h-lbl-row"><span class="h-lbl">요청기관</span></div>
+                  <input type="text" id="m_org" class="h-inp" placeholder="요청기관" oninput="onModalOrgInput()">
+                </div>
+
+                <div id="m_mediaCol" class="h-col" style="flex:1;min-width:258px;">
+                  <div class="h-lbl-row"><span class="h-lbl">탑재 매체</span></div>
+                  <div class="media-grid-8" id="mediaChips"></div>
                 </div>
               </div>
             </div>
@@ -4649,9 +5026,15 @@
   <!-- 업무 일정 추가 / 수정 모달 -->
   <div id="evModalBg" class="modal-bg" onclick="if(event.target===this) closeEvModal()">
     <div class="modal modal-form-wide">
-      <div class="modal-head">
-        <h3 id="evModalTitle" style="margin:0;font-size: 17px;font-weight:800;">새 업무 일정 추가</h3>
-        <button type="button" class="btn btn-sm btn-ghost" onclick="closeEvModal()">✕</button>
+      <div class="modal-head is-draggable" data-drag-handle="evModalBg" title="드래그해 창 이동 · 더블클릭 시 원위치">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="drag-grip" aria-hidden="true">⋮⋮</span>
+          <h3 id="evModalTitle" style="margin:0;font-size:17px;font-weight:800;">새 업무 일정 추가</h3>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" id="evModalBgDragReset" class="drag-reset-btn" onclick="resetModalDragPos('evModalBg')" title="창 위치 초기화">⌖ 원위치</button>
+          <button type="button" class="btn btn-sm btn-ghost" onclick="closeEvModal()">✕</button>
+        </div>
       </div>
       <form id="evModalForm" onsubmit="saveEvModal(event)">
         <div class="modal-body">
@@ -4750,16 +5133,16 @@
     </div>
   </div>
 
-  <!-- 설정 모달 (팀원 관리 + 사업 관리 + 로그인 설정 탭) -->
+  <!-- 설정 모달 (팀원 관리 + 사업 관리·목표 설정 + 로그인 설정 탭) -->
   <div id="settingsModalBg" class="modal-bg" onclick="if(event.target===this) closeSettingsModal()">
-    <div class="modal" style="max-width:760px;">
+    <div class="modal" id="settingsModalBox" style="max-width:760px;">
       <div class="modal-head">
         <h3 style="margin:0;font-size:17px;font-weight:800;">설정</h3>
         <button type="button" class="btn btn-sm btn-ghost" onclick="closeSettingsModal()">✕</button>
       </div>
       <div class="settings-tabs">
         <button type="button" class="settings-tab active" data-stab="team" onclick="setSettingsTab('team')">팀원 관리</button>
-        <button type="button" class="settings-tab" data-stab="biz" onclick="setSettingsTab('biz')">사업 관리</button>
+        <button type="button" class="settings-tab" data-stab="biz" onclick="setSettingsTab('biz')">사업 관리 · 목표 설정</button>
         <button type="button" class="settings-tab" data-stab="auth" onclick="setSettingsTab('auth')">로그인 설정</button>
       </div>
       <div class="modal-body" id="stPane-team">
@@ -4779,13 +5162,8 @@
         </div>
         <button type="button" class="tm-add-btn" onclick="addTeamDraftRow()">+ 팀원 추가</button>
       </div>
-      <div class="modal-body" id="stPane-biz" style="display:none;">
-        <div style="font-size:13px;color:var(--text-sub);line-height:1.55;background:var(--surface-sub);border:1px solid var(--border);border-radius:9px;padding:10px 13px;">
-          새 사업을 추가하거나 종료된 사업을 <b>숨김(OFF)</b> 처리할 수 있습니다. 숨긴 사업도 과거 연도 조회·성과 보고서에서는 그대로 유지됩니다.<br>
-          사업별 입력 형식과 기본 탑재 매체를 지정하면 새 콘텐츠 등록 창에 자동으로 반영됩니다.
-        </div>
-        <div id="bmRowsWrap" class="bm-list"></div>
-        <button type="button" class="tm-add-btn" onclick="addBizDraftRow()">+ 새 사업 추가</button>
+      <div class="modal-body" id="stPane-biz" style="display:none;gap:10px;">
+        <div id="bmRowsWrap"></div>
       </div>
       <div class="modal-body" id="stPane-auth" style="display:none;">
         <div id="authCfgStatusBox" style="font-size:13.5px;color:var(--text-sub);line-height:1.6;background:var(--surface-sub);border:1px solid var(--border);border-radius:9px;padding:12px 14px;"></div>
@@ -5139,29 +5517,56 @@
     let ACTIVE_BIZ_LIST = BIZ_CONFIG.filter((b) => b.active).map((b) => b.name);
     let PRESETS = {};
     let bizDraft = [];
+    function normalizeClientBizEntry(b) {
+      const name = String(b && b.name ? b.name : '').trim();
+      if (!name) return null;
+      const tpl = BIZ_TEMPLATES[b.template] ? b.template : 'default';
+      const media = Array.isArray(b.media) ? MEDIA_KEYS.filter((k) => b.media.indexOf(k) !== -1) : [];
+      const chips = Array.isArray(b.presetChips) ? b.presetChips.map((x) => String(x || '').trim()).filter(Boolean) : [];
+      const gNum = Number(b.goal);
+      const goal = (isFinite(gNum) && gNum > 0) ? Math.round(gNum) : null;
+      const rf = (b.fields && typeof b.fields === 'object') ? b.fields : {};
+      const fields = {
+        count: rf.count !== false,
+        shootDate: rf.shootDate !== false,
+        uploadDate: rf.uploadDate !== false,
+        subject: rf.subject !== false,
+        org: rf.org !== false,
+        media: rf.media !== false,
+      };
+      const showEpisode = typeof b.showEpisode === 'boolean' ? b.showEpisode : (name === '교육영상자료개발');
+      const showSubtopic = b.showSubtopic !== false;
+      const rawSubj = String(b.defaultSubject || '').trim();
+      const defaultSubject = (rawSubj === '내부' || rawSubj === '외부') ? rawSubj : '';
+      return {
+        name,
+        active: b.active !== false,
+        org: String(b.org || '').trim(),
+        media,
+        template: tpl,
+        topicLabel: String(b.topicLabel || '').trim(),
+        subtopicLabel: String(b.subtopicLabel || '').trim(),
+        part1Label: String(b.part1Label || '').trim(),
+        part2Label: String(b.part2Label || '').trim(),
+        presetChips: chips,
+        goal,
+        showEpisode,
+        showSubtopic,
+        defaultSubject,
+        fields,
+      };
+    }
     function applyBizConfig(cfg) {
       const src = Array.isArray(cfg) && cfg.length ? cfg : DEFAULT_BIZ_CONFIG;
       const seen = new Set();
       BIZ_CONFIG = [];
       src.forEach((b) => {
-        const name = String(b && b.name ? b.name : '').trim();
-        if (!name || seen.has(name)) return;
-        seen.add(name);
-        const tpl = BIZ_TEMPLATES[b.template] ? b.template : 'default';
-        const media = Array.isArray(b.media) ? MEDIA_KEYS.filter((k) => b.media.indexOf(k) !== -1) : [];
-        const chips = Array.isArray(b.presetChips) ? b.presetChips.map((x) => String(x || '').trim()).filter(Boolean) : [];
-        BIZ_CONFIG.push({
-          name,
-          active: b.active !== false,
-          org: String(b.org || '').trim(),
-          media,
-          template: tpl,
-          topicLabel: String(b.topicLabel || '').trim(),
-          subtopicLabel: String(b.subtopicLabel || '').trim(),
-          presetChips: chips,
-        });
+        const norm = normalizeClientBizEntry(b);
+        if (!norm || seen.has(norm.name)) return;
+        seen.add(norm.name);
+        BIZ_CONFIG.push(norm);
       });
-      if (!BIZ_CONFIG.length) BIZ_CONFIG = DEFAULT_BIZ_CONFIG.map((b) => ({ ...b, media: [...b.media], presetChips: [...b.presetChips] }));
+      if (!BIZ_CONFIG.length) BIZ_CONFIG = DEFAULT_BIZ_CONFIG.map((b) => normalizeClientBizEntry(b)).filter(Boolean);
       BIZ_LIST = BIZ_CONFIG.map((b) => b.name);
       ACTIVE_BIZ_LIST = BIZ_CONFIG.filter((b) => b.active).map((b) => b.name);
       if (!ACTIVE_BIZ_LIST.length) ACTIVE_BIZ_LIST = [BIZ_LIST[0]];
@@ -5172,12 +5577,25 @@
       const found = PRESETS[bizName];
       if (found) {
         const base = BIZ_TEMPLATES[found.template] || BIZ_TEMPLATES.default;
+        const rf = (found.fields && typeof found.fields === 'object') ? found.fields : {};
         return {
           ...found,
           topicLabel: found.topicLabel || base.topicLabel,
           subtopicLabel: found.subtopicLabel || base.subtopicLabel,
+          part1Label: found.part1Label || '학교명',
+          part2Label: found.part2Label || '강사명',
           topicPh: base.topicPh,
           subPh: base.subPh,
+          showEpisode: typeof found.showEpisode === 'boolean' ? found.showEpisode : (found.name === '교육영상자료개발'),
+          showSubtopic: found.showSubtopic !== false,
+          fields: {
+            count: rf.count !== false,
+            shootDate: rf.shootDate !== false,
+            uploadDate: rf.uploadDate !== false,
+            subject: rf.subject !== false,
+            org: rf.org !== false,
+            media: rf.media !== false,
+          },
           presetChips: found.presetChips && found.presetChips.length ? found.presetChips : (found.template === 'region' ? JEONBUK_REGIONS : []),
         };
       }
@@ -5189,8 +5607,15 @@
         template: 'default',
         topicLabel: BIZ_TEMPLATES.default.topicLabel,
         subtopicLabel: BIZ_TEMPLATES.default.subtopicLabel,
+        part1Label: '학교명',
+        part2Label: '강사명',
         topicPh: BIZ_TEMPLATES.default.topicPh,
         subPh: BIZ_TEMPLATES.default.subPh,
+        goal: null,
+        showEpisode: bizName === '교육영상자료개발',
+        showSubtopic: true,
+        defaultSubject: '',
+        fields: { count: true, shootDate: true, uploadDate: true, subject: true, org: true, media: true },
         presetChips: [],
       };
     }
@@ -7349,13 +7774,35 @@
       document.getElementById('kDev').textContent = `${dev.toLocaleString()}편`;
       const devRegEl = document.getElementById('kDevReg');
       if (devRegEl) devRegEl.innerHTML = `${periodInfo.isFiltered ? '기간 ' : ''}등록 <strong>${reg.toLocaleString()}건</strong>`;
+      let dashHasGoal = false, dashGoalDenom = 0, dashGoalDev = 0;
+      visBiz.forEach((b) => {
+        const st = bstat[b];
+        const g = (PRESETS[b] && Number(PRESETS[b].goal) > 0) ? Number(PRESETS[b].goal) : 0;
+        if (g > 0) dashHasGoal = true;
+        dashGoalDenom += (g > 0 ? g : st.totalU);
+        dashGoalDev += st.dev;
+      });
       const devBadge = document.getElementById('kDevBadge');
       if (devBadge) {
         if (periodInfo.isFiltered && yearDev > 0) {
           const rPct = Math.round((dev / yearDev) * 100);
           devBadge.textContent = isCompactVp ? `${rPct}%` : `연간의 ${rPct}%`;
+          devBadge.style.background = '';
+          devBadge.style.color = '';
+        } else if (dashHasGoal && dashGoalDenom > 0) {
+          const gPct = Math.round((dashGoalDev / dashGoalDenom) * 100);
+          devBadge.textContent = isCompactVp ? `${gPct}%` : `목표 ${gPct}%`;
+          if (gPct > 100) {
+            devBadge.style.background = '#d1fae5';
+            devBadge.style.color = '#047857';
+          } else {
+            devBadge.style.background = '';
+            devBadge.style.color = '';
+          }
         } else {
           devBadge.textContent = isCompactVp ? `${psAll.progPct}%` : `공정 ${psAll.progPct}%`;
+          devBadge.style.background = '';
+          devBadge.style.color = '';
         }
       }
       const subTot = subIn + subOut;
@@ -7462,22 +7909,28 @@
       const { yearItems, items, periodInfo, visBiz, bstat, dev } = ctx;
       const baseYr = getDashBaseYear();
 
-      // ① 콘텐츠 제작 실적 (기본): 사업별 진척 현황(최상단 전체합계 + 진척/개발완료·전체/탑재 3열 정렬) + 월별 개발·등록 추이
+      // ① 콘텐츠 제작 실적 (기본): 사업별 진척 현황(연간 목표 · 100% 초과달성 지원 + 최상단 전체합계) + 월별 개발·등록 추이
       if (dashActiveKpi === 'dev') {
-        let totAll = 0, totDev = 0, totDone = 0, totReady = 0;
+        let totAll = 0, totDev = 0, totDone = 0, totReady = 0, totGoalDenom = 0, hasAnyGoal = false;
         visBiz.forEach((b) => {
           const st = bstat[b];
+          const g = (PRESETS[b] && Number(PRESETS[b].goal) > 0) ? Number(PRESETS[b].goal) : 0;
+          if (g > 0) hasAnyGoal = true;
           totAll += st.totalU;
+          totGoalDenom += (g > 0 ? g : st.totalU);
           totDev += st.dev;
           totDone += st.doneU;
           totReady += st.readyU;
         });
+        const effTotDenom = hasAnyGoal ? totGoalDenom : totAll;
         const totPct = periodInfo.isFiltered
           ? 100
-          : (totAll ? Math.round((totDone / totAll) * 100) : 0);
-        const totReadyPct = periodInfo.isFiltered
-          ? 0
-          : (totAll ? Math.round((totReady / totAll) * 100) : 0);
+          : (effTotDenom ? Math.round(((hasAnyGoal ? totDev : totDone) / effTotDenom) * 100) : 0);
+        const totIsOver = !periodInfo.isFiltered && hasAnyGoal && totPct > 100;
+        const totOverDiff = totDev - effTotDenom;
+        const totDoneBar = effTotDenom ? Math.min(100, Math.round((totDone / effTotDenom) * 100)) : 0;
+        const totReadyBar = effTotDenom ? Math.min(Math.max(0, 100 - totDoneBar), Math.round((totReady / effTotDenom) * 100)) : 0;
+        const totMarkPos = totIsOver ? Math.max(40, Math.min(92, Math.round((100 / totPct) * 100))) : 0;
 
         const bizTotalHtml = periodInfo.isFiltered
           ? `<div class="biz-total-box">
@@ -7491,13 +7944,17 @@
                  </div>
                </div>
              </div>`
-          : `<div class="biz-total-box" title="전체 개발 ${totDev}/${totAll}편 · 탑재완료 ${totDone}편 · 탑재대기 ${totReady}편">
+          : `<div class="biz-total-box ${totIsOver ? 'is-over' : ''}" title="전체 개발 ${totDev}/${effTotDenom}편 (${totPct}%${totIsOver ? ' · +' + totOverDiff + '편 초과달성' : ''}) · 탑재완료 ${totDone}편 · 탑재대기 ${totReady}편">
                <div class="biz-chart-row">
-                 <div class="biz-chart-name">전체 합계</div>
-                 <div class="prog" style="height:9px;background:#dbeafe;"><div class="prog-g" style="width:${totPct}%;background:#2563eb;"></div><div class="prog-p" style="width:${totReadyPct}%;background:#93c5fd;"></div></div>
+                 <div class="biz-chart-name">전체 합계${totIsOver ? `<span class="biz-over-pill">+${totOverDiff}</span>` : ''}</div>
+                 <div class="prog" style="height:9px;background:${totIsOver ? '#d1fae5' : '#dbeafe'};">
+                   ${totIsOver
+                     ? `<div class="prog-g is-over" style="width:100%;"></div><div class="prog-goal-mark" style="left:${totMarkPos}%;" title="목표 100% 달성 지점"></div>`
+                     : `<div class="prog-g" style="width:${totDoneBar}%;background:#2563eb;"></div><div class="prog-p" style="width:${totReadyBar}%;background:#93c5fd;"></div>`}
+                 </div>
                  <div class="biz-chart-val">
-                   <span class="biz-val-pct" style="color:var(--accent);">${totPct}%</span>
-                   <span class="biz-val-dev" style="font-weight:700;">${totDev}<span class="tot">/${totAll}</span></span>
+                   <span class="biz-val-pct ${totIsOver ? 'is-over' : ''}" style="color:var(--accent);">${totPct}%</span>
+                   <span class="biz-val-dev" style="font-weight:700;">${totDev}<span class="tot">/${effTotDenom}</span></span>
                    <span class="biz-val-done">${totDone}</span>
                  </div>
                </div>
@@ -7522,15 +7979,28 @@
                 </div>
               </div>`;
           }
-          const dPct = st.totalU ? Math.round((st.doneU / st.totalU) * 100) : 0;
-          const rPct = st.totalU ? Math.round((st.readyU / st.totalU) * 100) : 0;
+          const g = (PRESETS[b] && Number(PRESETS[b].goal) > 0) ? Number(PRESETS[b].goal) : 0;
+          const denom = g > 0 ? g : st.totalU;
+          const pct = denom ? Math.round(((g > 0 ? st.dev : st.doneU) / denom) * 100) : 0;
+          const isOver = g > 0 && pct > 100;
+          const overDiff = st.dev - g;
+          const dBar = denom ? Math.min(100, Math.round((st.doneU / denom) * 100)) : 0;
+          const rBar = denom ? Math.min(Math.max(0, 100 - dBar), Math.round((st.readyU / denom) * 100)) : 0;
+          const markPos = isOver ? Math.max(40, Math.min(92, Math.round((100 / pct) * 100))) : 0;
+          const tip = g > 0
+            ? `${esc(b)}: 개발 ${st.dev}/목표 ${g}편 (${pct}%${isOver ? ' · +' + overDiff + '편 초과달성!' : ''} · 탑재완료 ${st.doneU} · 탑재대기 ${st.readyU}, 클릭해 이동)`
+            : `${esc(b)}: 개발 ${st.dev}/${st.totalU}편 (탑재완료 ${st.doneU} · 탑재대기 ${st.readyU}, 클릭해 이동)`;
           return `
-            <div class="biz-chart-row" title="${esc(b)}: 개발 ${st.dev}/${st.totalU}편 (탑재완료 ${st.doneU} · 탑재대기 ${st.readyU}, 클릭해 이동)" onclick="openBiz('${sb}')">
-              <div class="biz-chart-name">${esc(b)}</div>
-              <div class="prog"><div class="prog-g" style="width:${dPct}%;"></div><div class="prog-p" style="width:${rPct}%;"></div></div>
+            <div class="biz-chart-row" title="${tip}" onclick="openBiz('${sb}')">
+              <div class="biz-chart-name">${esc(b)}${isOver ? `<span class="biz-over-pill">+${overDiff}</span>` : (g > 0 ? '<span class="biz-goal-tag">목표</span>' : '')}</div>
+              <div class="prog">
+                ${isOver
+                  ? `<div class="prog-g is-over" style="width:100%;"></div><div class="prog-goal-mark" style="left:${markPos}%;" title="목표 100% 달성 지점"></div>`
+                  : `<div class="prog-g" style="width:${dBar}%;"></div><div class="prog-p" style="width:${rBar}%;"></div>`}
+              </div>
               <div class="biz-chart-val">
-                <span class="biz-val-pct">${dPct}%</span>
-                <span class="biz-val-dev">${st.dev}<span class="tot">/${st.totalU}</span></span>
+                <span class="biz-val-pct ${isOver ? 'is-over' : ''}">${pct}%</span>
+                <span class="biz-val-dev">${st.dev}<span class="tot">/${denom}</span></span>
                 <span class="biz-val-done">${st.doneU}</span>
               </div>
             </div>`;
@@ -7576,17 +8046,19 @@
           <div class="dash-stage-pane">
             <div class="dash-stage-head">
               <h3 class="dash-stage-title">${periodInfo.isFiltered ? '사업별 실적 비중' : '사업별 진척 현황'}</h3>
-              <div class="legend-row" style="gap:8px;font-size:11px;">
+              <div class="legend-row" style="gap:7px;font-size:11px;align-items:center;">
                 <span><i class="dot" style="background:#3b82f6;"></i>탑재완료</span>
                 <span><i class="dot" style="background:#bfdbfe;"></i>탑재대기</span>
+                ${hasAnyGoal ? '<span><i class="dot" style="background:#059669;"></i>초과달성</span>' : ''}
+                <button type="button" class="dash-goal-btn" title="사업별 연간 목표 및 입력칸 설정" onclick="openSettingsModal('biz')">🎯 목표·사업 설정</button>
               </div>
             </div>
             <div class="biz-col-hdr">
               <span>사업명</span>
               <span></span>
               <span class="biz-chart-val" style="font-size:10px;color:var(--subtle);">
-                <span style="text-align:right;">${periodInfo.isFiltered ? '비중' : '진척'}</span>
-                <span style="text-align:right;">${periodInfo.isFiltered ? '개발' : '개발(완료/전체)'}</span>
+                <span style="text-align:right;">${periodInfo.isFiltered ? '비중' : (hasAnyGoal ? '달성' : '진척')}</span>
+                <span style="text-align:right;">${periodInfo.isFiltered ? '개발' : (hasAnyGoal ? '개발/목표' : '개발(완료/전체)')}</span>
                 <span style="text-align:right;color:#3b82f6;">탑재</span>
               </span>
             </div>
@@ -8623,9 +9095,14 @@
       }
       toggleEvTimeFields();
       renderEvModalChips();
+      resetModalDragPos('evModalBg');
       document.getElementById('evModalBg').classList.add('open');
+      initDraggableModal('evModalBg');
     }
-    function closeEvModal() { document.getElementById('evModalBg').classList.remove('open'); }
+    function closeEvModal() {
+      resetModalDragPos('evModalBg');
+      document.getElementById('evModalBg').classList.remove('open');
+    }
 
     function saveEvModal(e) {
       e.preventDefault();
@@ -8742,7 +9219,8 @@
         <span class="biz-tab-div"></span>
         <div class="biz-tabs-mid" style="--biz-cnt:${Math.max(1, visBiz.length)};">${midBtns}</div>
         <span class="biz-tab-div"></span>
-        ${queueBtn}`;
+        ${queueBtn}
+        <button type="button" class="biz-manage-btn" title="사업 추가 · 입력칸 · 연간 목표 설정" onclick="openSettingsModal('biz')">⚙ 사업 관리</button>`;
     }
 
     let bizSortKey = 'default'; // 'default' | 'date' | 'title' | 'status' | 'owner'
@@ -9732,19 +10210,186 @@
       if (mBiz && list.indexOf(mBiz) === -1) list.push(mBiz);
       return list;
     }
+    /* ==================== Draggable Modal + Korean Date + Downward-Only Centering ==================== */
+    const _modalDragState = {};
+    function resetModalDragPos(bgId) {
+      const bg = document.getElementById(bgId);
+      if (!bg) return;
+      const box = bg.querySelector('.modal');
+      if (box) box.style.transform = '';
+      if (_modalDragState[bgId]) {
+        _modalDragState[bgId].dx = 0;
+        _modalDragState[bgId].dy = 0;
+      }
+      const btn = document.getElementById(bgId + 'DragReset');
+      if (btn) btn.classList.remove('visible');
+    }
+    function initDraggableModal(bgId) {
+      const bg = document.getElementById(bgId);
+      if (!bg) return;
+      if (_modalDragState[bgId] && _modalDragState[bgId].bound) return;
+      const box = bg.querySelector('.modal');
+      const handle = bg.querySelector('[data-drag-handle="' + bgId + '"]') || bg.querySelector('.modal-head');
+      if (!box || !handle) return;
+      const st = { bound: true, dx: 0, dy: 0, active: false, sx: 0, sy: 0, ox: 0, oy: 0, baseRect: null };
+      _modalDragState[bgId] = st;
+
+      handle.addEventListener('dblclick', (ev) => {
+        if (ev.target && ev.target.closest('button, input, select, .seg')) return;
+        resetModalDragPos(bgId);
+      });
+      handle.addEventListener('mousedown', (ev) => {
+        if (ev.button !== 0) return;
+        if (ev.target && ev.target.closest('button, input, select, .seg')) return;
+        st.active = true;
+        st.sx = ev.clientX;
+        st.sy = ev.clientY;
+        st.ox = st.dx;
+        st.oy = st.dy;
+        const r = box.getBoundingClientRect();
+        st.baseRect = { left: r.left - st.dx, top: r.top - st.dy, width: r.width, height: r.height };
+        bg.classList.add('is-dragging');
+        ev.preventDefault();
+      });
+      document.addEventListener('mousemove', (ev) => {
+        if (!st.active) return;
+        const vw = window.innerWidth || 1280;
+        const vh = window.innerHeight || 800;
+        let nx = st.ox + (ev.clientX - st.sx);
+        let ny = st.oy + (ev.clientY - st.sy);
+        if (st.baseRect) {
+          const minDx = -(st.baseRect.left + st.baseRect.width - 140);
+          const maxDx = (vw - 140) - st.baseRect.left;
+          const minDy = -(st.baseRect.top - 8);
+          const maxDy = (vh - 64) - st.baseRect.top;
+          if (nx < minDx) nx = minDx;
+          if (nx > maxDx) nx = maxDx;
+          if (ny < minDy) ny = minDy;
+          if (ny > maxDy) ny = maxDy;
+        }
+        st.dx = nx;
+        st.dy = ny;
+        box.style.transform = 'translate3d(' + Math.round(nx) + 'px,' + Math.round(ny) + 'px,0)';
+        const btn = document.getElementById(bgId + 'DragReset');
+        if (btn) btn.classList.toggle('visible', Math.abs(nx) > 4 || Math.abs(ny) > 4);
+      });
+      document.addEventListener('mouseup', () => {
+        if (!st.active) return;
+        st.active = false;
+        bg.classList.remove('is-dragging');
+      });
+    }
+
+    function isoToKoDate(iso) {
+      const s = String(iso || '').trim();
+      const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (!m) return '';
+      return m[1] + '. ' + String(m[2]).padStart(2, '0') + '. ' + String(m[3]).padStart(2, '0') + '.';
+    }
+    function parseKoDateToIso(txt) {
+      const s = String(txt || '').trim();
+      if (!s) return '';
+      const m = s.match(/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+      if (m) {
+        const y = m[1];
+        const mo = String(Math.min(12, Math.max(1, Number(m[2])))).padStart(2, '0');
+        const d = String(Math.min(31, Math.max(1, Number(m[3])))).padStart(2, '0');
+        return y + '-' + mo + '-' + d;
+      }
+      const d8 = s.replace(/\D/g, '');
+      if (d8.length === 8) return d8.slice(0, 4) + '-' + d8.slice(4, 6) + '-' + d8.slice(6, 8);
+      return '';
+    }
+    function syncModalKoreanDates() {
+      const sNat = document.getElementById('m_shootDate');
+      const sDisp = document.getElementById('m_shootDateDisp');
+      if (sNat && sDisp) sDisp.value = isoToKoDate(sNat.value);
+      const uNat = document.getElementById('m_mainDate');
+      const uDisp = document.getElementById('m_mainDateDisp');
+      if (uNat && uDisp) uDisp.value = isoToKoDate(uNat.value);
+    }
+    function onKoreanDateText(natId, dispId) {
+      const nat = document.getElementById(natId);
+      const disp = document.getElementById(dispId);
+      if (!nat || !disp) return;
+      const iso = parseKoDateToIso(disp.value);
+      nat.value = iso;
+      disp.value = iso ? isoToKoDate(iso) : '';
+    }
+    function openKoDatePicker(natId) {
+      const nat = document.getElementById(natId);
+      if (!nat) return;
+      try {
+        if (typeof nat.showPicker === 'function') { nat.showPicker(); return; }
+      } catch (e) {}
+      try { nat.focus(); nat.click(); } catch (e2) {}
+    }
+
+    function centerContentModalForExpandedHeight() {
+      const bg = document.getElementById('modalBg');
+      if (!bg) return;
+      const box = bg.querySelector('.modal');
+      const adv = document.getElementById('advBody');
+      if (!box) return;
+      const vh = window.innerHeight || 800;
+      const wasOpen = adv ? adv.classList.contains('open') : false;
+      if (adv && !wasOpen) {
+        adv.style.visibility = 'hidden';
+        adv.classList.add('open');
+      }
+      const expH = box.offsetHeight || 520;
+      if (adv && !wasOpen) {
+        adv.classList.remove('open');
+        adv.style.visibility = '';
+      }
+      const topPad = Math.max(16, Math.round((vh - expH) / 2));
+      bg.style.paddingTop = topPad + 'px';
+      bg.style.paddingBottom = '24px';
+    }
+
+    const STATUS_SEL_CLASS = {
+      '촬영예정': 'st-plan',
+      '편집중': 'st-edit',
+      '검수중': 'st-review',
+      '개발완료': 'st-ready',
+      '탑재완료': 'st-done',
+    };
+    const STATUS_SEL_LABEL = {
+      '촬영예정': '촬영예정 (10%)',
+      '편집중': '편집중 (40%)',
+      '검수중': '검수중 (70%)',
+      '개발완료': '탑재대기 (90%)',
+      '탑재완료': '탑재완료 (100%)',
+    };
+
     function renderModalChips() {
       const choices = getModalBizChoices();
       document.getElementById('bizChips').innerHTML = choices.map((b) => {
         const sb = b.replace(/\\/g, '\\\\').replace(/\x27/g, "\\'");
         return `<div class="chip ${mBiz === b ? 'on' : ''}" onclick="selectModalBiz('${sb}')">${esc(b)}</div>`;
       }).join('');
-      document.getElementById('ownerChips').innerHTML = OWNERS.map((o) => {
-        const so = o.replace(/\\/g, '\\\\').replace(/\x27/g, "\\'");
-        return `<div class="chip ${mOwner === o ? 'on' : ''}" onclick="mOwner='${so}';renderModalChips();">${esc(o)}</div>`;
-      }).join('');
-      document.getElementById('statusChips').innerHTML = STATUSES.map((s) => `<div class="chip ${mStatus === s ? 'on' : ''}" onclick="selectModalStatus('${s}')">${s === '개발완료' ? '탑재대기' : s}</div>`).join('');
-      document.getElementById('mediaChips').innerHTML = MEDIA_KEYS.map((k) => `<div class="chip ${mMedia[k] ? 'on' : ''}" onclick="mMedia['${k}']=!mMedia['${k}'];renderModalChips();">${k}</div>`).join('');
-      document.getElementById('dateFieldLabel').textContent = '탑재일';
+
+      const ownerSel = document.getElementById('m_ownerSel');
+      if (ownerSel) {
+        const ownerOpts = OWNERS.slice();
+        if (mOwner && ownerOpts.indexOf(mOwner) === -1) ownerOpts.push(mOwner);
+        ownerSel.innerHTML = ownerOpts.map((o) => `<option value="${esc(o)}" ${mOwner === o ? 'selected' : ''}>${esc(o)}</option>`).join('');
+        ownerSel.value = mOwner || ownerOpts[0] || '';
+      }
+
+      const statusSel = document.getElementById('m_statusSel');
+      if (statusSel) {
+        statusSel.innerHTML = STATUSES.map((s) => `<option value="${s}" ${mStatus === s ? 'selected' : ''}>${STATUS_SEL_LABEL[s] || s}</option>`).join('');
+        statusSel.value = mStatus;
+        statusSel.className = 'h-sel ' + (STATUS_SEL_CLASS[mStatus] || '');
+      }
+
+      document.getElementById('mediaChips').innerHTML = MEDIA_KEYS.map((k) =>
+        `<button type="button" class="m-chip-8 ${mMedia[k] ? 'on' : ''}" onclick="mMedia['${k}']=!mMedia['${k}'];renderModalChips();">${k}</button>`
+      ).join('');
+      const dateLbl = document.getElementById('dateFieldLabel');
+      if (dateLbl) dateLbl.textContent = '탑재일';
+      syncModalKoreanDates();
       const hasExtra = Boolean(
         (document.getElementById('m_ytUrl') && document.getElementById('m_ytUrl').value.trim()) ||
         (document.getElementById('m_webUrl') && document.getElementById('m_webUrl').value.trim()) ||
@@ -9845,10 +10490,16 @@
 
       if (isSchool) {
         stdWrap.style.display = 'none';
-        schWrap.style.display = 'block';
-        const curT = document.getElementById('m_title').value || '';
+        schWrap.style.display = 'flex';
+        const p1 = schema.part1Label || '학교명';
+        const p2 = schema.part2Label || '강사명';
+        const schLbl = document.getElementById('m_schoolLabel');
+        if (schLbl) schLbl.textContent = p1 + ' · ' + p2 + ' *';
         const schInp = document.getElementById('m_school');
         const instInp = document.getElementById('m_inst');
+        if (schInp) schInp.placeholder = p1 + ' *';
+        if (instInp) instInp.placeholder = p2;
+        const curT = document.getElementById('m_title').value || '';
         if (curT && !schInp.value && !instInp.value) {
           const uIdx = curT.indexOf('_');
           if (uIdx !== -1) { schInp.value = curT.slice(0, uIdx); instInp.value = curT.slice(uIdx + 1); }
@@ -9856,40 +10507,46 @@
         }
         syncSchoolInstToTitle();
       } else {
-        stdWrap.style.display = 'block';
+        stdWrap.style.display = 'flex';
         schWrap.style.display = 'none';
       }
 
       if (isTitleInst && isBatch) {
-        // 대입정보TV 일괄 등록: 1번 칸은 공통 강사명(선택), 여러 줄 칸은 연수/영상 제목 목록
         document.getElementById('m_topicLabel').textContent = `공통 ${schema.subtopicLabel} (선택 · 줄마다 "제목 | ${schema.subtopicLabel}"도 가능)`;
         document.getElementById('m_title').placeholder = schema.subPh || '예: 홍길동';
         document.getElementById('m_batchLabel').textContent = `${schema.topicLabel} 목록 (한 줄에 1건) *`;
         document.getElementById('m_batchLines').placeholder = `한 줄에 1건씩 입력하거나 붙여넣기 하세요.\n예:\n[2027전북교육대입정보TV] 수시 모집 안내 (1부)\n[2027전북교육대입정보TV] 수시 모집 안내 (2부) | 김철수`;
       } else {
         document.getElementById('m_topicLabel').textContent = `${schema.topicLabel}${isSchool ? '' : ' *'}`;
-        document.getElementById('m_title').placeholder = schema.topicPh || '';
+        document.getElementById('m_title').placeholder = schema.topicPh || (schema.topicLabel + ' 입력 또는 ▾ 선택');
         document.getElementById('m_subLabel').textContent = schema.subtopicLabel;
         document.getElementById('m_subtopic').placeholder = mBiz === '교육영상자료개발'
           ? '예: 기본 기능 익히기'
-          : (schema.subPh || '');
+          : (schema.subPh || (schema.subtopicLabel + ' 입력'));
         document.getElementById('m_batchLabel').textContent = `${schema.subtopicLabel} 목록 (한 줄에 1건) *`;
         document.getElementById('m_batchLines').placeholder = isSchool
           ? `한 줄에 1건씩 입력하거나 붙여넣기 하세요.\n예:\n2026 디지털교육연구대회 입상 사례\n전주초포초_허정수 | 연구학교 운영 사례`
           : `한 줄에 1건씩 입력하거나 엑셀·메모장에서 붙여넣기 하세요.\n예:\n${schema.subPh ? schema.subPh.replace(/^예:\s*/, '') : '1차시 제목'}\n두 번째 항목`;
       }
 
-      subSingle.style.display = isBatch ? 'none' : 'block';
-      subBatch.style.display = isBatch ? 'block' : 'none';
+      const showSub = isEdit || schema.showSubtopic !== false;
+      subSingle.style.display = (!isBatch && showSub) ? 'flex' : 'none';
+      subBatch.style.display = isBatch ? 'flex' : 'none';
 
-      const inputGrid = document.getElementById('m_inputGrid');
-      if (inputGrid) inputGrid.classList.toggle('is-2col', !isBatch && !isSchool);
-
-      // 차시 칸은 교육영상자료개발(또는 기존에 차시가 들어있는 수정 항목)에서 차시 제목 왼편에 표시
       const curEpVal = document.getElementById('m_episode') ? document.getElementById('m_episode').value.trim() : '';
-      const showEp = (mBiz === '교육영상자료개발' || Boolean(isEdit && curEpVal)) && !isBatch;
+      const showEp = (schema.showEpisode || Boolean(isEdit && curEpVal)) && !isBatch;
       const epWrap = document.getElementById('m_episodeWrap');
-      if (epWrap) epWrap.style.display = showEp ? 'block' : 'none';
+      if (epWrap) epWrap.style.display = showEp ? 'flex' : 'none';
+
+      // 사업별 속성 칸 표시/숨김 반영 (수정 시 기존 값이 있더라도 설정에 따르되 일관되게 표시)
+      const f = schema.fields || {};
+      const setColVis = (id, on) => { const el = document.getElementById(id); if (el) el.style.display = on ? 'flex' : 'none'; };
+      setColVis('m_countCol', f.count !== false);
+      setColVis('m_shootDateCol', f.shootDate !== false);
+      setColVis('m_uploadDateCol', f.uploadDate !== false);
+      setColVis('m_subjectCol', f.subject !== false);
+      setColVis('m_orgCol', f.org !== false);
+      setColVis('m_mediaCol', f.media !== false);
 
       const btnMore = document.getElementById('btnSaveAndMore');
       const btnSub = document.getElementById('btnModalSubmit');
@@ -10111,7 +10768,10 @@
           MEDIA_KEYS.forEach((k) => { mMedia[k] = mStatus === '탑재완료' && (PRESETS[b].media || []).indexOf(k) !== -1; });
         }
         _modalSubjectManual = false;
-        mSubject = detectAutoSubject(document.getElementById('m_org').value, b);
+        const defSubj = nextSchema.defaultSubject;
+        mSubject = (defSubj === '내부' || defSubj === '외부')
+          ? defSubj
+          : detectAutoSubject(document.getElementById('m_org').value, b);
       }
       renderModalChips();
       updateModalSchemaUI();
@@ -10129,7 +10789,7 @@
       renderModalChips();
     }
     function toggleAdv() { const b = document.getElementById('advBody'); b.classList.toggle('open'); document.getElementById('advArrow').textContent = b.classList.contains('open') ? '▴' : '▾'; }
-    function openModalWithDate(iso) { openModal(null); document.getElementById('m_mainDate').value = iso; }
+    function openModalWithDate(iso) { openModal(null); document.getElementById('m_mainDate').value = iso; syncModalKoreanDates(); }
     function openModalForGroup(sampleRowNum, groupKey) {
       const sample = sampleRowNum ? (APP.items || []).find((x) => x.rowNum === sampleRowNum) : null;
       openModal(null);
@@ -10229,11 +10889,17 @@
           MEDIA_KEYS.forEach((k) => { mMedia[k] = mStatus === '탑재완료' && (PRESETS[mBiz].media || []).indexOf(k) !== -1; });
         }
         _modalSubjectManual = false;
-        mSubject = detectAutoSubject(document.getElementById('m_org').value, mBiz);
+        const initDefSubj = getBizSchema(mBiz).defaultSubject;
+        mSubject = (initDefSubj === '내부' || initDefSubj === '외부')
+          ? initDefSubj
+          : detectAutoSubject(document.getElementById('m_org').value, mBiz);
       }
       renderModalChips();
       setModalMode('single');
+      resetModalDragPos('modalBg');
       document.getElementById('modalBg').classList.add('open');
+      initDraggableModal('modalBg');
+      centerContentModalForExpandedHeight();
       if (!it) {
         setTimeout(() => {
           const schema = getBizSchema(mBiz);
@@ -10242,7 +10908,11 @@
         }, 60);
       }
     }
-    function closeModal() { _modalKeepOpen = false; document.getElementById('modalBg').classList.remove('open'); }
+    function closeModal() {
+      _modalKeepOpen = false;
+      resetModalDragPos('modalBg');
+      document.getElementById('modalBg').classList.remove('open');
+    }
     function saveModalAndContinue() {
       _modalKeepOpen = true;
       const form = document.getElementById('modalForm');
@@ -12020,7 +12690,26 @@
       );
     }
 
-    /* ==================== Settings Modal (팀원 관리 + 로그인 설정 탭) ==================== */
+    /* ==================== Settings Modal (팀원 관리 + 사업 관리·목표 설정 + 로그인 설정 탭) ==================== */
+    let bizDraftIdx = 0;
+    let bizDraftSpot = 'topic';
+    let bizDraftSpotOrigin = 'editor';
+    let bizDraftPendingDel = false;
+
+    const BIZ_SPOT_LABELS = {
+      topic: '대표 주제 칸',
+      episode: '차시 번호',
+      subtopic: '세부 제목 칸',
+      count: '편수',
+      owner: '담당자 (필수)',
+      status: '진행상태 (필수)',
+      shootDate: '촬영일',
+      uploadDate: '탑재일',
+      subject: '제작 주체',
+      org: '요청기관',
+      media: '탑재 매체',
+    };
+
     function openSettingsModal(tab) {
       settingsTab = tab || 'team';
       teamDraft = (TEAM_CONFIG.members || []).map((m) => ({
@@ -12028,16 +12717,39 @@
         name: m.name || '',
         emailsText: Array.isArray(m.emails) ? m.emails.join(', ') : String(m.emails || ''),
       }));
-      bizDraft = (BIZ_CONFIG || DEFAULT_BIZ_CONFIG).map((b) => ({
-        name: b.name,
-        active: b.active !== false,
-        org: b.org || '',
-        media: Array.isArray(b.media) ? [...b.media] : [],
-        template: b.template || 'default',
-        topicLabel: b.topicLabel || '',
-        subtopicLabel: b.subtopicLabel || '',
-        presetChipsText: Array.isArray(b.presetChips) ? b.presetChips.join(', ') : '',
-      }));
+      bizDraft = (BIZ_CONFIG || DEFAULT_BIZ_CONFIG).map((raw) => {
+        const b = normalizeClientBizEntry(raw) || raw;
+        const base = BIZ_TEMPLATES[b.template] || BIZ_TEMPLATES.default;
+        const rf = (b.fields && typeof b.fields === 'object') ? b.fields : {};
+        return {
+          name: b.name || '',
+          active: b.active !== false,
+          org: b.org || '',
+          media: Array.isArray(b.media) ? [...b.media] : [],
+          template: b.template || 'default',
+          topicLabel: b.topicLabel || base.topicLabel,
+          subtopicLabel: b.subtopicLabel || base.subtopicLabel,
+          part1Label: b.part1Label || '학교명',
+          part2Label: b.part2Label || '강사명',
+          presetChipsText: Array.isArray(b.presetChips) ? b.presetChips.join(', ') : '',
+          goal: (b.goal && Number(b.goal) > 0) ? Number(b.goal) : null,
+          showEpisode: typeof b.showEpisode === 'boolean' ? b.showEpisode : (b.name === '교육영상자료개발'),
+          showSubtopic: b.showSubtopic !== false,
+          defaultSubject: b.defaultSubject || detectAutoSubject(b.org || '', b.name || ''),
+          fields: {
+            count: rf.count !== false,
+            shootDate: rf.shootDate !== false,
+            uploadDate: rf.uploadDate !== false,
+            subject: rf.subject !== false,
+            org: rf.org !== false,
+            media: rf.media !== false,
+          },
+        };
+      });
+      bizDraftIdx = 0;
+      bizDraftSpot = 'topic';
+      bizDraftSpotOrigin = 'editor';
+      bizDraftPendingDel = false;
       setSettingsTab(settingsTab);
       renderTeamDraft();
       renderBizDraft();
@@ -12050,6 +12762,8 @@
     function setSettingsTab(tab) {
       settingsTab = tab || 'team';
       document.querySelectorAll('.settings-tab').forEach((b) => b.classList.toggle('active', b.dataset.stab === settingsTab));
+      const modalBox = document.getElementById('settingsModalBox');
+      if (modalBox) modalBox.classList.toggle('modal-settings-wide', settingsTab === 'biz');
       const pTeam = document.getElementById('stPane-team');
       const pBiz = document.getElementById('stPane-biz');
       const pAuth = document.getElementById('stPane-auth');
@@ -12065,95 +12779,438 @@
       if (settingsTab === 'biz') renderBizDraft();
       if (settingsTab === 'auth') renderAuthSettingsPane();
     }
-    function renderBizDraft() {
-      const wrap = document.getElementById('bmRowsWrap');
-      if (!wrap) return;
-      const tplOpts = Object.keys(BIZ_TEMPLATES).map((k) => ({ k, label: BIZ_TEMPLATES[k].name }));
-      wrap.innerHTML = bizDraft.map((b, idx) => {
-        const showChips = b.template === 'category' || b.template === 'region';
-        return `
-          <div class="bm-card ${b.active ? '' : 'inactive'}">
-            <div class="bm-top">
-              <div class="tm-order">
-                <button type="button" class="tm-ord-btn" title="위로" ${idx === 0 ? 'disabled' : ''} onclick="moveBizDraft(${idx}, -1)">▲</button>
-                <button type="button" class="tm-ord-btn" title="아래로" ${idx === bizDraft.length - 1 ? 'disabled' : ''} onclick="moveBizDraft(${idx}, 1)">▼</button>
-              </div>
-              <button type="button" class="bm-state-btn ${b.active ? 'on' : ''}" onclick="toggleBizDraftActive(${idx})">${b.active ? '사용' : '숨김'}</button>
-              <input type="text" placeholder="사업명 *" value="${esc(b.name)}" oninput="updateBizDraftField(${idx}, 'name', this.value)">
-              <select onchange="changeBizDraftTemplate(${idx}, this.value)">
-                ${tplOpts.map((o) => `<option value="${o.k}" ${b.template === o.k ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}
-              </select>
-              <button type="button" class="tm-del-btn" title="사업 삭제" onclick="removeBizDraftRow(${idx})">
-                <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
-              </button>
-            </div>
-            <div class="bm-sub">
-              <div><span class="bm-lbl">1번 칸 이름</span><input type="text" placeholder="${esc((BIZ_TEMPLATES[b.template] || BIZ_TEMPLATES.default).topicLabel)}" value="${esc(b.topicLabel)}" oninput="updateBizDraftField(${idx}, 'topicLabel', this.value)"></div>
-              <div><span class="bm-lbl">2번 칸 이름</span><input type="text" placeholder="${esc((BIZ_TEMPLATES[b.template] || BIZ_TEMPLATES.default).subtopicLabel)}" value="${esc(b.subtopicLabel)}" oninput="updateBizDraftField(${idx}, 'subtopicLabel', this.value)"></div>
-              <div><span class="bm-lbl">기본 요청기관</span><input type="text" placeholder="예: 미디어지원팀" value="${esc(b.org)}" oninput="updateBizDraftField(${idx}, 'org', this.value)"></div>
-            </div>
-            ${showChips ? `<div><span class="bm-lbl">고정 선택 칩 (쉼표 구분)</span><input type="text" style="width:100%;height:30px;padding:0 8px;font-size:12.5px;" placeholder="예: 홍보영상, 행사영상, 월례조회" value="${esc(b.presetChipsText || '')}" oninput="updateBizDraftField(${idx}, 'presetChipsText', this.value)"></div>` : ''}
-            <div class="bm-media-row">
-              <span class="bm-lbl" style="margin:0 4px 0 0;">기본 매체</span>
-              ${MEDIA_KEYS.map((mk) => `<span class="bm-mchip ${b.media.indexOf(mk) !== -1 ? 'on' : ''}" onclick="toggleBizDraftMedia(${idx}, '${mk}')">${mk}</span>`).join('')}
-            </div>
-          </div>`;
-      }).join('');
-      const note = document.getElementById('tmCountNote');
-      if (note && settingsTab === 'biz') note.textContent = `사용 중 ${bizDraft.filter((x) => x.active).length}개 / 전체 ${bizDraft.length}개`;
+
+    function selectBizDraftItem(idx) {
+      bizDraftIdx = Math.max(0, Math.min(bizDraft.length - 1, idx));
+      bizDraftPendingDel = false;
+      renderBizDraft();
     }
-    function updateBizDraftField(idx, field, val) { if (bizDraft[idx]) bizDraft[idx][field] = val; }
+    function setBizDraftSpot(key, origin) {
+      bizDraftSpot = key;
+      bizDraftSpotOrigin = origin || 'editor';
+      applyBizDraftSpotClasses();
+      renderBizDraftPreview();
+    }
+    function applyBizDraftSpotClasses() {
+      const root = document.getElementById('bmCustomizerEditor');
+      if (root) {
+        root.querySelectorAll('[data-spot]').forEach((el) => {
+          const hit = el.getAttribute('data-spot') === bizDraftSpot;
+          el.classList.toggle('spot-src', hit);
+          el.classList.remove('from-preview');
+          if (hit && bizDraftSpotOrigin === 'preview') {
+            void el.offsetWidth;
+            el.classList.add('from-preview');
+          }
+        });
+      }
+      const info = document.getElementById('bmPvSpotInfo');
+      const b = bizDraft[bizDraftIdx];
+      if (info && b) {
+        const lbl = BIZ_SPOT_LABELS[bizDraftSpot] || '';
+        const isHidden =
+          (bizDraftSpot === 'episode' && !b.showEpisode) ||
+          (bizDraftSpot === 'subtopic' && !b.showSubtopic) ||
+          (['count', 'shootDate', 'uploadDate', 'subject', 'org', 'media'].indexOf(bizDraftSpot) !== -1 && b.fields && b.fields[bizDraftSpot] === false);
+        if (!lbl) {
+          info.textContent = '위 설정 ↔ 아래 등록창 어디든 클릭하면 서로 강조됩니다';
+        } else if (bizDraftSpotOrigin === 'preview') {
+          info.textContent = `👆 '${lbl}' → 위 '▲ 여기서 수정' 표시된 항목을 바꾸세요`;
+        } else {
+          info.textContent = isHidden
+            ? `✨ '${lbl}' — 현재 숨김 상태 (켜면 점선 위치에 표시)`
+            : `✨ '${lbl}' → 아래 주황색 강조 위치에 적용됩니다`;
+        }
+      }
+    }
+    function updateBizDraftText(field, val) {
+      const b = bizDraft[bizDraftIdx];
+      if (!b) return;
+      b[field] = val;
+      if (field === 'name') {
+        const sp = document.querySelector('#bmCustomizerList .bmc-item.active .bmc-item-name');
+        if (sp) sp.textContent = val || '(이름 없음)';
+      }
+      renderBizDraftPreview();
+    }
+    function updateBizDraftGoal(rawVal) {
+      const b = bizDraft[bizDraftIdx];
+      if (!b) return;
+      const n = parseInt(String(rawVal || '').trim(), 10);
+      b.goal = (!rawVal || isNaN(n) || n <= 0) ? null : n;
+      const badge = document.querySelector('#bmCustomizerList .bmc-item.active .bmc-badge');
+      if (badge) {
+        badge.textContent = !b.active ? '숨김' : (b.goal ? '목표 ' + b.goal : '수시');
+      }
+    }
+    function setBizDraftTopicMode(isTwoPart) {
+      const b = bizDraft[bizDraftIdx];
+      if (!b) return;
+      bizDraftSpot = 'topic';
+      bizDraftSpotOrigin = 'editor';
+      b.template = isTwoPart ? 'school_inst' : (b.template === 'school_inst' ? 'default' : b.template);
+      if (isTwoPart) {
+        if (!b.part1Label) b.part1Label = '학교명';
+        if (!b.part2Label) b.part2Label = '강사명';
+      }
+      renderBizDraft();
+    }
+    function toggleBizDraftBool(key, spotKey) {
+      const b = bizDraft[bizDraftIdx];
+      if (!b) return;
+      bizDraftSpot = spotKey || key;
+      bizDraftSpotOrigin = 'editor';
+      b[key] = !b[key];
+      renderBizDraft();
+    }
+    function toggleBizDraftSubField(fKey) {
+      const b = bizDraft[bizDraftIdx];
+      if (!b || !b.fields) return;
+      bizDraftSpot = fKey;
+      bizDraftSpotOrigin = 'editor';
+      b.fields[fKey] = !b.fields[fKey];
+      renderBizDraft();
+    }
+    function setBizDraftDefaultSubject(val) {
+      const b = bizDraft[bizDraftIdx];
+      if (!b) return;
+      bizDraftSpot = 'subject';
+      bizDraftSpotOrigin = 'editor';
+      b.defaultSubject = val === '외부' ? '외부' : '내부';
+      renderBizDraftPreview();
+    }
+    function toggleBizDraftMedia(idx, mk) {
+      const b = bizDraft[idx];
+      if (!b) return;
+      bizDraftSpot = 'media';
+      bizDraftSpotOrigin = 'editor';
+      const arr = b.media;
+      const pos = arr.indexOf(mk);
+      if (pos === -1) arr.push(mk); else arr.splice(pos, 1);
+      renderBizDraft();
+    }
     function toggleBizDraftActive(idx) {
       if (!bizDraft[idx]) return;
       bizDraft[idx].active = !bizDraft[idx].active;
-      renderBizDraft();
-    }
-    function changeBizDraftTemplate(idx, tpl) {
-      if (!bizDraft[idx]) return;
-      const base = BIZ_TEMPLATES[tpl] || BIZ_TEMPLATES.default;
-      bizDraft[idx].template = tpl;
-      bizDraft[idx].topicLabel = base.topicLabel;
-      bizDraft[idx].subtopicLabel = base.subtopicLabel;
-      if (tpl === 'region' && !bizDraft[idx].presetChipsText) bizDraft[idx].presetChipsText = JEONBUK_REGIONS.join(', ');
-      renderBizDraft();
-    }
-    function toggleBizDraftMedia(idx, mk) {
-      if (!bizDraft[idx]) return;
-      const arr = bizDraft[idx].media;
-      const pos = arr.indexOf(mk);
-      if (pos === -1) arr.push(mk); else arr.splice(pos, 1);
       renderBizDraft();
     }
     function moveBizDraft(idx, delta) {
       const to = idx + delta;
       if (to < 0 || to >= bizDraft.length) return;
       const tmp = bizDraft[idx]; bizDraft[idx] = bizDraft[to]; bizDraft[to] = tmp;
+      bizDraftIdx = to;
+      bizDraftPendingDel = false;
       renderBizDraft();
     }
     function addBizDraftRow() {
       bizDraft.push({
-        name: '',
+        name: '신규 사업 ' + (bizDraft.length + 1),
         active: true,
         org: '미디어지원팀',
         media: ['유튜브'],
         template: 'default',
-        topicLabel: BIZ_TEMPLATES.default.topicLabel,
-        subtopicLabel: BIZ_TEMPLATES.default.subtopicLabel,
+        topicLabel: '주제명',
+        subtopicLabel: '세부 제목',
+        part1Label: '학교명',
+        part2Label: '강사명',
         presetChipsText: '',
+        goal: null,
+        showEpisode: false,
+        showSubtopic: true,
+        defaultSubject: '내부',
+        fields: { count: true, shootDate: true, uploadDate: true, subject: true, org: true, media: true },
       });
+      bizDraftIdx = bizDraft.length - 1;
+      bizDraftPendingDel = false;
       renderBizDraft();
-      const wrap = document.getElementById('bmRowsWrap');
-      if (wrap) {
-        wrap.scrollTop = wrap.scrollHeight;
-        const cards = wrap.querySelectorAll('.bm-card');
-        const last = cards[cards.length - 1];
-        if (last) { const inp = last.querySelector('input'); if (inp) inp.focus(); }
-      }
+      setTimeout(() => {
+        const inp = document.getElementById('bmNameInp');
+        if (inp) { inp.focus(); inp.select(); }
+      }, 20);
     }
     function removeBizDraftRow(idx) {
       if (bizDraft.length <= 1) { toast('최소 1개 이상의 사업구분이 필요합니다.'); return; }
       bizDraft.splice(idx, 1);
+      if (bizDraftIdx >= bizDraft.length) bizDraftIdx = bizDraft.length - 1;
+      bizDraftPendingDel = false;
       renderBizDraft();
+    }
+
+    function renderBizDraft() {
+      const wrap = document.getElementById('bmRowsWrap');
+      if (!wrap) return;
+      if (!bizDraft.length) return;
+      if (bizDraftIdx >= bizDraft.length) bizDraftIdx = bizDraft.length - 1;
+      const b = bizDraft[bizDraftIdx];
+      const isTwoPart = b.template === 'school_inst';
+      const fieldOpts = [
+        { k: 'count', lbl: '편수' },
+        { k: 'shootDate', lbl: '촬영일' },
+        { k: 'uploadDate', lbl: '탑재일' },
+        { k: 'subject', lbl: '제작 주체' },
+        { k: 'org', lbl: '요청기관' },
+        { k: 'media', lbl: '탑재 매체' },
+      ];
+
+      const listHtml = bizDraft.map((item, i) => {
+        const badge = !item.active ? '숨김' : (item.goal ? ('목표 ' + item.goal) : '수시');
+        return `
+          <button type="button" class="bmc-item ${i === bizDraftIdx ? 'active' : ''} ${item.active ? '' : 'inactive'}" onclick="selectBizDraftItem(${i})">
+            <span class="bmc-item-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(item.name || '(이름 없음)')}</span>
+            <span class="bmc-badge">${esc(badge)}</span>
+          </button>`;
+      }).join('') + `<button type="button" class="bmc-add-btn" onclick="addBizDraftRow()">+ 새 사업 추가</button>`;
+
+      wrap.innerHTML = `
+        <div class="bmc-shell">
+          <div class="bmc-list" id="bmCustomizerList">${listHtml}</div>
+          <div class="bmc-editor" id="bmCustomizerEditor">
+            <div class="bmc-head-bar">
+              <div class="bmc-head-left">
+                <span class="bmc-lbl">사업명</span>
+                <input type="text" id="bmNameInp" class="bmc-name-inp" value="${esc(b.name)}" placeholder="사업명 *" oninput="updateBizDraftText('name', this.value)">
+                <span class="bmc-lbl" style="color:var(--accent);">🎯 연간 목표</span>
+                <span class="bmc-goal-wrap">
+                  <input type="number" class="bmc-goal-inp" min="0" value="${b.goal || ''}" placeholder="미설정" oninput="updateBizDraftGoal(this.value)">
+                  <span class="bmc-goal-unit">편</span>
+                </span>
+                <button type="button" class="bm-state-btn ${b.active ? 'on' : ''}" style="height:28px;padding:0 8px;font-size:11.2px;" onclick="toggleBizDraftActive(${bizDraftIdx})" title="숨김 처리하면 탭에서 감춰지고 기존 데이터는 유지됩니다">${b.active ? '사용 ON' : '숨김 OFF'}</button>
+              </div>
+              <div class="bmc-head-actions">
+                <div class="order-group">
+                  <span class="bmc-lbl">순서</span>
+                  <span class="order-btns">
+                    <button type="button" class="btn-order-sym" title="위로 이동" ${bizDraftIdx === 0 ? 'disabled' : ''} onclick="moveBizDraft(${bizDraftIdx}, -1)">▲</button>
+                    <button type="button" class="btn-order-sym" title="아래로 이동" ${bizDraftIdx === bizDraft.length - 1 ? 'disabled' : ''} onclick="moveBizDraft(${bizDraftIdx}, 1)">▼</button>
+                  </span>
+                </div>
+                ${bizDraftPendingDel ? `
+                  <span class="del-confirm-box">
+                    <span>목록에서 삭제할까요?</span>
+                    <button type="button" class="del-confirm-yes" onclick="removeBizDraftRow(${bizDraftIdx})">삭제 확인</button>
+                    <button type="button" class="del-confirm-no" onclick="bizDraftPendingDel=false;renderBizDraft();">취소</button>
+                  </span>
+                ` : `
+                  <button type="button" class="btn-del-biz" ${bizDraft.length <= 1 ? 'disabled' : ''} onclick="bizDraftPendingDel=true;renderBizDraft();" title="시트 데이터는 유지되고 사업 목록에서만 삭제됩니다">🗑 사업 삭제</button>
+                `}
+              </div>
+            </div>
+
+            <div class="ed-sec">
+              <div class="ed-sec-title">
+                <span>① 콘텐츠 입력칸 구성 (실제 등록창의 왼쪽 → 오른쪽 순서 그대로)</span>
+                <span class="ed-sec-sub">클릭하면 아래 적용 위치가 강조됩니다</span>
+              </div>
+              <div class="slot-blueprint">
+                <div class="slot-card ${bizDraftSpot === 'topic' ? 'spot-src' : ''}" data-spot="topic" onclick="setBizDraftSpot('topic','editor')">
+                  <div class="slot-head">
+                    <span class="slot-role">대표 주제 칸</span>
+                    <div class="slot-seg">
+                      <button type="button" class="${!isTwoPart ? 'on' : ''}" onclick="event.stopPropagation();setBizDraftTopicMode(false)">1칸</button>
+                      <button type="button" class="${isTwoPart ? 'on' : ''}" onclick="event.stopPropagation();setBizDraftTopicMode(true)">2칸 합침</button>
+                    </div>
+                  </div>
+                  ${isTwoPart ? `
+                    <div class="slot-two-inp">
+                      <input type="text" class="ed-inp" value="${esc(b.part1Label || '학교명')}" placeholder="앞 칸 이름" onfocus="setBizDraftSpot('topic','editor')" oninput="updateBizDraftText('part1Label', this.value)">
+                      <span class="slot-plus">+</span>
+                      <input type="text" class="ed-inp" value="${esc(b.part2Label || '강사명')}" placeholder="뒤 칸 이름" onfocus="setBizDraftSpot('topic','editor')" oninput="updateBizDraftText('part2Label', this.value)">
+                    </div>
+                    <div class="slot-foot">앞·뒤 칸을 적으면 '앞칸_뒤칸'으로 자동 결합</div>
+                  ` : `
+                    <input type="text" class="ed-inp" value="${esc(b.topicLabel)}" placeholder="예: 강의(시리즈)명, 영상 분류, 지역" onfocus="setBizDraftSpot('topic','editor')" oninput="updateBizDraftText('topicLabel', this.value)">
+                    <div class="slot-foot">직접 입력 + 기존 등록 목록 드롭다운 자동 지원</div>
+                  `}
+                </div>
+
+                <div class="slot-card ${b.showEpisode ? '' : 'is-off'} ${bizDraftSpot === 'episode' ? 'spot-src' : ''}" data-spot="episode" onclick="setBizDraftSpot('episode','editor')">
+                  <div class="slot-head"><span class="slot-role">차시 번호</span></div>
+                  <div style="height:30px;display:flex;align-items:center;justify-content:center;">
+                    <span class="mini-sw ${b.showEpisode ? 'on' : ''}" onclick="event.stopPropagation();toggleBizDraftBool('showEpisode','episode')"><i></i>${b.showEpisode ? '표시' : '숨김'}</span>
+                  </div>
+                  <div class="slot-foot" style="text-align:center;">시리즈 회차</div>
+                </div>
+
+                <div class="slot-card ${b.showSubtopic ? '' : 'is-off'} ${bizDraftSpot === 'subtopic' ? 'spot-src' : ''}" data-spot="subtopic" onclick="setBizDraftSpot('subtopic','editor')">
+                  <div class="slot-head">
+                    <span class="slot-role">세부 제목 칸</span>
+                    <span class="mini-sw ${b.showSubtopic ? 'on' : ''}" onclick="event.stopPropagation();toggleBizDraftBool('showSubtopic','subtopic')"><i></i>${b.showSubtopic ? '표시' : '숨김'}</span>
+                  </div>
+                  <input type="text" class="ed-inp" value="${esc(b.subtopicLabel)}" placeholder="예: 차시 제목, 콘텐츠 제목" ${b.showSubtopic ? '' : 'disabled'} onfocus="setBizDraftSpot('subtopic','editor')" oninput="updateBizDraftText('subtopicLabel', this.value)">
+                  <div class="slot-foot">개별 영상·행사 제목 입력</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ed-sec">
+              <div class="ed-sec-title">
+                <span>② 표시할 속성 칸 선택 (필요 없는 칸은 꺼두면 등록창이 더 간결해집니다)</span>
+              </div>
+              <div class="toggle-chips">
+                <span class="t-chip locked ${bizDraftSpot === 'owner' ? 'spot-src' : ''}" data-spot="owner" style="cursor:pointer;" onclick="setBizDraftSpot('owner','editor')"><span class="chk">✓</span>담당자 (필수)</span>
+                <span class="t-chip locked ${bizDraftSpot === 'status' ? 'spot-src' : ''}" data-spot="status" style="cursor:pointer;" onclick="setBizDraftSpot('status','editor')"><span class="chk">✓</span>진행상태 (필수)</span>
+                ${fieldOpts.map((f) => `
+                  <button type="button" class="t-chip ${b.fields[f.k] ? 'on' : ''} ${bizDraftSpot === f.k ? 'spot-src' : ''}" data-spot="${f.k}" onclick="toggleBizDraftSubField('${f.k}')">
+                    <span class="chk">${b.fields[f.k] ? '✓' : ''}</span>${f.lbl}
+                  </button>`).join('')}
+              </div>
+            </div>
+
+            <div class="ed-sec">
+              <div class="ed-sec-title"><span>③ 기본 자동 입력값 (이 사업을 고르면 자동으로 채워지는 값)</span></div>
+              <div class="ed-grid-3">
+                <div class="def-wrap ${bizDraftSpot === 'subject' ? 'spot-src' : ''}" data-spot="subject" onclick="setBizDraftSpot('subject','editor')">
+                  <span class="bm-lbl">기본 제작 주체</span>
+                  <select class="ed-sel" onfocus="setBizDraftSpot('subject','editor')" onchange="setBizDraftDefaultSubject(this.value)">
+                    <option value="내부" ${b.defaultSubject === '내부' ? 'selected' : ''}>내부</option>
+                    <option value="외부" ${b.defaultSubject === '외부' ? 'selected' : ''}>외부</option>
+                  </select>
+                </div>
+                <div class="def-wrap ${bizDraftSpot === 'org' ? 'spot-src' : ''}" data-spot="org" onclick="setBizDraftSpot('org','editor')">
+                  <span class="bm-lbl">기본 요청기관</span>
+                  <input type="text" class="ed-inp" value="${esc(b.org)}" placeholder="예: 미디어지원팀" onfocus="setBizDraftSpot('org','editor')" oninput="updateBizDraftText('org', this.value)">
+                </div>
+                <div class="def-wrap ${bizDraftSpot === 'media' ? 'spot-src' : ''}" data-spot="media" onclick="setBizDraftSpot('media','editor')">
+                  <span class="bm-lbl">기본 탑재 매체 (클릭 선택)</span>
+                  <div class="media-grid-8">
+                    ${MEDIA_KEYS.map((mk) => `<button type="button" class="m-chip-8 ${b.media.indexOf(mk) !== -1 ? 'on' : ''}" style="font-size:10.5px;padding:4px 2px;" onclick="event.stopPropagation();toggleBizDraftMedia(${bizDraftIdx},'${mk}')">${mk}</button>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bmc-preview-box">
+              <div class="bmc-pv-head">
+                <div style="display:flex;align-items:center;gap:7px;">
+                  <span class="bmc-pv-pill">실시간 반영</span>
+                  <span style="font-size:12.2px;font-weight:800;color:#1e3a8a;" id="bmPvTitle">등록창 미리보기</span>
+                </div>
+                <span class="bmc-pv-info" id="bmPvSpotInfo"></span>
+              </div>
+              <div class="bmc-pv-body" id="bmPvBody"></div>
+            </div>
+          </div>
+        </div>`;
+
+      const note = document.getElementById('tmCountNote');
+      if (note && settingsTab === 'biz') note.textContent = `사용 중 ${bizDraft.filter((x) => x.active).length}개 / 전체 ${bizDraft.length}개`;
+      applyBizDraftSpotClasses();
+      renderBizDraftPreview();
+    }
+
+    function renderBizDraftPreview() {
+      const b = bizDraft[bizDraftIdx];
+      const body = document.getElementById('bmPvBody');
+      const ttl = document.getElementById('bmPvTitle');
+      if (!b || !body) return;
+      if (ttl) ttl.textContent = `'${b.name || '새 사업'}' 선택 시 등록창 모습 (칸을 눌러도 위 수정 위치 표시)`;
+      const isTwoPart = b.template === 'school_inst';
+      const sc = (k) => (bizDraftSpot === k ? (' spot-hit' + (bizDraftSpotOrigin === 'preview' ? ' from-preview' : '')) : '');
+      const p1 = b.part1Label || '학교명';
+      const p2 = b.part2Label || '강사명';
+
+      const firstCol = isTwoPart
+        ? `<div class="h-col pv-col${sc('topic')}" style="flex:1.15;" onclick="setBizDraftSpot('topic','preview')">
+             <div class="h-lbl-row"><span class="h-lbl">${esc(p1)} · ${esc(p2)} *</span></div>
+             <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:4px;">
+               <input type="text" class="ed-inp" readonly placeholder="${esc(p1)} 입력">
+               <input type="text" class="ed-inp" readonly placeholder="${esc(p2)} 입력">
+             </div>
+           </div>`
+        : `<div class="h-col pv-col${sc('topic')}" style="flex:1;" onclick="setBizDraftSpot('topic','preview')">
+             <div class="h-lbl-row"><span class="h-lbl">${esc(b.topicLabel || '주제')} *</span></div>
+             <input type="text" class="ed-inp" readonly placeholder="${esc(b.topicLabel || '주제')} 직접 입력 또는 ▾ 선택">
+           </div>`;
+
+      body.innerHTML = `
+        <div class="h-row-content" style="gap:7px;">
+          ${firstCol}
+          ${b.showEpisode ? `
+            <div class="h-col pv-col${sc('episode')}" style="width:66px;flex-shrink:0;" onclick="setBizDraftSpot('episode','preview')">
+              <div class="h-lbl-row"><span class="h-lbl">&nbsp;</span></div>
+              <div class="h-ep-box"><input type="text" class="ed-inp" readonly value="1" style="padding-right:24px;text-align:center;"><span class="h-ep-unit" style="font-size:10px;">차시</span></div>
+            </div>` : (bizDraftSpot === 'episode' ? `
+            <div class="h-col pv-col spot-hit spot-ghost" style="width:74px;flex-shrink:0;" onclick="setBizDraftSpot('episode','preview')">
+              <div class="h-lbl-row"><span class="h-lbl" style="color:#b45309;">차시</span></div>
+              <div class="pv-ghost-box">표시 시 여기</div>
+            </div>` : '')}
+          ${b.showSubtopic ? `
+            <div class="h-col pv-col${sc('subtopic')}" style="flex:1.3;" onclick="setBizDraftSpot('subtopic','preview')">
+              <div class="h-lbl-row"><span class="h-lbl">${esc(b.subtopicLabel || '세부 제목')}</span></div>
+              <input type="text" class="ed-inp" readonly placeholder="${esc(b.subtopicLabel || '세부 제목')} 입력...">
+            </div>` : (bizDraftSpot === 'subtopic' ? `
+            <div class="h-col pv-col spot-hit spot-ghost" style="flex:1.05;" onclick="setBizDraftSpot('subtopic','preview')">
+              <div class="h-lbl-row"><span class="h-lbl" style="color:#b45309;">세부 제목</span></div>
+              <div class="pv-ghost-box">표시 시 여기</div>
+            </div>` : '')}
+          ${b.fields.count ? `
+            <div class="h-col pv-col${sc('count')}" style="width:52px;flex-shrink:0;" onclick="setBizDraftSpot('count','preview')">
+              <div class="h-lbl-row" style="justify-content:center;"><span class="h-lbl">편수</span></div>
+              <input type="text" class="ed-inp" readonly value="1" style="text-align:center;">
+            </div>` : (bizDraftSpot === 'count' ? `
+            <div class="h-col pv-col spot-hit spot-ghost" style="width:62px;flex-shrink:0;" onclick="setBizDraftSpot('count','preview')">
+              <div class="h-lbl-row" style="justify-content:center;"><span class="h-lbl" style="color:#b45309;">편수</span></div>
+              <div class="pv-ghost-box">숨김</div>
+            </div>` : '')}
+        </div>
+        <div class="vstrip-divider"></div>
+        <div class="h-row-meta" style="gap:6px;padding-top:4px;">
+          <div class="h-col pv-col${sc('owner')}" style="width:74px;" onclick="setBizDraftSpot('owner','preview')">
+            <div class="h-lbl-row"><span class="h-lbl">담당자</span></div>
+            <input type="text" class="ed-inp" readonly value="김현진 ▾" style="font-size:11px;">
+          </div>
+          <div class="h-col pv-col${sc('status')}" style="width:110px;" onclick="setBizDraftSpot('status','preview')">
+            <div class="h-lbl-row"><span class="h-lbl">진행상태</span></div>
+            <input type="text" class="ed-inp" readonly value="탑재완료 ▾" style="font-size:11px;background:#f0fdf4;color:#15803d;border-color:#86efac;">
+          </div>
+          ${b.fields.shootDate ? `
+            <div class="h-col pv-col${sc('shootDate')}" style="width:98px;" onclick="setBizDraftSpot('shootDate','preview')">
+              <div class="h-lbl-row"><span class="h-lbl">촬영일</span></div>
+              <input type="text" class="ed-inp" readonly value="2026. 12. 10." style="font-size:11px;">
+            </div>` : (bizDraftSpot === 'shootDate' ? `
+            <div class="h-col pv-col spot-hit spot-ghost" style="width:88px;" onclick="setBizDraftSpot('shootDate','preview')">
+              <div class="h-lbl-row"><span class="h-lbl" style="color:#b45309;">촬영일</span></div>
+              <div class="pv-ghost-box">숨김</div>
+            </div>` : '')}
+          ${b.fields.uploadDate ? `
+            <div class="h-col pv-col${sc('uploadDate')}" style="width:98px;" onclick="setBizDraftSpot('uploadDate','preview')">
+              <div class="h-lbl-row"><span class="h-lbl">탑재일</span></div>
+              <input type="text" class="ed-inp" readonly value="2026. 12. 15." style="font-size:11px;">
+            </div>` : (bizDraftSpot === 'uploadDate' ? `
+            <div class="h-col pv-col spot-hit spot-ghost" style="width:88px;" onclick="setBizDraftSpot('uploadDate','preview')">
+              <div class="h-lbl-row"><span class="h-lbl" style="color:#b45309;">탑재일</span></div>
+              <div class="pv-ghost-box">숨김</div>
+            </div>` : '')}
+          ${b.fields.subject ? `
+            <div class="h-col pv-col${sc('subject')}" style="width:76px;" onclick="setBizDraftSpot('subject','preview')">
+              <div class="h-lbl-row"><span class="h-lbl">제작 주체</span></div>
+              <input type="text" class="ed-inp" readonly value="${b.defaultSubject === '외부' ? '외부' : '내부'}" style="font-size:11px;text-align:center;">
+            </div>` : (bizDraftSpot === 'subject' ? `
+            <div class="h-col pv-col spot-hit spot-ghost" style="width:76px;" onclick="setBizDraftSpot('subject','preview')">
+              <div class="h-lbl-row"><span class="h-lbl" style="color:#b45309;">제작 주체</span></div>
+              <div class="pv-ghost-box">숨김</div>
+            </div>` : '')}
+          ${b.fields.org ? `
+            <div class="h-col pv-col${sc('org')}" style="width:104px;" onclick="setBizDraftSpot('org','preview')">
+              <div class="h-lbl-row"><span class="h-lbl">요청기관</span></div>
+              <input type="text" class="ed-inp" readonly value="${esc(b.org)}" style="font-size:11px;">
+            </div>` : (bizDraftSpot === 'org' ? `
+            <div class="h-col pv-col spot-hit spot-ghost" style="width:90px;" onclick="setBizDraftSpot('org','preview')">
+              <div class="h-lbl-row"><span class="h-lbl" style="color:#b45309;">요청기관</span></div>
+              <div class="pv-ghost-box">숨김</div>
+            </div>` : '')}
+          ${b.fields.media ? `
+            <div class="h-col pv-col${sc('media')}" style="flex:1;min-width:215px;" onclick="setBizDraftSpot('media','preview')">
+              <div class="h-lbl-row"><span class="h-lbl">탑재 매체</span></div>
+              <div class="media-grid-8">
+                ${MEDIA_KEYS.map((mk) => `<span class="m-chip-8 ${b.media.indexOf(mk) !== -1 ? 'on' : ''}" style="font-size:10px;padding:3px 1px;pointer-events:none;">${mk}</span>`).join('')}
+              </div>
+            </div>` : (bizDraftSpot === 'media' ? `
+            <div class="h-col pv-col spot-hit spot-ghost" style="flex:1;min-width:130px;" onclick="setBizDraftSpot('media','preview')">
+              <div class="h-lbl-row"><span class="h-lbl" style="color:#b45309;">탑재 매체</span></div>
+              <div class="pv-ghost-box">표시 시 여기</div>
+            </div>` : '')}
+        </div>`;
     }
     function renderAuthSettingsPane() {
       const box = document.getElementById('authCfgStatusBox');
@@ -12276,6 +13333,8 @@
           if (seenBiz.has(name)) { toast(`사업명 '${name}'이(가) 중복되었습니다.`); return; }
           seenBiz.add(name);
           const chips = String(b.presetChipsText || '').split(/[,|\n]+/).map((s) => s.trim()).filter(Boolean);
+          const gNum = Number(b.goal);
+          const rf = (b.fields && typeof b.fields === 'object') ? b.fields : {};
           cleanedBiz.push({
             name,
             active: b.active !== false,
@@ -12284,7 +13343,21 @@
             template: BIZ_TEMPLATES[b.template] ? b.template : 'default',
             topicLabel: String(b.topicLabel || '').trim(),
             subtopicLabel: String(b.subtopicLabel || '').trim(),
+            part1Label: String(b.part1Label || '').trim(),
+            part2Label: String(b.part2Label || '').trim(),
             presetChips: chips,
+            goal: (isFinite(gNum) && gNum > 0) ? Math.round(gNum) : null,
+            showEpisode: Boolean(b.showEpisode),
+            showSubtopic: b.showSubtopic !== false,
+            defaultSubject: (b.defaultSubject === '내부' || b.defaultSubject === '외부') ? b.defaultSubject : '',
+            fields: {
+              count: rf.count !== false,
+              shootDate: rf.shootDate !== false,
+              uploadDate: rf.uploadDate !== false,
+              subject: rf.subject !== false,
+              org: rf.org !== false,
+              media: rf.media !== false,
+            },
           });
         }
         if (!cleanedBiz.some((x) => x.active)) { toast('최소 1개 이상의 사업은 사용(ON) 상태여야 합니다.'); return; }
