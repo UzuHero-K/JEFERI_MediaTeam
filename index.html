@@ -1438,10 +1438,10 @@
     .group-body { display: none; border-top: 1px solid var(--border-soft); }
     .group.open .group-body { display: block; }
 
-    /* Content Hub Split View (A안: 좌측 주제 목록 + 우측 상세 표) */
+    /* Content Hub Split View (좌측 주제 목록 1줄 전체 표시 + 우측 상세 표) */
     .biz-split {
       display: grid;
-      grid-template-columns: 340px minmax(0, 1fr);
+      grid-template-columns: max-content minmax(0, 1fr);
       gap: 16px;
       align-items: start;
     }
@@ -1450,42 +1450,129 @@
       box-shadow: var(--shadow-xs); overflow: hidden;
       position: sticky; top: 76px; max-height: calc(100vh - 96px);
       display: flex; flex-direction: column;
+      min-width: 340px; max-width: 520px;
     }
     .biz-grp-rail-head {
-      padding: 12px 15px; border-bottom: 1px solid var(--border); background: var(--surface-sub);
+      padding: 11px 14px; border-bottom: 1px solid var(--border); background: var(--surface-sub);
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
     }
-    .biz-grp-rail-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .biz-grp-rail-title { font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; }
     .biz-grp-rail-cnt {
-      font-size: 12px; font-weight: 700; color: var(--muted);
-      background: var(--surface); border: 1px solid var(--border); padding: 1px 8px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px;
+      white-space: nowrap;
     }
+    .rail-sort-wrap { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .rail-sort-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; cursor: pointer;
+      font-family: inherit; white-space: nowrap; transition: all .12s;
+    }
+    .rail-sort-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .rail-sort-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-line); }
     .biz-grp-list {
       overflow-y: auto; flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 5px;
       scrollbar-width: thin;
     }
     .biz-grp-item {
       width: 100%; text-align: left; font-family: inherit;
-      padding: 10px 12px; border-radius: 9px; border: 1px solid transparent;
+      padding: 9px 11px; border-radius: 9px; border: 1px solid transparent;
       background: transparent; cursor: pointer; transition: all .12s;
-      display: flex; flex-direction: column; gap: 6px;
+      display: flex; flex-direction: column; gap: 5px;
     }
     .biz-grp-item:hover { background: var(--surface-sub); border-color: var(--border); }
     .biz-grp-item.active {
       background: var(--accent-soft); border-color: var(--accent-line);
       box-shadow: inset 3px 0 0 var(--accent);
     }
-    .biz-grp-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .biz-grp-item.is-excluded {
+      background: var(--surface-sub); border-style: dashed; border-color: var(--border);
+    }
+    .biz-grp-item.is-excluded.active {
+      background: #fef2f2; border-color: #fca5a5; box-shadow: inset 3px 0 0 #dc2626;
+    }
+    .biz-grp-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .biz-grp-item-name {
-      font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.35;
-      word-break: keep-all; flex: 1; min-width: 0;
+      font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.35;
+      letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      flex: 1; min-width: 0;
     }
     .biz-grp-item.active .biz-grp-item-name { color: var(--accent); }
+    .biz-grp-item.is-excluded .biz-grp-item-name { color: var(--muted); }
+    .biz-grp-item.is-excluded.active .biz-grp-item-name { color: #991b1b; }
     .biz-grp-item-bot { display: flex; align-items: center; gap: 8px; }
     .biz-grp-item-stat {
-      font-size: 11.8px; font-weight: 700; color: var(--muted); white-space: nowrap;
+      font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
+    .biz-grp-item.is-excluded .pipe-bar > div { background: #cbd5e1 !important; }
+    .excl-pill {
+      font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+      background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;
+      flex-shrink: 0; white-space: nowrap; line-height: 1.4;
+    }
+    .topic-excl-btn {
+      display: inline-flex; align-items: center; gap: 6px; height: 29px; padding: 0 10px;
+      border-radius: 7px; border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--text-sub); font-size: 12px; font-weight: 800; font-family: inherit;
+      cursor: pointer; white-space: nowrap; transition: all .14s;
+    }
+    .topic-excl-btn:hover { background: var(--surface-sub); border-color: var(--muted); }
+    .topic-excl-btn .sw {
+      width: 26px; height: 15px; border-radius: 999px; background: #cbd5e1; position: relative; transition: background .15s; flex-shrink: 0;
+    }
+    .topic-excl-btn .sw::after {
+      content: ''; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px;
+      border-radius: 50%; background: #fff; transition: transform .15s;
+    }
+    .topic-excl-btn.is-excl { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
+    .topic-excl-btn.is-excl:hover { background: #fee2e2; }
+    .topic-excl-btn.is-excl .sw { background: #dc2626; }
+    .topic-excl-btn.is-excl .sw::after { transform: translateX(11px); }
+    .excl-notice-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 8px 16px; background: #fef2f2; border-bottom: 1px solid #fecaca;
+      font-size: 12px; color: #991b1b; font-weight: 700;
+    }
+    .excl-notice-bar button {
+      border: 1px solid #fca5a5; background: #fff; color: #b91c1c; font-size: 11.5px; font-weight: 800;
+      padding: 3px 9px; border-radius: 6px; cursor: pointer; font-family: inherit;
+    }
+    .stage-pill.is-excl { border-style: dashed; }
+    .stage-pill.is-excl.active { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
+    .data-tbl tbody tr.is-excluded { background: var(--surface-sub); opacity: .78; }
+    .data-tbl tbody tr.is-excluded .cell-title { color: var(--muted); }
+
+    /* 콘텐츠 관리 정렬 컨트롤 & 클릭 정렬 헤더 */
+    .biz-sort-ctrl {
+      display: inline-flex; align-items: center; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 9px; height: 32px; overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+    .biz-sort-ctrl.is-custom { border-color: var(--accent-line); background: var(--accent-soft); }
+    .biz-sort-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 0 4px 0 9px; white-space: nowrap; }
+    .biz-sort-sel {
+      border: none; background: transparent; color: var(--text); font-size: 12px; font-weight: 700;
+      font-family: inherit; padding: 0 5px 0 2px; height: 100%; cursor: pointer; outline: none;
+    }
+    .biz-sort-dir-btn {
+      display: inline-flex; align-items: center; gap: 3px; height: 100%; border: none;
+      border-left: 1px solid var(--border); background: var(--surface-sub); color: var(--text-sub);
+      font-size: 11.8px; font-weight: 800; font-family: inherit; padding: 0 9px; cursor: pointer; white-space: nowrap;
+    }
+    .biz-sort-dir-btn:hover { color: var(--text); }
+    .biz-sort-ctrl.is-custom .biz-sort-dir-btn { background: var(--accent-soft); color: var(--accent); border-left-color: var(--accent-line); }
+    .biz-sort-reset-btn {
+      border: none; border-left: 1px solid var(--accent-line); background: transparent; color: var(--muted);
+      font-size: 11px; font-weight: 700; font-family: inherit; padding: 0 8px; height: 100%; cursor: pointer; white-space: nowrap;
+    }
+    .biz-sort-reset-btn:hover { color: var(--text); }
+    .data-tbl thead th.th-sort { cursor: pointer; user-select: none; transition: background .12s, color .12s; }
+    .data-tbl thead th.th-sort:hover,
+    .data-tbl thead th.th-sort.is-active { background: var(--accent-soft); color: var(--accent); }
+    .th-sort-ico { font-size: 10.5px; margin-left: 3px; opacity: .38; }
+    .data-tbl thead th.th-sort:hover .th-sort-ico { opacity: .75; }
+    .data-tbl thead th.th-sort.is-active .th-sort-ico { opacity: 1; color: var(--accent); font-weight: 900; }
     .biz-detail-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       box-shadow: var(--shadow-xs); overflow: hidden; min-width: 0;
@@ -2661,7 +2748,7 @@
       .dash-3col > .card:last-child { grid-column: 1 / -1; }
       .biz-split { grid-template-columns: minmax(0, 1fr); }
       .biz-all-break { grid-template-columns: minmax(0, 1fr); }
-      .biz-grp-rail { position: static; max-height: 280px; }
+      .biz-grp-rail { position: static; max-height: 280px; min-width: 0; max-width: 100%; }
       .yt-charts-2col, .classic-charts-2col, .classic-top2, .util-2col, .util-2col-wide { grid-template-columns: minmax(0, 1fr); min-height: 0; }
       .home-stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -3208,6 +3295,18 @@
     }
     html[data-theme="dark"] .biz-grp-item.active { background: rgba(59, 130, 246, .16); border-color: rgba(96, 165, 250, .35); }
     html[data-theme="dark"] .biz-grp-item.active .biz-grp-item-name { color: #93c5fd; }
+    html[data-theme="dark"] .biz-grp-item.is-excluded { background: rgba(15, 23, 42, .5); border-color: #334155; }
+    html[data-theme="dark"] .biz-grp-item.is-excluded.active { background: rgba(220, 38, 38, .15); border-color: rgba(248, 113, 113, .4); }
+    html[data-theme="dark"] .biz-grp-item.is-excluded.active .biz-grp-item-name { color: #fca5a5; }
+    html[data-theme="dark"] .excl-pill { background: rgba(220, 38, 38, .18); color: #fca5a5; border-color: rgba(248, 113, 113, .35); }
+    html[data-theme="dark"] .topic-excl-btn.is-excl,
+    html[data-theme="dark"] .excl-notice-bar { background: rgba(220, 38, 38, .14); border-color: rgba(248, 113, 113, .35); color: #fca5a5; }
+    html[data-theme="dark"] .excl-notice-bar button { background: #1e293b; color: #fca5a5; border-color: rgba(248, 113, 113, .4); }
+    html[data-theme="dark"] .biz-sort-ctrl { background: #111827; border-color: var(--border); }
+    html[data-theme="dark"] .biz-sort-sel { color: var(--text); background: #111827; }
+    html[data-theme="dark"] .biz-sort-dir-btn { background: #1e293b; color: #cbd5e1; }
+    html[data-theme="dark"] .rail-sort-btn { background: #1e293b; border-color: #334155; color: #94a3b8; }
+    html[data-theme="dark"] .rail-sort-btn.active { background: rgba(59, 130, 246, .2); color: #93c5fd; border-color: rgba(96, 165, 250, .4); }
     html[data-theme="dark"] .bm-card.inactive { background: #0f172a; }
     html[data-theme="dark"] .m-s-chip.on,
     html[data-theme="dark"] .dp-chip.on,
@@ -3740,11 +3839,28 @@
                 </select>
                 <button type="button" id="btnMineOnly" class="btn btn-sm btn-mine-toggle" onclick="toggleMineOnly()">내 담당만</button>
               </div>
-              <div id="bizViewControls" style="display:flex;align-items:center;gap:8px;">
-                <button class="btn btn-sm" id="btnExpandAll" style="display:none;" onclick="toggleExpandAll()">모두 펼치기</button>
-                <div class="seg">
-                  <button id="vmGroup" class="active" onclick="setViewMode('group')">주제별 보기</button>
-                  <button id="vmTable" onclick="setViewMode('table')">전체 표</button>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div class="biz-sort-ctrl" id="bizSortCtrl">
+                  <span class="biz-sort-lbl">정렬</span>
+                  <select class="biz-sort-sel" id="bizSortKeySel" onchange="setBizSortKey(this.value)">
+                    <option value="default">기본 정렬</option>
+                    <option value="date">날짜순</option>
+                    <option value="title">콘텐츠명</option>
+                    <option value="status">진행 상태순</option>
+                    <option value="owner">담당자순</option>
+                  </select>
+                  <button type="button" class="biz-sort-dir-btn" id="bizSortDirBtn" onclick="toggleBizSortDir()" title="오름차순 / 내림차순 전환">
+                    <span id="bizSortDirArrow">⇅</span>
+                    <span id="bizSortDirText">오름/내림</span>
+                  </button>
+                  <button type="button" class="biz-sort-reset-btn" id="bizSortResetBtn" style="display:none;" onclick="resetBizSort()" title="기본 정렬로 초기화">초기화</button>
+                </div>
+                <div id="bizViewControls" style="display:flex;align-items:center;gap:8px;">
+                  <button class="btn btn-sm" id="btnExpandAll" style="display:none;" onclick="toggleExpandAll()">모두 펼치기</button>
+                  <div class="seg">
+                    <button id="vmGroup" class="active" onclick="setViewMode('group')">주제별 보기</button>
+                    <button id="vmTable" onclick="setViewMode('table')">전체 표</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -4895,8 +5011,29 @@
       '보류': { label: '보류', pct: 0, step: 0, color: '#94a3b8' },
     };
     function getStatusMeta(st) { return STATUS_META[st] || { label: st || '-', pct: 0, step: 0, color: '#94a3b8' }; }
+    let EXCLUDED_TOPICS = new Set();
+    function applyExcludedTopics(arr) {
+      EXCLUDED_TOPICS = new Set(Array.isArray(arr) ? arr.map((x) => String(x || '').trim()).filter(Boolean) : []);
+    }
+    function getItemTopicKey(it) {
+      if (!it) return '기타';
+      if (it.biz === '연구학교' || it.biz === '연구대회' || it.biz === '수석교사') return inferSubLabel(it);
+      if (it.biz === '대입정보TV') { const bm = (it.topic || '').match(/^\[([^\]]+)\]/); return bm ? bm[1].trim() : '대입정보TV'; }
+      if (it.biz === '항공촬영') return (it.topic || '기타') + ' 지역';
+      return it.topic || '기타';
+    }
+    function getTopicExcludeId(biz, topicKey) {
+      return String(biz || '').trim() + '::' + String(topicKey || '').trim();
+    }
+    function isTopicExcluded(biz, topicKey) {
+      return EXCLUDED_TOPICS.has(getTopicExcludeId(biz, topicKey));
+    }
+    function isItemTopicExcluded(it) {
+      if (!it) return false;
+      return EXCLUDED_TOPICS.has(getTopicExcludeId(it.biz, getItemTopicKey(it)));
+    }
     function isCountedItem(it) {
-      return String(it && it.status ? it.status : '').trim() !== '촬영예정';
+      return String(it && it.status ? it.status : '').trim() !== '촬영예정' && !isItemTopicExcluded(it);
     }
     function sumItemUnits(list) {
       return (list || []).reduce((acc, it) => acc + (Number(it && it.count) > 0 ? Number(it.count) : 1), 0);
@@ -4919,11 +5056,15 @@
       if (BIZ_BADGE_META[b]) return BIZ_BADGE_META[b];
       return { short: b.slice(0, 4) || '기타', cls: 'bb-def' };
     }
-    function calcProgressStats(list) {
-      let totU = 0, doneU = 0, readyU = 0, reviewU = 0, editU = 0, planU = 0, wSum = 0;
+    function calcProgressStats(list, ignoreExcl) {
+      let totU = 0, doneU = 0, readyU = 0, reviewU = 0, editU = 0, planU = 0, exclU = 0, wSum = 0;
       const cnt = { '촬영예정': 0, '편집중': 0, '검수중': 0, '개발완료': 0, '탑재완료': 0 };
       (list || []).forEach((it) => {
         const u = Number(it.count) > 0 ? Number(it.count) : 1;
+        if (!ignoreExcl && isItemTopicExcluded(it)) {
+          exclU += u;
+          return; // 총합 집계 제외 주제는 대시보드·콘텐츠 관리 합계/공정률에서 제외 (성과 보고서에는 정상 포함)
+        }
         const st = it.status || '촬영예정';
         const m = getStatusMeta(st);
         if (st === '촬영예정') {
@@ -4943,7 +5084,7 @@
       const donePct = totU ? Math.round((doneU / totU) * 100) : 0;
       const units = { '촬영예정': planU, '편집중': editU, '검수중': reviewU, '개발완료': readyU, '탑재완료': doneU };
       return {
-        totU, doneU, readyU, reviewU, editU, planU, cnt, units, progPct, donePct,
+        totU, doneU, readyU, reviewU, editU, planU, exclU, cnt, units, progPct, donePct,
         wDone: totU ? (doneU / totU) * 100 : 0,
         wReady: totU ? (readyU / totU) * 100 : 0,
         wReview: totU ? (reviewU / totU) * 100 : 0,
@@ -5045,22 +5186,9 @@
         presetChips: [],
       };
     }
-    function getVisibleBizList(items) {
-      const arr = Array.isArray(items) ? items : [];
-      const countMap = {};
-      arr.forEach((x) => { if (x && x.biz) countMap[x.biz] = (countMap[x.biz] || 0) + 1; });
-      const out = [];
-      const seen = new Set();
-      BIZ_CONFIG.forEach((b) => {
-        if (b.active || countMap[b.name] > 0) {
-          out.push(b.name);
-          seen.add(b.name);
-        }
-      });
-      Object.keys(countMap).forEach((k) => {
-        if (!seen.has(k)) { out.push(k); seen.add(k); }
-      });
-      return out.length ? out : ACTIVE_BIZ_LIST.slice();
+    function getVisibleBizList() {
+      // 설정에서 사용(ON)으로 유지 중인 활성 사업만 탭·차트에 표시 (삭제·통합된 옛 사업명 좀비 탭 방지)
+      return ACTIVE_BIZ_LIST.length ? ACTIVE_BIZ_LIST.slice() : BIZ_LIST.slice();
     }
     applyBizConfig(null);
 
@@ -5976,6 +6104,7 @@
       selectedBiz = biz;
       bizTab = 'ALL';
       bizStageFilter = 'ALL';
+      bizExcludedOnly = false;
       bizSubjectFilter = 'ALL';
       bizMediaFilter = 'ALL';
       viewMode = biz === 'ALL' ? 'table' : 'group';
@@ -6079,7 +6208,9 @@
       });
       const m = PAGE_META[currentPage] || PAGE_META.dash;
       document.getElementById('pageTitle').textContent = m.title;
-      document.getElementById('pageDesc').textContent = m.desc;
+      document.getElementById('pageDesc').textContent = currentPage === 'biz'
+        ? `확인 필요 검수 · ${ACTIVE_BIZ_LIST.length}개 사업별 제작·탑재 관리`
+        : m.desc;
       renderTopbarActions();
 
       document.querySelectorAll('#bizTabSeg button').forEach((b) => b.classList.toggle('active', b.dataset.bt === bizTab));
@@ -6128,6 +6259,9 @@
           sheetTitle: APP.sheetTitle || '',
           serverTime: APP.serverTime || '',
           teamConfig: APP.teamConfig || TEAM_CONFIG,
+          bizConfig: APP.bizConfig || BIZ_CONFIG,
+          aiTools: APP.aiTools || AI_TOOLS,
+          excludedTopics: APP.excludedTopics || Array.from(EXCLUDED_TOPICS),
           changelog: APP.changelog || CHANGELOG,
           items: APP.items || [],
           inbox: APP.inbox || [],
@@ -6411,6 +6545,7 @@
         teamConfig: data.teamConfig !== undefined ? data.teamConfig : APP.teamConfig,
         bizConfig: Array.isArray(data.bizConfig) ? data.bizConfig : (APP.bizConfig || null),
         aiTools: Array.isArray(data.aiTools) ? data.aiTools : (APP.aiTools || null),
+        excludedTopics: Array.isArray(data.excludedTopics) ? data.excludedTopics : (APP.excludedTopics || []),
         collectMeta: data.collectMeta !== undefined ? data.collectMeta : (APP.collectMeta || null),
         changelog: Array.isArray(data.changelog) ? data.changelog : (APP.changelog || null),
       };
@@ -6420,6 +6555,7 @@
       applyTeamConfig(APP.teamConfig);
       applyBizConfig(APP.bizConfig);
       applyAiToolsConfig(APP.aiTools);
+      applyExcludedTopics(APP.excludedTopics);
       if (!_didInitUserDefaults && CURRENT_USER && CURRENT_USER.name && OWNERS.indexOf(CURRENT_USER.name) !== -1) {
         reportOwner = CURRENT_USER.name;
         _didInitUserDefaults = true;
@@ -7148,6 +7284,7 @@
 
       let yearDev = 0;
       yearItems.forEach((it) => {
+        if (isItemTopicExcluded(it)) return;
         if (it.status === '개발완료' || (it.status === '탑재완료' && it.uploadDate && it.regCount > 0)) yearDev += it.count;
       });
 
@@ -7157,6 +7294,7 @@
       visBiz.forEach((b) => { bstat[b] = { totalU: 0, doneU: 0, readyU: 0, dev: 0, reg: 0 }; });
 
       items.forEach((it) => {
+        if (isItemTopicExcluded(it)) return;
         const u = Number(it.count) > 0 ? Number(it.count) : 1;
         const s = bstat[it.biz];
         if (s && isCountedItem(it)) s.totalU += u;
@@ -7384,6 +7522,7 @@
         // 월별 개발 · 등록 추이
         const mDev = Array(12).fill(0), mReg = Array(12).fill(0);
         yearItems.forEach((it) => {
+          if (isItemTopicExcluded(it)) return;
           if (it.uploadDate && it.regCount > 0) {
             const mo = Number(it.uploadDate.slice(5, 7)) - 1;
             if (mo >= 0 && mo < 12) { mDev[mo] += it.count; mReg[mo] += it.regCount; }
@@ -8550,10 +8689,7 @@
     }
     function getGroupKey(it) {
       if (selectedBiz === 'ALL') return it.biz;
-      if (it.biz === '연구학교' || it.biz === '연구대회' || it.biz === '수석교사') return inferSubLabel(it);
-      if (it.biz === '대입정보TV') { const bm = (it.topic || '').match(/^\[([^\]]+)\]/); return bm ? bm[1].trim() : '대입정보TV'; }
-      if (it.biz === '항공촬영') return (it.topic || '기타') + ' 지역';
-      return it.topic || '기타';
+      return getItemTopicKey(it);
     }
 
     function renderBizTabs(allYearItems) {
@@ -8592,15 +8728,148 @@
         ${queueBtn}`;
     }
 
+    let bizSortKey = 'default'; // 'default' | 'date' | 'title' | 'status' | 'owner'
+    let bizSortDir = 'desc';    // 'asc' | 'desc'
+    let bizRailSortKey = 'default'; // 'default' | 'name' | 'prog'
+    let bizRailSortDir = 'asc';
+    let bizExcludedOnly = false;
+
+    function setBizSortKey(k) {
+      bizSortKey = k || 'default';
+      if (bizSortKey === 'date') bizSortDir = 'desc';
+      else if (bizSortKey !== 'default') bizSortDir = 'asc';
+      renderBiz();
+    }
+    function toggleBizSortDir() {
+      if (bizSortKey === 'default') {
+        bizSortKey = 'date';
+        bizSortDir = 'asc';
+      } else {
+        bizSortDir = bizSortDir === 'asc' ? 'desc' : 'asc';
+      }
+      renderBiz();
+    }
+    function clickBizThSort(k) {
+      if (bizSortKey === k) bizSortDir = bizSortDir === 'asc' ? 'desc' : 'asc';
+      else { bizSortKey = k; bizSortDir = k === 'date' ? 'desc' : 'asc'; }
+      renderBiz();
+    }
+    function resetBizSort() {
+      bizSortKey = 'default';
+      bizSortDir = 'desc';
+      renderBiz();
+    }
+    function toggleBizRailSort(k) {
+      if (bizRailSortKey === k) bizRailSortDir = bizRailSortDir === 'asc' ? 'desc' : 'asc';
+      else { bizRailSortKey = k; bizRailSortDir = k === 'prog' ? 'desc' : 'asc'; }
+      renderBiz();
+    }
+    function toggleBizExcludedFilter() {
+      bizExcludedOnly = !bizExcludedOnly;
+      if (bizExcludedOnly) bizStageFilter = 'ALL';
+      renderBiz();
+    }
+    function toggleTopicExclude(biz, topicKey) {
+      const id = getTopicExcludeId(biz, topicKey);
+      const next = new Set(EXCLUDED_TOPICS);
+      const willExclude = !next.has(id);
+      if (willExclude) next.add(id);
+      else next.delete(id);
+      const prevArr = Array.from(EXCLUDED_TOPICS);
+      const nextArr = Array.from(next);
+      EXCLUDED_TOPICS = next;
+      APP.excludedTopics = nextArr;
+      renderAll();
+      toast(willExclude
+        ? `'${topicKey}' 주제를 총합 집계에서 제외했습니다. (성과 보고서에는 유지)`
+        : `'${topicKey}' 주제를 총합 집계에 다시 포함했습니다.`);
+      if (!IS_GAS) return;
+      saveLocalSnapshot();
+      google.script.run
+        .withSuccessHandler((res) => {
+          if (res && Array.isArray(res.excludedTopics)) {
+            APP.excludedTopics = res.excludedTopics;
+            applyExcludedTopics(res.excludedTopics);
+            saveLocalSnapshot();
+          }
+        })
+        .withFailureHandler((err) => {
+          APP.excludedTopics = prevArr;
+          applyExcludedTopics(prevArr);
+          renderAll();
+          handleGasError(err, '집계 제외 설정 저장 오류');
+        })
+        .apiSaveExcludedTopics(nextArr, AUTH_TOKEN);
+    }
+    function syncBizSortToolbar() {
+      const ctrl = document.getElementById('bizSortCtrl');
+      const sel = document.getElementById('bizSortKeySel');
+      const arrow = document.getElementById('bizSortDirArrow');
+      const txt = document.getElementById('bizSortDirText');
+      const rst = document.getElementById('bizSortResetBtn');
+      if (!ctrl || !sel) return;
+      sel.value = bizSortKey;
+      const isCustom = bizSortKey !== 'default';
+      ctrl.classList.toggle('is-custom', isCustom);
+      if (rst) rst.style.display = isCustom ? 'inline-block' : 'none';
+      if (arrow) arrow.textContent = !isCustom ? '⇅' : (bizSortDir === 'asc' ? '↑' : '↓');
+      if (txt) txt.textContent = !isCustom ? '오름/내림' : (bizSortDir === 'asc' ? '오름차순' : '내림차순');
+    }
+    function getBizDisplayTitle(it, inGroup) {
+      return inGroup && selectedBiz !== 'ALL' && it.subtopic
+        ? `${it.episode && it.episode !== '0' ? it.episode + '차시 · ' : ''}${it.subtopic}`
+        : (it.subtopic ? `${it.topic} — ${it.episode && it.episode !== '0' ? it.episode + '차시 · ' : ''}${it.subtopic}` : it.topic);
+    }
+    function sortBizRows(rows, inGroup) {
+      const arr = [...rows];
+      if (bizSortKey === 'default') {
+        if (inGroup) {
+          return arr.sort((a, b) => {
+            const ea = Number(a.episode), eb = Number(b.episode);
+            if (ea && eb && ea !== eb) return ea - eb;
+            return (a.uploadDate || '9999').localeCompare(b.uploadDate || '9999') || a.rowNum - b.rowNum;
+          });
+        }
+        return arr.sort((a, b) =>
+          (isItemTopicExcluded(a) ? 1 : 0) - (isItemTopicExcluded(b) ? 1 : 0) ||
+          (isMyContent(a) ? 0 : 1) - (isMyContent(b) ? 0 : 1) ||
+          (b.uploadDate || b.shootDate || '0000').localeCompare(a.uploadDate || a.shootDate || '0000')
+        );
+      }
+      const mult = bizSortDir === 'asc' ? 1 : -1;
+      return arr.sort((a, b) => {
+        let cmp = 0;
+        if (bizSortKey === 'date') {
+          const da = a.uploadDate || a.shootDate || (bizSortDir === 'asc' ? '9999-99-99' : '0000-00-00');
+          const db = b.uploadDate || b.shootDate || (bizSortDir === 'asc' ? '9999-99-99' : '0000-00-00');
+          cmp = da.localeCompare(db);
+        } else if (bizSortKey === 'owner') {
+          cmp = String(a.owner || 'ㅎ').localeCompare(String(b.owner || 'ㅎ'), 'ko');
+        } else if (bizSortKey === 'status') {
+          cmp = (getStatusMeta(a.status).step || 0) - (getStatusMeta(b.status).step || 0);
+        } else if (bizSortKey === 'title') {
+          const ea = Number(a.episode), eb = Number(b.episode);
+          if (inGroup && ea && eb && ea !== eb) cmp = ea - eb;
+          else cmp = getBizDisplayTitle(a, inGroup).localeCompare(getBizDisplayTitle(b, inGroup), 'ko');
+        }
+        return cmp !== 0 ? cmp * mult : (a.rowNum - b.rowNum);
+      });
+    }
+
     function renderTableHtml(rows, inGroup) {
+      const thSort = (key, label, styleStr) => {
+        const active = bizSortKey === key;
+        const ico = active ? (bizSortDir === 'asc' ? '▲' : '▼') : '⇅';
+        return `<th class="th-sort ${active ? 'is-active' : ''}" style="${styleStr || ''}" onclick="clickBizThSort('${key}')" title="${label} 기준 오름/내림차순 정렬">${label}<span class="th-sort-ico">${ico}</span></th>`;
+      };
       return `
         <table class="data-tbl">
           <thead>
             <tr>
-              <th style="width:74px;">날짜</th>
-              <th style="width:74px;">담당</th>
-              <th style="width:146px;">진행 상태</th>
-              <th>콘텐츠</th>
+              ${thSort('date', '날짜', 'width:78px;')}
+              ${thSort('owner', '담당', 'width:78px;')}
+              ${thSort('status', '진행 상태', 'width:150px;')}
+              ${thSort('title', '콘텐츠', '')}
               <th style="width:144px;">탑재 매체</th>
               <th style="width:104px;">링크</th>
               <th style="width:94px;text-align:right;">다음 단계</th>
@@ -8608,17 +8877,17 @@
           </thead>
           <tbody>
             ${rows.map((it) => {
-              const title = inGroup && selectedBiz !== 'ALL' && it.subtopic
-                ? `${it.episode && it.episode !== '0' ? it.episode + '차시 · ' : ''}${it.subtopic}`
-                : (it.subtopic ? `${it.topic} — ${it.episode && it.episode !== '0' ? it.episode + '차시 · ' : ''}${it.subtopic}` : it.topic);
+              const title = getBizDisplayTitle(it, inGroup);
               const dt = it.uploadDate ? fmtDate(it.uploadDate) : it.shootDate ? fmtDate(it.shootDate) : '-';
               const mText = MEDIA_KEYS.filter((k) => it.media[k]).join(' · ') || '-';
               const next = NEXT_STEP[it.status];
               const meta = getStatusMeta(it.status);
+              const excl = isItemTopicExcluded(it);
               const segsHtml = STATUSES.map((st, idx) => {
                 const sm = getStatusMeta(st);
                 const filled = meta.step >= idx + 1;
-                return `<button type="button" class="step5-seg ${filled ? 'on' : ''}" style="${filled ? 'background:' + meta.color + ';' : ''}" title="${sm.label} (${sm.pct}%)으로 변경" onclick="event.stopPropagation();setItemStatus(${it.rowNum},'${st}')"></button>`;
+                const fillCol = excl ? '#cbd5e1' : meta.color;
+                return `<button type="button" class="step5-seg ${filled ? 'on' : ''}" style="${filled ? 'background:' + fillCol + ';' : ''}" title="${sm.label} (${sm.pct}%)으로 변경" onclick="event.stopPropagation();setItemStatus(${it.rowNum},'${st}')"></button>`;
               }).join('');
               const nextLbl = next ? (getStatusMeta(next).label + (next === '탑재완료' ? '' : ' →')) : '';
               const showBizBadge = selectedBiz === 'ALL';
@@ -8628,14 +8897,14 @@
                 ? `<button type="button" class="biz-inline-badge ${bm.cls}" title="${esc(it.biz)} 탭으로 이동" onclick="event.stopPropagation();openBiz('${safeBiz}')">${esc(bm.short)}</button>`
                 : '';
               return `
-                <tr onclick="openModal(${it.rowNum})">
+                <tr class="${excl ? 'is-excluded' : ''}" onclick="openModal(${it.rowNum})">
                   <td class="cell-date">${dt}</td>
                   <td class="cell-muted" style="font-weight:600;color:var(--text-sub);">${esc(it.owner || '-')}</td>
                   <td>
                     <div class="step5-wrap">
                       <div class="step5-top">
                         <span class="status-inline s-${esc(it.status)}">${esc(meta.label)}</span>
-                        <span class="step5-pct" style="color:${meta.color};">${meta.pct}%</span>
+                        <span class="step5-pct" style="color:${excl ? 'var(--subtle)' : meta.color};">${excl ? '제외' : meta.pct + '%'}</span>
                       </div>
                       <div class="step5-bars">${segsHtml}</div>
                     </div>
@@ -8644,6 +8913,7 @@
                     <div class="cell-title-row">
                       ${bizBadgeHtml}
                       <div class="cell-title" title="${esc(title)}">${esc(title)}${it.count > 1 ? ` <span style="color:var(--accent);font-size: 13px;">×${it.count}</span>` : ''}</div>
+                      ${(!inGroup && excl) ? '<span class="excl-pill">집계 제외</span>' : ''}
                     </div>
                   </td>
                   <td class="cell-muted" title="${esc(mText)}">${esc(mText)}</td>
@@ -8672,6 +8942,7 @@
     }
     function toggleBizStageFilter(st) {
       bizStageFilter = (bizStageFilter === st) ? 'ALL' : st;
+      if (bizStageFilter !== 'ALL') bizExcludedOnly = false;
       renderBiz();
     }
     function toggleBizSubjectFilter(subj) {
@@ -8712,7 +8983,16 @@
 
     function renderBiz() {
       const yearAll = getYearItems();
+      const visBiz = getVisibleBizList(yearAll);
+      if (selectedBiz !== 'ALL' && selectedBiz !== 'QUEUE' && visBiz.indexOf(selectedBiz) === -1) {
+        selectedBiz = visBiz[0] || 'ALL';
+      }
       renderBizTabs(yearAll);
+      syncBizSortToolbar();
+      if (currentPage === 'biz') {
+        const pd = document.getElementById('pageDesc');
+        if (pd) pd.textContent = `확인 필요 검수 · ${ACTIVE_BIZ_LIST.length}개 사업별 제작·탑재 관리`;
+      }
 
       const qPane = document.getElementById('bizQueuePane');
       const lPane = document.getElementById('bizListPane');
@@ -8727,8 +9007,15 @@
 
       const bizAll = selectedBiz === 'ALL' ? yearAll : yearAll.filter((x) => x.biz === selectedBiz);
       let dev = 0, reg = 0, ready = 0, todo = 0, done = 0;
+      const exclTopicSet = new Set();
+      let exclUnits = 0;
       bizAll.forEach((it) => {
         const u = Number(it.count) > 0 ? Number(it.count) : 1;
+        if (isItemTopicExcluded(it)) {
+          exclTopicSet.add(getTopicExcludeId(it.biz, getItemTopicKey(it)));
+          exclUnits += u;
+          return;
+        }
         if (isCountedItem(it) && TODO_STATUSES.indexOf(it.status) !== -1) todo += u;
         if (it.status === '개발완료') { ready += u; dev += u; }
         else if (it.status === '탑재완료') {
@@ -8749,20 +9036,23 @@
       if (pipeEl) pipeEl.innerHTML = renderPipeBarSegments(bizPs);
       document.getElementById('bPct').textContent = `공정 ${bizPs.progPct}%`;
       const pctSubEl = document.getElementById('bPctSub');
-      if (pctSubEl) pctSubEl.textContent = `탑재완료 ${bizPs.doneU.toLocaleString()}/${bizPs.totU.toLocaleString()} (${bizPs.donePct}%)`;
+      if (pctSubEl) pctSubEl.textContent = `탑재완료 ${bizPs.doneU.toLocaleString()}/${bizPs.totU.toLocaleString()} (${bizPs.donePct}%)${exclUnits ? ' · 제외 ' + exclUnits.toLocaleString() + '편 미포함' : ''}`;
 
       const pillsEl = document.getElementById('bizStagePills');
       if (pillsEl) {
+        const exclPillHtml = exclTopicSet.size > 0
+          ? `<button type="button" class="stage-pill is-excl ${bizExcludedOnly ? 'active' : ''}" title="총합 집계에서 제외된 주제만 모아보기 (${exclTopicSet.size}개 주제 · ${exclUnits}편, 성과 보고서에는 정상 포함)" onclick="toggleBizExcludedFilter()"><i class="dot" style="background:#dc2626;"></i>집계 제외 <b>${exclTopicSet.size}개 주제 (${exclUnits.toLocaleString()})</b></button>`
+          : '';
         pillsEl.innerHTML = STATUSES.map((st) => {
           const sm = getStatusMeta(st);
           const c = (bizPs.units && bizPs.units[st]) || 0;
-          const act = bizStageFilter === st;
+          const act = !bizExcludedOnly && bizStageFilter === st;
           const isPlan = st === '촬영예정';
           const tip = isPlan
             ? `${sm.label} (${c}편 · 전체 카운트 제외, 클릭해 예정 목록 확인)`
             : `${sm.label} (${sm.pct}% · ${c}편) 항목만 보기`;
           return `<button type="button" class="stage-pill ${act ? 'active' : ''} ${isPlan ? 'is-uncounted' : ''}" title="${tip}" onclick="toggleBizStageFilter('${st}')"><i class="dot" style="background:${sm.color};"></i>${sm.label} <b>${c.toLocaleString()}</b></button>`;
-        }).join('');
+        }).join('') + exclPillHtml;
       }
 
       const bdEl = document.getElementById('bizAllBreakdown');
@@ -8772,6 +9062,7 @@
           const mSum = {};
           MEDIA_KEYS.forEach((k) => { mSum[k] = 0; });
           bizAll.forEach((it) => {
+            if (isItemTopicExcluded(it)) return;
             const isDevItem = it.status === '개발완료' || (it.status === '탑재완료' && it.uploadDate && it.regCount > 0);
             if (isDevItem) {
               const u = Number(it.count) > 0 ? Number(it.count) : 1;
@@ -8826,9 +9117,10 @@
       const owner = document.getElementById('fOwner').value;
       syncMineToggle();
       const filtered = bizAll.filter((it) => {
+        if (bizExcludedOnly && !isItemTopicExcluded(it)) return false;
         if (bizTab === 'TODO' && TODO_STATUSES.indexOf(it.status) === -1) return false;
         if (bizTab === 'DONE' && it.status !== '탑재완료') return false;
-        if (bizStageFilter !== 'ALL' && it.status !== bizStageFilter) return false;
+        if (!bizExcludedOnly && bizStageFilter !== 'ALL' && it.status !== bizStageFilter) return false;
         if (selectedBiz === 'ALL' && bizSubjectFilter !== 'ALL' && getItemSubject(it) !== bizSubjectFilter) return false;
         if (selectedBiz === 'ALL' && bizMediaFilter !== 'ALL' && !(it.media && it.media[bizMediaFilter])) return false;
         if (owner !== 'ALL' && it.owner !== owner) return false;
@@ -8854,13 +9146,21 @@
           else if (TODO_STATUSES.indexOf(it.status) !== -1) g.todoCnt++;
         });
         const groups = Object.values(gmap).map((g) => {
-          g.ps = calcProgressStats(g.items);
+          g.excluded = isTopicExcluded(selectedBiz, g.key);
+          g.ps = calcProgressStats(g.items, true);
           return g;
-        }).sort((a, b) =>
-          (a.mineCnt > 0 ? 0 : 1) - (b.mineCnt > 0 ? 0 : 1) ||
-          (a.todoCnt === 0 ? 1 : 0) - (b.todoCnt === 0 ? 1 : 0) ||
-          b.totU - a.totU
-        );
+        }).sort((a, b) => {
+          if (bizRailSortKey === 'name') {
+            return a.key.localeCompare(b.key, 'ko') * (bizRailSortDir === 'asc' ? 1 : -1);
+          }
+          if (bizRailSortKey === 'prog') {
+            return ((a.ps.progPct - b.ps.progPct) * (bizRailSortDir === 'asc' ? 1 : -1)) || a.key.localeCompare(b.key, 'ko');
+          }
+          return (a.excluded ? 1 : 0) - (b.excluded ? 1 : 0) ||
+            (a.mineCnt > 0 ? 0 : 1) - (b.mineCnt > 0 ? 0 : 1) ||
+            (a.todoCnt === 0 ? 1 : 0) - (b.todoCnt === 0 ? 1 : 0) ||
+            b.totU - a.totU;
+        });
         window._gDoneMap = {};
         window._bizGroupMap = {};
         groups.forEach((g) => { window._bizGroupMap[g.key] = g; });
@@ -8879,28 +9179,25 @@
             const ps = g.ps;
             const sk = g.key.replace(/\\/g, '\\\\').replace(/\x27/g, "\\'");
             const isAct = g.key === activeGroup.key;
-            const pctColor = allDone ? 'var(--success)' : (ps.progPct >= 90 ? 'var(--purple)' : 'var(--accent)');
+            const pctColor = g.excluded ? 'var(--subtle)' : (allDone ? 'var(--success)' : (ps.progPct >= 90 ? 'var(--purple)' : 'var(--accent)'));
             return `
-              <button type="button" class="biz-grp-item ${isAct ? 'active' : ''}" onclick="selectBizGroup('${sk}')">
+              <button type="button" class="biz-grp-item ${isAct ? 'active' : ''} ${g.excluded ? 'is-excluded' : ''}" onclick="selectBizGroup('${sk}')">
                 <div class="biz-grp-item-top">
-                  <span class="biz-grp-item-name">${esc(g.key)}</span>
-                  ${g.mineCnt > 0 ? '<span class="mine-pill" style="margin-left:0;flex-shrink:0;">내 담당</span>' : ''}
+                  <span class="biz-grp-item-name" title="${esc(g.key)}">${esc(g.key)}</span>
+                  ${g.excluded ? '<span class="excl-pill">집계 제외</span>' : (g.mineCnt > 0 ? '<span class="mine-pill" style="margin-left:0;flex-shrink:0;">내 담당</span>' : '')}
                 </div>
                 <div class="biz-grp-item-bot">
                   <div class="pipe-bar">${renderPipeBarSegments(ps)}</div>
-                  <span class="biz-grp-item-stat" style="color:${pctColor};"><b>${ps.progPct}%</b> <span style="font-weight:600;color:var(--muted);">(${ps.doneU}/${ps.totU})</span></span>
+                  <span class="biz-grp-item-stat" style="color:${pctColor};">${g.excluded ? `제외 · ${g.totU}편` : `<b>${ps.progPct}%</b> <span style="font-weight:600;color:var(--muted);">(${ps.doneU}/${ps.totU})</span>`}</span>
                 </div>
               </button>`;
           }).join('');
 
           const agAllDone = activeGroup.todoCnt === 0;
           const agPs = activeGroup.ps;
-          const agSorted = [...activeGroup.items].sort((a, b) => {
-            const ea = Number(a.episode), eb = Number(b.episode);
-            if (ea && eb && ea !== eb) return ea - eb;
-            return (a.uploadDate || '9999').localeCompare(b.uploadDate || '9999') || a.rowNum - b.rowNum;
-          });
+          const agSorted = sortBizRows(activeGroup.items, true);
           const agSk = activeGroup.key.replace(/\\/g, '\\\\').replace(/\x27/g, "\\'");
+          const agBizSafe = String(selectedBiz || '').replace(/\\/g, '\\\\').replace(/\x27/g, "\\'");
           const agSample = agSorted[agSorted.length - 1] || activeGroup.items[0];
           const agSampleRow = agSample ? agSample.rowNum : 0;
 
@@ -8908,8 +9205,11 @@
             <div class="biz-split">
               <aside class="biz-grp-rail">
                 <div class="biz-grp-rail-head">
-                  <span class="biz-grp-rail-title">주제 목록</span>
-                  <span class="biz-grp-rail-cnt">${groups.length}개</span>
+                  <span class="biz-grp-rail-title">주제 목록 <span class="biz-grp-rail-cnt" style="margin-left:4px;">${groups.length}개</span></span>
+                  <div class="rail-sort-wrap">
+                    <button type="button" class="rail-sort-btn ${bizRailSortKey === 'name' ? 'active' : ''}" onclick="toggleBizRailSort('name')" title="주제명 가나다순 오름/내림 정렬">가나다${bizRailSortKey === 'name' ? (bizRailSortDir === 'asc' ? '▲' : '▼') : ''}</button>
+                    <button type="button" class="rail-sort-btn ${bizRailSortKey === 'prog' ? 'active' : ''}" onclick="toggleBizRailSort('prog')" title="공정률 오름/내림 정렬">공정${bizRailSortKey === 'prog' ? (bizRailSortDir === 'asc' ? '▲' : '▼') : ''}</button>
+                  </div>
                 </div>
                 <div class="biz-grp-list">${railHtml}</div>
               </aside>
@@ -8917,25 +9217,32 @@
                 <div class="biz-detail-head">
                   <div class="biz-detail-title-wrap">
                     <h3 class="biz-detail-title">${esc(activeGroup.key)}</h3>
-                    ${activeGroup.mineCnt > 0 ? '<span class="mine-pill" style="margin-left:0;">내 담당</span>' : ''}
+                    ${activeGroup.excluded ? '<span class="excl-pill">총합 집계 제외됨</span>' : (activeGroup.mineCnt > 0 ? '<span class="mine-pill" style="margin-left:0;">내 담당</span>' : '')}
                   </div>
                   <div class="biz-detail-r">
                     <div class="pipe-bar" style="width:110px;">${renderPipeBarSegments(agPs)}</div>
-                    <span class="group-stat" style="min-width:auto;color:${agAllDone ? 'var(--success)' : 'var(--accent)'};">공정 ${agPs.progPct}% <span style="font-weight:600;color:var(--muted);">(탑재 ${agPs.doneU}/${agPs.totU})</span></span>
+                    <span class="group-stat" style="min-width:auto;color:${activeGroup.excluded ? 'var(--muted)' : (agAllDone ? 'var(--success)' : 'var(--accent)')};">공정 ${agPs.progPct}% <span style="font-weight:600;color:var(--muted);">(탑재 ${agPs.doneU}/${agPs.totU})</span></span>
+                    <button type="button" class="topic-excl-btn ${activeGroup.excluded ? 'is-excl' : ''}" title="이 주제 전체를 홈·콘텐츠 관리 총합 집계에서 제외/포함 (성과 보고서에는 정상 포함)" onclick="toggleTopicExclude('${agBizSafe}', '${agSk}')">
+                      <span class="sw"></span>
+                      <span>${activeGroup.excluded ? '총합 집계 제외 중' : '총합 집계 제외'}</span>
+                    </button>
                     <button type="button" class="grp-add-btn" title="프로젝트 진행률 보고 요약 복사" onclick="copyGroupReportSummary('${agSk}')">보고 복사</button>
                     <button type="button" class="grp-add-btn" onclick="openModalForGroup(${agSampleRow}, '${agSk}')">+ 이 주제에 추가</button>
                   </div>
                 </div>
+                ${activeGroup.excluded
+                  ? `<div class="excl-notice-bar">
+                       <span>이 주제(${activeGroup.totU.toLocaleString()}편)는 대시보드 · 콘텐츠 관리 총합 집계에서 제외됩니다. (성과 보고서에는 정상 포함)</span>
+                       <button type="button" onclick="toggleTopicExclude('${agBizSafe}', '${agSk}')">다시 집계에 포함</button>
+                     </div>`
+                  : ''}
                 <div class="biz-detail-body">${renderTableHtml(agSorted, true)}</div>
               </div>
             </div>`;
         }
       } else {
         gw.style.display = 'none'; tw.style.display = 'block';
-        const sorted = [...filtered].sort((a, b) =>
-          (isMyContent(a) ? 0 : 1) - (isMyContent(b) ? 0 : 1) ||
-          (b.uploadDate || b.shootDate || '0000').localeCompare(a.uploadDate || a.shootDate || '0000')
-        );
+        const sorted = sortBizRows(filtered, false);
         tw.innerHTML = sorted.length ? renderTableHtml(sorted, false) : '<div style="text-align:center;color:var(--muted);padding:40px;">표시할 항목이 없습니다.</div>';
       }
     }
