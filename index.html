@@ -12406,6 +12406,33 @@
       });
       return names.join(', ');
     }
+    function findActiveBizByPattern(re, fallback) {
+      const list = Array.isArray(ACTIVE_BIZ_LIST) ? ACTIVE_BIZ_LIST : [];
+      const hit = list.find((b) => re.test(String(b || '')));
+      return hit || fallback;
+    }
+    function classifyReportBiz(it) {
+      const b = String((it && it.biz) || '').trim();
+      if (/교육영상/.test(b)) return 'edu';
+      if (/연구학교|연구대회|수업영상|수석교사|실증수업|공개수업/.test(b)) return 'res';
+      if (/대입|입시|진학/.test(b)) return 'col';
+      if (/항공|드론/.test(b)) return 'drone';
+      const cfg = (typeof PRESETS !== 'undefined' && PRESETS[b]) ? PRESETS[b] : null;
+      if (cfg && Array.isArray(cfg.media) && cfg.media.length === 1 && cfg.media[0] === '드론') return 'drone';
+      if (/우리원|연구원|원내/.test(b)) return 'inst';
+      if (/도내|교육기관|생중계/.test(b)) return 'prov';
+      return 'other';
+    }
+    function getResReportGroupLabel(r, yr) {
+      const txt = ((r.biz || '') + ' ' + (r.topic || '') + ' ' + (r.subtopic || '') + ' ' + (r.note || ''));
+      if (/연구대회/.test(txt)) return `${yr}년 연구대회 입상자 우수사례 특강`;
+      if (/사례발표/.test(txt)) return `${yr}년 연구학교 사례발표`;
+      if (/수석교사/.test(txt)) return /중등|중학교|고등학교/.test(txt) ? '중등수석교사 우수 수업' : '초등수석교사 우수 수업';
+      if (/연구학교|실증수업/.test(txt)) return `${yr}년 연구학교 실증수업`;
+      if (/_/.test(r.topic || '')) return `${yr}년 ${r.biz || '수업영상'} 제작`;
+      return stripInst(r.topic) || `${yr}년 ${r.biz || '수업영상'} 제작`;
+    }
+
     function getReportData(yr) {
       const yrStr = String(yr);
       const todayIso = localTodayIso();
@@ -12453,8 +12480,13 @@
         Object.keys(cnt).forEach((k) => { if (cnt[k] > maxC) { maxC = cnt[k]; best = k; } });
         return best;
       };
-      const domLiveOwner = findDominantOwner(items.filter((x) => x.biz === '도내영상자료' && isReportLiveItem(x)));
-      const domDroneOwner = findDominantOwner(items.filter((x) => x.biz === '항공촬영'));
+      const domLiveOwner = findDominantOwner(items.filter((x) => (classifyReportBiz(x) === 'prov' || isReportLiveItem(x)) && isReportLiveItem(x)));
+      const domDroneOwner = findDominantOwner(items.filter((x) => classifyReportBiz(x) === 'drone'));
+      const liveBizName = findActiveBizByPattern(/도내|교육기관/, '도내영상자료');
+      const droneBizName = findActiveBizByPattern(/항공|드론/, '항공촬영');
+      const colBizName = findActiveBizByPattern(/대입|입시|진학/, '대입정보TV');
+      const resBizName = findActiveBizByPattern(/수업|연구학교|수석교사/, '수업영상');
+      const instBizName = findActiveBizByPattern(/우리원|연구원|원내/, '우리원');
 
       // 시트에 아직 미등록된 잔여 확정 팀 일정(예: 12월 28일 월간기관장회의 생중계) 자동 실적 반영
       const calAdded = [];
@@ -12463,7 +12495,7 @@
         const alreadyIn = items.some((it) => {
           if (it.shootDate && it.shootDate === ev.startDate) {
             if (p.label === '생중계' && isReportLiveItem(it)) return true;
-            if (p.label === '드론' && it.biz === '항공촬영') return true;
+            if (p.label === '드론' && classifyReportBiz(it) === 'drone') return true;
             if (calKeyStr && normMatchKey((it.topic || '') + ' ' + (it.subtopic || '')).indexOf(calKeyStr) !== -1) return true;
           }
           if (calKeyStr && calKeyStr.length >= 3) {
@@ -12490,22 +12522,21 @@
           const titleHasMo = /\d+월/.test(p.clean);
           const subT = titleHasMo ? p.clean : `${moNum}월 ${p.clean}`;
           vItem = {
-            year: Number(yrStr), biz: '도내영상자료', topic: '유튜브 실시간 방송', subtopic: subT,
+            year: Number(yrStr), biz: liveBizName, topic: '유튜브 실시간 방송', subtopic: subT,
             count: 1, regCount: 1, status: '개발완료', owner: calOwners || domLiveOwner,
             shootDate: ev.startDate, uploadDate: ev.startDate, quarter: qStr, _fromCal: true,
           };
         } else if (p.label === '드론') {
           vItem = {
-            year: Number(yrStr), biz: '항공촬영', topic: '', subtopic: p.clean,
+            year: Number(yrStr), biz: droneBizName, topic: '', subtopic: p.clean,
             count: 1, regCount: 1, status: '개발완료', owner: calOwners || domDroneOwner,
             shootDate: ev.startDate, uploadDate: ev.startDate, quarter: qStr, _fromCal: true,
           };
         } else if (p.label === '촬영') {
-          let biz = '도내영상자료', topic = '홍보영상';
-          if (/대입정보|대입/i.test(p.clean)) { biz = '대입정보TV'; topic = p.clean; }
-          else if (/연구학교/i.test(p.clean)) { biz = '연구학교'; topic = p.clean; }
-          else if (/수석교사/i.test(p.clean)) { biz = '수석교사'; topic = p.clean; }
-          else if (/우리원|정책연구소|월례|보고회|워크숍|소방|민방위|이임식|협의회/i.test(p.clean)) { biz = '우리원'; topic = '행사영상'; }
+          let biz = liveBizName, topic = '홍보영상';
+          if (/대입정보|대입|입시/i.test(p.clean)) { biz = colBizName; topic = p.clean; }
+          else if (/연구학교|수석교사|수업영상|실증수업/i.test(p.clean)) { biz = resBizName; topic = p.clean; }
+          else if (/우리원|정책연구소|월례|보고회|워크숍|소방|민방위|이임식|협의회/i.test(p.clean)) { biz = instBizName; topic = '행사영상'; }
           vItem = {
             year: Number(yrStr), biz, topic, subtopic: p.clean,
             count: 1, regCount: 1, status: '개발완료', owner: calOwners,
@@ -12581,24 +12612,27 @@
       window._copyStore = {};
       const putCopy = (k, t) => { window._copyStore[k] = t; return k; };
 
-      const edu = items.filter((x) => x.biz === '교육영상자료개발');
-      const res = items.filter((x) => x.biz === '연구학교' || x.biz === '연구대회');
-      const ext = items.filter((x) => x.biz === '수석교사' || x.biz === '대입정보TV' || x.biz === '도내영상자료');
-      const inst = items.filter((x) => x.biz === '우리원');
-      const drone = items.filter((x) => x.biz === '항공촬영');
+      // 동적 사업명 분류 (사업명을 변경하거나 새 사업을 추가해도 단 1건도 누락되지 않음)
+      const edu = items.filter((x) => classifyReportBiz(x) === 'edu');
+      const res = items.filter((x) => classifyReportBiz(x) === 'res');
+      const col = items.filter((x) => classifyReportBiz(x) === 'col');
+      const provItems = items.filter((x) => classifyReportBiz(x) === 'prov');
+      const ext = [...col, ...provItems];
+      const inst = items.filter((x) => classifyReportBiz(x) === 'inst');
+      const drone = items.filter((x) => classifyReportBiz(x) === 'drone');
+      const otherItems = items.filter((x) => classifyReportBiz(x) === 'other');
 
       // 1) 교육영상자료개발
-      const eduG = {}; edu.forEach((r) => { const k = stripInst(r.topic); (eduG[k] = eduG[k] || []).push(r); });
+      const eduG = {}; edu.forEach((r) => { const k = stripInst(r.topic) || r.subtopic || r.biz; (eduG[k] = eduG[k] || []).push(r); });
       const eduTot = edu.reduce((s, x) => s + x.count, 0);
       const eduTxt = sortReportEntries(Object.keys(eduG).map((k) => ({
         arr: eduG[k],
         text: `▪ ${k}(총 ${eduG[k].reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(eduG[k], 'edu')}`,
       }))).join('\n') || '(실적 없음)';
 
-      // 2) 연구학교 · 연구대회
+      // 2) 수업영상 · 연구학교 · 연구대회 · 수석교사
       const resG = {}; res.forEach((r) => {
-        const sub = inferSubLabel(r);
-        const k = sub.indexOf('연구대회') !== -1 ? `${yr}년 연구대회 입상자 우수사례 특강` : sub.indexOf('사례발표') !== -1 ? `${yr}년 연구학교 사례발표` : `${yr}년 연구학교 실증수업`;
+        const k = getResReportGroupLabel(r, yr);
         (resG[k] = resG[k] || []).push(r);
       });
       const resTot = res.reduce((s, x) => s + x.count, 0);
@@ -12606,24 +12640,19 @@
         arr: resG[k],
         text: `▪ ${k}(총 ${resG[k].reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(resG[k], 'video')}`,
       }))).join('\n') || '(실적 없음)';
+      const hasClassVideoBiz = res.some((x) => /수업영상|수석교사/.test(x.biz || ''));
+      const resGoalTitle = hasClassVideoBiz ? '수업영상 · 연구학교\n촬영·편집' : '연구학교 실증수업 촬영·편집';
 
-      // 3) 도내 교육기관 영상자료 제작 (유튜브 생중계 1건 통합 + 다국어/시리즈 유사 콘텐츠 통합)
+      // 3) 도내 교육기관 영상자료 제작 (대입정보TV + 도내영상자료 · 유튜브 생중계 1건 통합 + 다국어/시리즈 통합)
       const extTot = ext.reduce((s, x) => s + x.count, 0);
       const extP = [];
-      const mt = ext.filter((x) => x.biz === '수석교사');
-      if (mt.length) {
-        const m = {}; mt.forEach((r) => { const k = inferSubLabel(r); (m[k] = m[k] || []).push(r); });
-        Object.keys(m).forEach((k) => extP.push({
-          arr: m[k],
-          text: `▪ ${k} 우수 수업(총 ${m[k].reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(m[k], 'video')}`,
-        }));
+      if (col.length) {
+        const colName = col[0].biz || '대입정보TV';
+        extP.push({
+          arr: col,
+          text: `▪ ${colName}-대입 입시전략(총 ${col.reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(col, 'video')}`,
+        });
       }
-      const col = ext.filter((x) => x.biz === '대입정보TV');
-      if (col.length) extP.push({
-        arr: col,
-        text: `▪ 대입정보TV-대입 입시전략(총 ${col.reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(col, 'video')}`,
-      });
-      const provItems = ext.filter((x) => x.biz === '도내영상자료');
       const provLive = provItems.filter(isReportLiveItem);
       const provVideo = provItems.filter((x) => !isReportLiveItem(x));
       if (provLive.length) {
@@ -12716,19 +12745,46 @@
       const leadDrone = drone.length ? pickLeadItem(drone) : null;
       const droneTxt = droneTot ? `▪ ${shortSchool(leadDrone.subtopic || leadDrone.topic)} 포함 ${droneTot}개교\n  ${getRoleDesc(drone, 'drone')}` : '(실적 없음)';
 
+      // 6) 사용자 정의 · 이름 변경된 기타 사업 (절대 누락 방지)
+      const otherByBiz = {};
+      otherItems.forEach((r) => {
+        const bk = String(r.biz || '기타 사업').trim() || '기타 사업';
+        (otherByBiz[bk] = otherByBiz[bk] || []).push(r);
+      });
+      const otherF4Rows = Object.keys(otherByBiz).map((bk) => {
+        const arr = otherByBiz[bk];
+        const bTot = arr.reduce((s, x) => s + x.count, 0);
+        const grp = {};
+        arr.forEach((r) => {
+          const gk = stripInst(r.topic) || normalizeSeriesTitle(r.subtopic || r.topic) || bk;
+          (grp[gk] = grp[gk] || []).push(r);
+        });
+        const bTxt = sortReportEntries(Object.keys(grp).map((k) => {
+          const gArr = grp[k];
+          const gTot = gArr.reduce((s, x) => s + x.count, 0);
+          return {
+            arr: gArr,
+            text: `▪ ${k}${gTot > 1 ? `(총 ${gTot}편)` : ''}\n  ${getRoleDesc(gArr, 'video')}`,
+          };
+        })).join('\n') || '(실적 없음)';
+        return { g: `${bk}\n영상자료 제작`, c: bTot, b: bTxt, bizName: bk, arr };
+      });
+      const otherTot = otherItems.reduce((s, x) => s + x.count, 0);
+
       const f4 = [
         { g: '교육영상자료 강좌 콘텐츠\n편성·제작', c: eduTot, b: eduTxt },
-        { g: '연구학교 실증수업 촬영·편집', c: resTot, b: resTxt },
+        { g: resGoalTitle, c: resTot, b: resTxt },
         { g: '도내 교육기관 영상자료 제작\n(홍보·연수·설명회·행사·생중계)', c: extTot, b: extTxt },
         { g: '우리원 주요행사 및 홍보\n영상자료 제작', c: instTot, b: instTxt },
         { g: '도내 교육기관 항공사진촬영', c: droneTot, b: droneTxt },
+        ...otherF4Rows,
       ];
       putCopy('F4_ALL', f4.map((r) => `[${r.g.replace(/\n/g, ' ')}] ∙${r.c}편\n${r.b}`).join('\n\n'));
 
       const calBadgeTxt = calAdded.length ? ` · 잔여 확정 일정 ${calAdded.length}건 자동 포함(${calAdded.slice(0, 2).join(', ')}${calAdded.length > 2 ? ' 외' : ''})` : '';
       document.getElementById('repForm4Wrap').innerHTML = `
         <div class="card-head">
-          <div><h3 class="card-title">【서식 4】 주요근무실적 현황 (${yr}. 1. 1. ~ ${yr}. 12. 31.)</h3><span class="card-sub">평가대상자: ${esc(reportOwner)} · 총 ${(eduTot + resTot + extTot + instTot + droneTot).toLocaleString()}편 (진행·완료 실적 기준 · 본인 담당 상단 우선${esc(calBadgeTxt)})</span></div>
+          <div><h3 class="card-title">【서식 4】 주요근무실적 현황 (${yr}. 1. 1. ~ ${yr}. 12. 31.)</h3><span class="card-sub">평가대상자: ${esc(reportOwner)} · 총 ${(eduTot + resTot + extTot + instTot + droneTot + otherTot).toLocaleString()}편 (진행·완료 실적 기준 · 본인 담당 상단 우선${esc(calBadgeTxt)})</span></div>
           <button class="btn btn-primary btn-sm no-print" onclick="copyStored('F4_ALL')">전체 복사</button>
         </div>
         <table class="official-tbl">
@@ -12738,7 +12794,7 @@
 
       // 서식 2 분기별 평정자 의견(초안) — 분기 성과목표 + 중간추진실적 + 평가대상자 실제 담당 역량 기반 자동 생성
       const buildQuarterOpinion = (q, qCtx) => {
-        const { qiItems, qE, qR, qC, qMT, qCol, qL, qVE, qEvt, q24, qNice, qData, qD } = qCtx;
+        const { qiItems, qE, qRes, qCol, qL, qVE, qEvt, q24, qNice, qData, qD, qOther } = qCtx;
         if (!qiItems.length) return '';
         const myDomains = [];
         const addDom = (key, arr, scoreBoost, phrase) => {
@@ -12749,7 +12805,7 @@
 
         const myEduTopics = [];
         const eduMap = {};
-        qE.forEach((r) => { const k = stripInst(r.topic); (eduMap[k] = eduMap[k] || []).push(r); });
+        qE.forEach((r) => { const k = stripInst(r.topic) || r.subtopic || r.biz; (eduMap[k] = eduMap[k] || []).push(r); });
         Object.keys(eduMap).forEach((k) => { if (getOwnerPriority(eduMap[k]).myCnt > 0) myEduTopics.push(k); });
         const myEduArr = qE.filter(isMineRow);
         const myEduCnt = myEduArr.reduce((s, x) => s + x.count, 0);
@@ -12758,10 +12814,10 @@
           addDom('edu', qE, 40, `${tHint}(${myEduCnt}편)의 기획·촬영·편집 전반을 주도하며 높은 교육 콘텐츠 완성도를 달성함`);
         }
 
-        const myResArr = [...qC, ...qR].filter(isMineRow);
+        const myResArr = qRes.filter(isMineRow);
         const myResCnt = myResArr.reduce((s, x) => s + x.count, 0);
         if (myResCnt > 0) {
-          addDom('res', [...qC, ...qR], 30, `연구학교·연구대회 수업 영상(${myResCnt}편) 촬영·편집을 성실히 수행하여 현장 수업 혁신 확산에 기여함`);
+          addDom('res', qRes, 30, `수업영상·연구학교 콘텐츠(${myResCnt}편) 촬영·편집을 성실히 수행하여 현장 수업 혁신 확산에 기여함`);
         }
 
         const myLiveCnt = qL.filter(isMineRow).reduce((s, x) => s + x.count, 0);
@@ -12776,12 +12832,7 @@
 
         const myColCnt = qCol.filter(isMineRow).reduce((s, x) => s + x.count, 0);
         if (myColCnt > 0) {
-          addDom('col', qCol, 25, `대입정보TV 입시전략 영상(${myColCnt}편)을 적기에 제작하여 학생·학부모의 진학 정보 접근성을 높임`);
-        }
-
-        const myMtCnt = qMT.filter(isMineRow).reduce((s, x) => s + x.count, 0);
-        if (myMtCnt > 0) {
-          addDom('mt', qMT, 20, `수석교사 우수 수업사례(${myMtCnt}편) 촬영·편집으로 현장 중심의 수업 나눔을 효과적으로 지원함`);
+          addDom('col', qCol, 25, `${(qCol[0] && qCol[0].biz) || '대입정보TV'} 입시전략 영상(${myColCnt}편)을 적기에 제작하여 학생·학부모의 진학 정보 접근성을 높임`);
         }
 
         const myNiceCnt = qNice.filter(isMineRow).reduce((s, x) => s + x.count, 0);
@@ -12806,6 +12857,13 @@
           addDom('inst', myInstSub, 22, `${parts.join('·') || '원내 홍보·행사'} 영상(${myInstSubCnt}편)을 꾸준히 기획·제작하여 기관 홍보 역량을 높임`);
         }
 
+        const myOtherArr = (qOther || []).filter(isMineRow);
+        const myOtherCnt = myOtherArr.reduce((s, x) => s + x.count, 0);
+        if (myOtherCnt > 0) {
+          const oBiz = myOtherArr[0].biz || '영상 콘텐츠';
+          addDom('other', qOther, 26, `'${oBiz}' 영상 콘텐츠(${myOtherCnt}편)를 체계적으로 기획·제작하여 사업 목표 달성에 기여함`);
+        }
+
         myDomains.sort((a, b) => b.score - a.score);
         if (myDomains.length >= 2) {
           return `${q}분기 성과목표에 맞춰 ${myDomains[0].phrase}. 아울러 ${myDomains[1].phrase}.`;
@@ -12821,27 +12879,33 @@
       ['1/4', '2/4', '3/4', '4/4'].forEach((q, qi) => {
         const qiItems = items.filter((x) => x.quarter === q);
         const goals = [], ach = [];
-        const qE = qiItems.filter((x) => x.biz === '교육영상자료개발');
+        const qE = qiItems.filter((x) => classifyReportBiz(x) === 'edu');
         if (qE.length) {
           goals.push('∘ 교육영상자료 편성·제작');
           const m = {};
-          qE.forEach((r) => { const k = stripInst(r.topic); (m[k] = m[k] || []).push(r); });
+          qE.forEach((r) => { const k = stripInst(r.topic) || r.subtopic || r.biz; (m[k] = m[k] || []).push(r); });
           Object.keys(m).forEach((k) => ach.push({ arr: m[k], text: `∘${k}(총 ${m[k].reduce((s, x) => s + x.count, 0)}편)` }));
         }
-        const qR = qiItems.filter((x) => x.biz === '연구학교'), qC = qiItems.filter((x) => x.biz === '연구대회');
-        if (qR.length || qC.length) goals.push('∘ 연구학교 실증수업 촬영');
-        if (qC.length) ach.push({ arr: qC, text: `∘연구대회 입상자 우수사례 특강(총 ${qC.reduce((s, x) => s + x.count, 0)}편)` });
-        if (qR.length) {
-          const cnt = qR.reduce((s, x) => s + x.count, 0);
-          const leadR = pickLeadItem(qR);
-          ach.push({ arr: qR, text: cnt > 1 ? `∘${shortSchool(leadR.topic)} 포함 ${cnt}개교 연구학교 실증수업 촬영` : `∘${shortSchool(leadR.topic)} 연구학교 실증수업 촬영` });
+        const qRes = qiItems.filter((x) => classifyReportBiz(x) === 'res');
+        if (qRes.length) {
+          goals.push(qRes.some((x) => /수업영상|수석교사/.test(x.biz || '')) ? '∘ 수업영상 · 연구학교 촬영' : '∘ 연구학교 실증수업 촬영');
+          const qResG = {};
+          qRes.forEach((r) => {
+            const k = getResReportGroupLabel(r, yr);
+            (qResG[k] = qResG[k] || []).push(r);
+          });
+          Object.keys(qResG).forEach((k) => {
+            const arr = qResG[k];
+            ach.push({ arr, text: `∘${k}(총 ${arr.reduce((s, x) => s + x.count, 0)}편)` });
+          });
         }
-        const qMT = qiItems.filter((x) => x.biz === '수석교사'), qCol = qiItems.filter((x) => x.biz === '대입정보TV'), qV = qiItems.filter((x) => x.biz === '도내영상자료'), qI = qiItems.filter((x) => x.biz === '우리원');
+        const qCol = qiItems.filter((x) => classifyReportBiz(x) === 'col');
+        const qV = qiItems.filter((x) => classifyReportBiz(x) === 'prov');
+        const qI = qiItems.filter((x) => classifyReportBiz(x) === 'inst');
         const qL = qV.filter(isReportLiveItem), qVE = qV.filter((x) => !isReportLiveItem(x));
-        if (qMT.length || qCol.length || qVE.length || qI.length) goals.push('∘ 도내 교육기관 영상자료 제작');
+        if (qCol.length || qVE.length || qI.length) goals.push('∘ 도내 교육기관 영상자료 제작');
         if (qL.length) goals.push('∘ 교육기관 유튜브 생중계');
-        if (qMT.length) ach.push({ arr: qMT, text: `∘수석교사 우수 수업사례(총 ${qMT.reduce((s, x) => s + x.count, 0)}편)` });
-        if (qCol.length) ach.push({ arr: qCol, text: `∘${yr}대입정보TV 제작(총 ${qCol.reduce((s, x) => s + x.count, 0)}편)` });
+        if (qCol.length) ach.push({ arr: qCol, text: `∘${yr}${qCol[0].biz || '대입정보TV'} 제작(총 ${qCol.reduce((s, x) => s + x.count, 0)}편)` });
         if (qL.length) {
           const liveTotQ = qL.reduce((s, x) => s + x.count, 0);
           const leadL = pickLeadItem(qL);
@@ -12868,7 +12932,7 @@
         if (qData.length) ach.push({ arr: qData, text: `∘데이터·시각화로 보는 전북교육 홍보 영상(총 ${qData.reduce((s, x) => s + x.count, 0)}편)` });
         if (qIO.length) ach.push({ arr: qIO, text: `∘우리원 SNS · 교육영상 안내 홍보 콘텐츠(총 ${qIO.reduce((s, x) => s + x.count, 0)}편)` });
 
-        const qD = qiItems.filter((x) => x.biz === '항공촬영');
+        const qD = qiItems.filter((x) => classifyReportBiz(x) === 'drone');
         if (qD.length) {
           goals.push('∘ 도내 교육기관 항공촬영');
           const cnt = qD.reduce((s, x) => s + x.count, 0);
@@ -12876,8 +12940,19 @@
           ach.push({ arr: qD, text: cnt > 1 ? `∘${shortSchool(leadD.subtopic || leadD.topic)} 포함 ${cnt}개교 항공 촬영` : `∘${shortSchool(leadD.subtopic || leadD.topic)} 항공 촬영` });
         }
 
+        const qOther = qiItems.filter((x) => classifyReportBiz(x) === 'other');
+        if (qOther.length) {
+          const qoByBiz = {};
+          qOther.forEach((r) => { const bk = r.biz || '기타 사업'; (qoByBiz[bk] = qoByBiz[bk] || []).push(r); });
+          Object.keys(qoByBiz).forEach((bk) => {
+            const arr = qoByBiz[bk];
+            goals.push(`∘ ${bk} 제작`);
+            ach.push({ arr, text: `∘${bk}(총 ${arr.reduce((s, x) => s + x.count, 0)}편)` });
+          });
+        }
+
         const gt = goals.join('\n') || '-', at = sortReportEntries(ach).join('\n') || '(실적 없음)';
-        const op = buildQuarterOpinion(q, { qiItems, qE, qR, qC, qMT, qCol, qL, qVE, qEvt, q24, qNice, qData, qD });
+        const op = buildQuarterOpinion(q, { qiItems, qE, qRes, qCol, qL, qVE, qEvt, q24, qNice, qData, qD, qOther });
         f2All.push(`[${q}]\n${gt}\n${at}\n${op}`);
         f2Rows.push(`<tr><td class="center">${q}</td><td><button class="cell-copy" onclick="copyStored('${putCopy('F2G' + qi, gt)}')">복사</button><div class="official-pre">${esc(gt)}</div></td><td><button class="cell-copy" onclick="copyStored('${putCopy('F2A' + qi, at)}')">복사</button><div class="official-pre">${esc(at)}</div></td><td>${op ? `<button class="cell-copy" onclick="copyStored('${putCopy('F2O' + qi, op)}')">복사</button>` : ''}<div class="official-pre" style="color:var(--text-sub);">${esc(op)}</div></td></tr>`);
       });
@@ -12954,23 +13029,30 @@
       }
 
       const colCnt = col.reduce((s, x) => s + x.count, 0);
-      const mtCnt = mt.reduce((s, x) => s + x.count, 0);
-      const colMtAll = [...col, ...mt];
-      if (colMtAll.length) {
+      if (col.length) {
+        const colNm = col[0].biz || '대입정보TV';
         pushF3(
-          colMtAll, 40,
-          (p) => `○ 진학·수업 전문 콘텐츠 제작 역량 발휘: ${col.some(isMineRow) ? `대입정보TV(${col.filter(isMineRow).reduce((s, x) => s + x.count, 0)}편)` : ''}${col.some(isMineRow) && mt.some(isMineRow) ? ' 및 ' : ''}${mt.some(isMineRow) ? `수석교사 우수수업(${mt.filter(isMineRow).reduce((s, x) => s + x.count, 0)}편)` : ''}을 완성도 높게 제작하여 맞춤형 진학·수업 자료 보급에 크게 기여함.`,
-          () => `○ 교과·진학 영상 콘텐츠 제작 협력: 대입정보TV(${colCnt}편) 및 수석교사 우수 수업(${mtCnt}편) 제작 과정에 협력하여 교육 기회 확대에 기여함.`
+          col, 40,
+          (p) => `○ 진학 전문 콘텐츠 제작 역량 발휘: ${colNm}(담당 ${p.myCnt}편, 총 ${colCnt}편)을 완성도 높게 제작하여 맞춤형 진학 자료 보급에 크게 기여함.`,
+          () => `○ 진학 영상 콘텐츠 제작 협력: ${colNm}(${colCnt}편) 제작 과정에 협력하여 학생·학부모의 진학 정보 접근성 확대에 기여함.`
         );
       }
 
       if (res.length) {
         pushF3(
           res, 41,
-          (p) => `○ 현장 밀착형 연구학교·연구대회 지원 우수: 연구학교 실증수업 및 연구대회 우수사례 특강(담당 ${p.myCnt}편, 총 ${resTot}편) 촬영·편집을 주도하며 교육 현장의 수업 혁신 확산에 기여함.`,
-          () => `○ 연구학교·수업나눔 현장 지원 협업: 연구학교 실증수업 및 연구대회 우수사례 특강(총 ${resTot}편) 현장 촬영·편집을 성실히 지원함.`
+          (p) => `○ 현장 밀착형 수업영상·연구학교 지원 우수: 수업영상 및 연구학교·연구대회 콘텐츠(담당 ${p.myCnt}편, 총 ${resTot}편) 촬영·편집을 주도하며 교육 현장의 수업 혁신 확산에 기여함.`,
+          () => `○ 수업영상·연구학교 현장 지원 협업: 수업영상 및 연구학교·연구대회 콘텐츠(총 ${resTot}편) 현장 촬영·편집을 성실히 지원함.`
         );
       }
+
+      otherF4Rows.forEach((orow) => {
+        pushF3(
+          orow.arr, 40,
+          (p) => `○ ${orow.bizName} 콘텐츠 기획·제작 역량 발휘: ${orow.bizName}(담당 ${p.myCnt}편, 총 ${orow.c}편)의 기획·촬영·편집을 체계적으로 수행하여 사업 목표 달성에 기여함.`,
+          () => `○ ${orow.bizName} 콘텐츠 제작 협업: ${orow.bizName}(총 ${orow.c}편) 제작·촬영 과정에 적극 협력함.`
+        );
+      });
 
       if (drone.length) {
         pushF3(
