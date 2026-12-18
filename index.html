@@ -4193,6 +4193,110 @@
       display: none; flex-direction: column; gap: 8px;
     }
     .sb-nudge-bubble.show { display: flex; }
+    .sb-nudge-bubble.is-new-review {
+      border-color: #a78bfa;
+      background: linear-gradient(150deg, #1e1b4b 0%, #1e293b 100%);
+      box-shadow: 0 14px 34px rgba(124, 58, 237, 0.38);
+    }
+    .sb-nudge-bubble.is-new-review::before {
+      background: #1e1b4b; border-left-color: #a78bfa; border-bottom-color: #a78bfa;
+    }
+    .sb-nudge-bubble.is-new-review .sb-nudge-top { color: #ddd6fe; }
+    .sb-nudge-bubble.is-new-review .sb-nudge-btn { background: #7c3aed; }
+    .sb-nudge-bubble.is-new-review .sb-nudge-btn:hover { background: #6d28d9; }
+    .sb-nudge-new-tag {
+      background: #7c3aed; color: #fff; font-size: 10px; font-weight: 900;
+      padding: 2px 7px; border-radius: 99px; letter-spacing: 0.02em;
+      animation: sbReviewGlow 1.5s infinite;
+    }
+    @keyframes sbReviewGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.7); }
+      60% { box-shadow: 0 0 0 7px rgba(167, 139, 250, 0); }
+    }
+    .sb-nudge-preview {
+      background: rgba(139, 92, 246, 0.22); border: 1px solid rgba(167, 139, 250, 0.45);
+      border-radius: 7px; padding: 6px 10px; font-size: 11.8px; font-weight: 700; color: #f5f3ff;
+      max-width: 440px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* 내 업무 알림 모달 — 최우선 밴드 검수 스포트라이트 */
+    .notif-review-spotlight {
+      border: 2px solid #8b5cf6;
+      background: linear-gradient(160deg, #f5f3ff 0%, #ffffff 55%, #faf5ff 100%);
+      border-radius: 13px; padding: 13px 14px;
+      box-shadow: 0 8px 22px rgba(124, 58, 237, 0.11);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .notif-rs-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .notif-rs-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13.8px; font-weight: 900; color: #4c1d95;
+    }
+    .notif-rs-pbadge {
+      background: #7c3aed; color: #fff; font-size: 10.5px; font-weight: 900;
+      padding: 2px 8px; border-radius: 99px;
+    }
+    .notif-rs-sub { font-size: 11.5px; font-weight: 700; color: #6d28d9; }
+    .notif-rs-list { display: flex; flex-direction: column; gap: 7px; }
+    .notif-rs-item {
+      display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; align-items: center; gap: 11px;
+      background: #fff; border: 1.5px solid #ddd6fe; border-radius: 10px; padding: 8px 10px;
+      transition: all .14s;
+    }
+    .notif-rs-item:hover { border-color: #7c3aed; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.12); }
+    .notif-rs-item.is-brand-new {
+      border-color: #7c3aed;
+      background: linear-gradient(90deg, #faf5ff 0%, #ffffff 42%);
+    }
+    .notif-rs-thumb {
+      width: 88px; height: 50px; border-radius: 7px; overflow: hidden;
+      background: linear-gradient(135deg, #312e81 0%, #6d28d9 100%);
+      position: relative; display: flex; align-items: center; justify-content: center;
+      color: #e0e7ff; font-size: 10.5px; font-weight: 800; flex-shrink: 0;
+    }
+    .notif-rs-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .notif-rs-new-rib {
+      position: absolute; top: 3px; left: 3px; background: #ef4444; color: #fff;
+      font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 4px;
+      z-index: 2;
+    }
+    .notif-rs-info { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .notif-rs-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .notif-rs-name {
+      font-size: 13px; font-weight: 800; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .notif-rs-meta { font-size: 11.3px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .notif-rs-age {
+      font-size: 10.4px; font-weight: 900; padding: 2px 7px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
+    }
+    .notif-rs-age.fresh { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+    .notif-rs-age.warn { background: #fffbeb; color: #d97706; border: 1px solid #fcd34d; }
+    .notif-rs-age.urgent { background: #dc2626; color: #fff; }
+    .notif-rs-age.brandnew { background: #7c3aed; color: #fff; }
+    .notif-rs-acts { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .notif-rs-go {
+      border: none; background: #7c3aed; color: #fff; font-size: 11.8px; font-weight: 800;
+      padding: 6px 11px; border-radius: 7.5px; cursor: pointer; font-family: inherit;
+      text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center;
+    }
+    .notif-rs-go:hover { background: #6d28d9; }
+    .notif-rs-dtl {
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-sub);
+      font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 7.5px;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+    .notif-rs-dtl:hover { border-color: var(--accent); color: var(--accent); }
+    html[data-theme="dark"] .notif-review-spotlight {
+      background: linear-gradient(160deg, rgba(124, 58, 237, 0.2) 0%, var(--surface) 60%);
+      border-color: #a78bfa;
+    }
+    html[data-theme="dark"] .notif-rs-title { color: #ddd6fe; }
+    html[data-theme="dark"] .notif-rs-sub { color: #c4b5fd; }
+    html[data-theme="dark"] .notif-rs-item { background: var(--surface-sub); border-color: rgba(167, 139, 250, 0.35); }
+    html[data-theme="dark"] .notif-rs-item.is-brand-new { background: rgba(124, 58, 237, 0.16); border-color: #a78bfa; }
     .sb-nudge-bubble::before {
       content: ''; position: absolute; left: -7px; top: 18px; width: 11px; height: 11px;
       background: #1e293b; border-left: 1.5px solid #f87171; border-bottom: 1.5px solid #f87171;
@@ -6615,18 +6719,116 @@
       if (!CURRENT_USER || !CURRENT_USER.name || !it || !it.owner) return false;
       return String(it.owner).replace(/\s+/g, '') === String(CURRENT_USER.name).replace(/\s+/g, '');
     }
+    function getBandReviewCards() {
+      const todayIso = localTodayIso();
+      const todayMs = Date.parse(todayIso + 'T00:00:00');
+      const calcAgeDays = (iso) => {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return 0;
+        const ms = Date.parse(iso + 'T00:00:00');
+        if (!isFinite(ms) || !isFinite(todayMs)) return 0;
+        return Math.max(0, Math.floor((todayMs - ms) / 86400000));
+      };
+      const extractBandTs = (x, dIso) => {
+        const c = String((x && x.collectedAt) || '').trim();
+        const tm = c.match(/\d{2}:\d{2}(?::\d{2})?/);
+        const hhmm = tm ? tm[0] : '00:00:00';
+        return (dIso || '0000-00-00') + ' ' + hhmm;
+      };
+
+      const cards = [];
+      const linkedBandUrls = new Set();
+      const bandMetaByUrl = {};
+      const bandMetaByRow = {};
+
+      (APP.inbox || []).forEach((x) => {
+        if (!x || String(x.source || '').indexOf('밴드') === -1) return;
+        const dIso = (x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date))
+          ? x.date
+          : (/^\d{4}-\d{2}-\d{2}/.test(String(x.collectedAt || '')) ? String(x.collectedAt).slice(0, 10) : '');
+        if (!dIso) return;
+        const ts = extractBandTs(x, dIso);
+        const meta = { date: dIso, ts, inboxRowNum: Number(x.rowNum) || 0 };
+        if (x.link && (!bandMetaByUrl[x.link] || ts > bandMetaByUrl[x.link].ts || (ts === bandMetaByUrl[x.link].ts && meta.inboxRowNum > bandMetaByUrl[x.link].inboxRowNum))) {
+          bandMetaByUrl[x.link] = meta;
+        }
+        const rm = String(x.matchInfo || '').match(/(\d+)행/);
+        if (rm) {
+          const rn = Number(rm[1]);
+          if (rn && (!bandMetaByRow[rn] || ts > bandMetaByRow[rn].ts || (ts === bandMetaByRow[rn].ts && meta.inboxRowNum > bandMetaByRow[rn].inboxRowNum))) {
+            bandMetaByRow[rn] = meta;
+          }
+        }
+      });
+
+      getYearItems().filter((it) => it.status === '검수중').forEach((it) => {
+        if (it.bandUrl) linkedBandUrls.add(it.bandUrl);
+        const bMeta = (it.bandUrl && bandMetaByUrl[it.bandUrl]) || bandMetaByRow[it.rowNum] || null;
+        const dt = (bMeta && bMeta.date) || it.uploadDate || it.shootDate || '';
+        const sortTs = (bMeta && bMeta.ts) || ((dt || '0000-00-00') + ' 00:00:00');
+        const title = it.subtopic
+          ? `${it.topic} — ${it.episode && it.episode !== '0' ? it.episode + '차시 · ' : ''}${it.subtopic}`
+          : it.topic;
+        cards.push({
+          uid: it.bandUrl ? ('U:' + it.bandUrl) : ('M:' + it.rowNum),
+          kind: 'MASTER',
+          rowNum: it.rowNum,
+          inboxRowNum: (bMeta && bMeta.inboxRowNum) || 0,
+          biz: it.biz,
+          owner: it.owner || '',
+          date: dt,
+          sortTs,
+          ageDays: calcAgeDays(dt),
+          title,
+          bandUrl: it.bandUrl || '',
+          thumbUrl: it.thumbUrl || '',
+        });
+      });
+
+      (APP.inbox || []).filter((x) => (x.status === '신규' || x.status === '반영대기') && String(x.source || '').indexOf('밴드') !== -1).forEach((x) => {
+        if (x.link && linkedBandUrls.has(x.link)) return;
+        const dt = (x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date))
+          ? x.date
+          : (/^\d{4}-\d{2}-\d{2}/.test(String(x.collectedAt || '')) ? String(x.collectedAt).slice(0, 10) : '');
+        cards.push({
+          uid: x.link ? ('U:' + x.link) : ('I:' + x.rowNum),
+          kind: 'INBOX',
+          rowNum: x.rowNum,
+          inboxRowNum: Number(x.rowNum) || 0,
+          biz: x.biz || '',
+          owner: x.owner || '',
+          date: dt,
+          sortTs: extractBandTs(x, dt),
+          ageDays: calcAgeDays(dt),
+          title: x.rawTitle || x.topic || '(제목 없음)',
+          bandUrl: x.link || '',
+          thumbUrl: x.thumbUrl || '',
+        });
+      });
+
+      cards.sort((a, b) => {
+        const ta = String(a.sortTs || a.date || '');
+        const tb = String(b.sortTs || b.date || '');
+        if (tb !== ta) return tb.localeCompare(ta);
+        if ((b.inboxRowNum || 0) !== (a.inboxRowNum || 0)) return (b.inboxRowNum || 0) - (a.inboxRowNum || 0);
+        return (b.rowNum || 0) - (a.rowNum || 0);
+      });
+      return cards;
+    }
+
     function computeMyNotifications() {
       const myName = (CURRENT_USER && CURRENT_USER.name) || '';
       const myNick = (CURRENT_USER && CURRENT_USER.nick) || '';
       const today = localTodayIso();
       const plus7 = addIsoDays(today, 7);
 
+      const reviewCards = getBandReviewCards();
       const myIssues = buildQueueItems().filter((q) => {
         if (q.item && isMyContent(q.item)) return true;
         if (q.inbox && q.inbox.owner && myName && String(q.inbox.owner).replace(/\s+/g, '') === myName.replace(/\s+/g, '')) return true;
         return false;
       });
       const myTodos = getYearItems().filter((it) => isMyContent(it) && TODO_STATUSES.indexOf(it.status) !== -1);
+      const myTodosNonReview = myTodos.filter((it) => it.status !== '검수중');
       const myEvents = [];
       (APP.calendarEvents || []).forEach((e) => {
         if (e.calKey !== 'team') return;
@@ -6639,8 +6841,8 @@
       });
       myEvents.sort((a, b) => (a.e.startDate + (a.e.startTime || '')).localeCompare(b.e.startDate + (b.e.startTime || '')));
       const todayEvs = myEvents.filter((x) => x.isToday);
-      const totalAlerts = myIssues.length + myTodos.length + todayEvs.length;
-      return { myIssues, myTodos, myEvents, todayEvs, totalAlerts };
+      const totalAlerts = reviewCards.length + myIssues.length + myTodosNonReview.length + todayEvs.length;
+      return { reviewCards, myIssues, myTodos, myTodosNonReview, myEvents, todayEvs, totalAlerts };
     }
     function renderSidebarUserCard() {
       const wrap = document.getElementById('sbUserWrap');
@@ -6653,6 +6855,9 @@
         : esc(u.nick || (u.name ? u.name.slice(0, 1) : '?'));
 
       const rows = [];
+      if (notif.reviewCards.length > 0) {
+        rows.push(`<button type="button" class="sb-issue-row" onclick="openMyNotifModal()"><span class="sb-issue-l"><i class="sb-issue-dot" style="background:#a78bfa;"></i>밴드 검수 대기</span><span class="sb-issue-cnt" style="color:#ddd6fe;">${notif.reviewCards.length}건</span></button>`);
+      }
       if (notif.todayEvs.length > 0) {
         const firstIso = notif.todayEvs[0].e.startDate || localTodayIso();
         rows.push(`<button type="button" class="sb-issue-row" onclick="jumpToSchedDate('${firstIso}')"><span class="sb-issue-l"><i class="sb-issue-dot" style="background:#60a5fa;"></i>오늘 내 일정</span><span class="sb-issue-cnt" style="color:#93c5fd;">${notif.todayEvs.length}건</span></button>`);
@@ -6663,8 +6868,8 @@
       if (notif.myIssues.length > 0) {
         rows.push(`<button type="button" class="sb-issue-row" onclick="openMyNotifModal()"><span class="sb-issue-l"><i class="sb-issue-dot" style="background:#fb7185;"></i>내 확인 필요</span><span class="sb-issue-cnt" style="color:#fda4af;">${notif.myIssues.length}건</span></button>`);
       }
-      if (notif.myTodos.length > 0) {
-        rows.push(`<button type="button" class="sb-issue-row" onclick="openMyBizItems()"><span class="sb-issue-l"><i class="sb-issue-dot" style="background:#fbbf24;"></i>내 진행·대기</span><span class="sb-issue-cnt" style="color:#fcd34d;">${notif.myTodos.length}건</span></button>`);
+      if (notif.myTodosNonReview.length > 0) {
+        rows.push(`<button type="button" class="sb-issue-row" onclick="openMyBizItems()"><span class="sb-issue-l"><i class="sb-issue-dot" style="background:#fbbf24;"></i>내 진행·대기</span><span class="sb-issue-cnt" style="color:#fcd34d;">${notif.myTodosNonReview.length}건</span></button>`);
       }
 
       const subLine = (!AUTH_BOOT.authEnabled && IS_GAS)
@@ -6691,8 +6896,8 @@
             ${rows.length ? rows.join('') : '<div class="sb-issue-ok">✓ 현재 확인 필요한 내 이슈 없음</div>'}
           </div>
         </div>`;
-      if (alertCnt > 0 && !_didShowNotifNudge) {
-        setTimeout(() => maybeShowNotifNudge(notif), 450);
+      if (alertCnt > 0) {
+        setTimeout(() => maybeShowNotifNudge(computeMyNotifications()), 450);
       }
     }
     function openMyBizItems() {
@@ -6719,18 +6924,60 @@
       const active = Boolean(CURRENT_USER && CURRENT_USER.name && fo.value === CURRENT_USER.name);
       btn.classList.toggle('active', active);
     }
-    const NOTIF_NUDGE_HIDE_KEY = 'JEFERI_NOTIF_NUDGE_HIDE_DATE_V1';
+    const NOTIF_NUDGE_HIDE_KEY = 'JEFERI_NOTIF_NUDGE_HIDE_STATE_V2';
+    const NOTIF_NUDGE_LEGACY_KEY = 'JEFERI_NOTIF_NUDGE_HIDE_DATE_V1';
+    const LAST_SEEN_REVIEWS_KEY = 'JEFERI_LAST_SEEN_REVIEW_IDS_V1';
     let _didShowNotifNudge = false;
+    let _lastAlertedNewReviewSig = '';
     let _notifNudgeTimer = null;
-    function isNotifNudgeHiddenToday() {
+
+    function getNotifNudgeHideState() {
+      const today = localTodayIso();
       try {
-        return localStorage.getItem(NOTIF_NUDGE_HIDE_KEY) === localTodayIso();
-      } catch (e) { return false; }
+        const raw = localStorage.getItem(NOTIF_NUDGE_HIDE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.date === today) {
+            return { hiddenToday: true, seenIds: new Set(Array.isArray(parsed.seenIds) ? parsed.seenIds : []) };
+          }
+        }
+        if (localStorage.getItem(NOTIF_NUDGE_LEGACY_KEY) === today) {
+          return { hiddenToday: true, seenIds: new Set() };
+        }
+      } catch (e) {}
+      return { hiddenToday: false, seenIds: new Set() };
     }
     function setNotifNudgeHiddenToday(hide) {
       try {
-        if (hide) localStorage.setItem(NOTIF_NUDGE_HIDE_KEY, localTodayIso());
-        else localStorage.removeItem(NOTIF_NUDGE_HIDE_KEY);
+        if (hide) {
+          const seenIds = getBandReviewCards().map((c) => c.uid);
+          localStorage.setItem(NOTIF_NUDGE_HIDE_KEY, JSON.stringify({ date: localTodayIso(), seenIds }));
+          localStorage.removeItem(NOTIF_NUDGE_LEGACY_KEY);
+        } else {
+          localStorage.removeItem(NOTIF_NUDGE_HIDE_KEY);
+          localStorage.removeItem(NOTIF_NUDGE_LEGACY_KEY);
+        }
+      } catch (e) {}
+    }
+    function getLastSeenReviewIds() {
+      try {
+        const raw = localStorage.getItem(LAST_SEEN_REVIEWS_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return new Set(arr);
+        }
+      } catch (e) {}
+      return null;
+    }
+    function markCurrentReviewsSeen(cards) {
+      try {
+        const ids = (cards || getBandReviewCards()).map((c) => c.uid);
+        localStorage.setItem(LAST_SEEN_REVIEWS_KEY, JSON.stringify(ids));
+        const st = getNotifNudgeHideState();
+        if (st.hiddenToday) {
+          const merged = Array.from(new Set([...Array.from(st.seenIds), ...ids]));
+          localStorage.setItem(NOTIF_NUDGE_HIDE_KEY, JSON.stringify({ date: localTodayIso(), seenIds: merged }));
+        }
       } catch (e) {}
     }
     function dismissNotifNudge(saveHideFromChk) {
@@ -6746,7 +6993,7 @@
       setNotifNudgeHiddenToday(Boolean(checked));
       if (checked) {
         dismissNotifNudge(false);
-        toast('오늘 하루 업무 알림 팝업을 표시하지 않습니다.');
+        toast('오늘 하루 알림 팝업을 숨깁니다. (새 밴드 검수 등록 시 다시 알려드립니다)');
       }
     }
     function positionNotifNudgeBubble() {
@@ -6761,42 +7008,83 @@
       return true;
     }
     function maybeShowNotifNudge(n) {
-      if (_didShowNotifNudge || !n || !n.totalAlerts || typeof document.querySelector !== 'function') return;
-      if (isNotifNudgeHiddenToday()) { _didShowNotifNudge = true; return; }
+      if (!n || !n.totalAlerts || typeof document.querySelector !== 'function') return;
       if (typeof window !== 'undefined' && window.innerWidth <= 920) return;
       const authGate = document.getElementById('authGate');
       if (authGate && authGate.classList.contains('open')) return;
+
+      const hideSt = getNotifNudgeHideState();
+      const reviewCards = n.reviewCards || [];
+      const newReviews = hideSt.hiddenToday ? reviewCards.filter((c) => !hideSt.seenIds.has(c.uid)) : [];
+      const isOverrideNewReview = hideSt.hiddenToday && newReviews.length > 0;
+
+      if (hideSt.hiddenToday && !isOverrideNewReview) {
+        _didShowNotifNudge = true;
+        return;
+      }
+      if (isOverrideNewReview) {
+        const sig = newReviews.map((c) => c.uid).sort().join('|');
+        if (_lastAlertedNewReviewSig === sig) return;
+        _lastAlertedNewReviewSig = sig;
+      } else if (_didShowNotifNudge) {
+        return;
+      }
+
       const bell = document.querySelector('#sbUserWrap .sb-bell-btn');
       const bubble = document.getElementById('sbNudgeBubble');
       if (!bell || !bubble) return;
       const rect = bell.getBoundingClientRect();
       if (!rect || (rect.width === 0 && rect.height === 0)) return;
       _didShowNotifNudge = true;
+
       bell.classList.remove('ring-once');
       void bell.offsetWidth;
       bell.classList.add('ring-once');
 
-      const parts = [];
-      if (n.myIssues.length) parts.push(`확인필요 ${n.myIssues.length}`);
-      if (n.myTodos.length) parts.push(`진행중 ${n.myTodos.length}`);
-      if (n.myEvents.length) parts.push(`일정 ${n.myEvents.length}`);
-
-      bubble.innerHTML = `
-        <div class="sb-nudge-top">
-          <span>🔔 확인할 내 업무 ${n.totalAlerts}건</span>
-          ${parts.length ? `<span class="sb-nudge-meta">${esc(parts.join(' · '))}</span>` : ''}
-        </div>
-        <div class="sb-nudge-text">오늘 확인이 필요한 내 콘텐츠와 예정 일정이 있습니다.</div>
-        <div class="sb-nudge-acts">
-          <label class="sb-nudge-hide-lbl">
-            <input type="checkbox" id="sbNudgeHideTodayChk" onchange="onToggleNotifHideToday(this.checked)">
-            <span>오늘 더 이상 안 보기</span>
-          </label>
-          <div class="sb-nudge-btns">
-            <button type="button" class="sb-nudge-btn" onclick="dismissNotifNudge(true);openMyNotifModal();">지금 확인하기</button>
-            <button type="button" class="sb-nudge-close" onclick="dismissNotifNudge(true)">닫기</button>
+      bubble.classList.toggle('is-new-review', isOverrideNewReview);
+      if (isOverrideNewReview) {
+        const firstTitle = newReviews[0].title || '새 밴드 검수 영상';
+        const previewLine = newReviews.length > 1 ? `🎬 ${firstTitle} 외 ${newReviews.length - 1}건` : `🎬 ${firstTitle}`;
+        bubble.innerHTML = `
+          <div class="sb-nudge-top">
+            <span>🟣 새 밴드 검수 요청 ${newReviews.length}건 등록!</span>
+            <span class="sb-nudge-new-tag">NEW</span>
           </div>
-        </div>`;
+          <div class="sb-nudge-preview" title="${esc(firstTitle)}">${esc(previewLine)}</div>
+          <div class="sb-nudge-text">'오늘 더 이상 안 보기' 중에도 새 검수 영상이 올라와 다시 알려드립니다.</div>
+          <div class="sb-nudge-acts">
+            <label class="sb-nudge-hide-lbl">
+              <input type="checkbox" id="sbNudgeHideTodayChk" onchange="onToggleNotifHideToday(this.checked)">
+              <span>오늘 더 이상 안 보기</span>
+            </label>
+            <div class="sb-nudge-btns">
+              <button type="button" class="sb-nudge-btn" onclick="dismissNotifNudge(true);openMyNotifModal();">검수 바로 확인</button>
+              <button type="button" class="sb-nudge-close" onclick="dismissNotifNudge(true)">닫기</button>
+            </div>
+          </div>`;
+      } else {
+        const parts = [];
+        if (reviewCards.length) parts.push(`검수 ${reviewCards.length}`);
+        if (n.myIssues.length) parts.push(`확인필요 ${n.myIssues.length}`);
+        if (n.myTodosNonReview.length) parts.push(`진행중 ${n.myTodosNonReview.length}`);
+        if (n.myEvents.length) parts.push(`일정 ${n.myEvents.length}`);
+        bubble.innerHTML = `
+          <div class="sb-nudge-top">
+            <span>🔔 확인할 내 업무 ${n.totalAlerts}건</span>
+            ${parts.length ? `<span class="sb-nudge-meta">${esc(parts.join(' · '))}</span>` : ''}
+          </div>
+          <div class="sb-nudge-text">${reviewCards.length ? '최우선 확인이 필요한 밴드 검수 대기 항목과 내 업무가 있습니다.' : '오늘 확인이 필요한 내 콘텐츠와 예정 일정이 있습니다.'}</div>
+          <div class="sb-nudge-acts">
+            <label class="sb-nudge-hide-lbl">
+              <input type="checkbox" id="sbNudgeHideTodayChk" onchange="onToggleNotifHideToday(this.checked)">
+              <span>오늘 더 이상 안 보기</span>
+            </label>
+            <div class="sb-nudge-btns">
+              <button type="button" class="sb-nudge-btn" onclick="dismissNotifNudge(true);openMyNotifModal();">지금 확인하기</button>
+              <button type="button" class="sb-nudge-close" onclick="dismissNotifNudge(true)">닫기</button>
+            </div>
+          </div>`;
+      }
 
       positionNotifNudgeBubble();
       bubble.classList.add('show');
@@ -6809,11 +7097,66 @@
     }
 
     function openMyNotifModal() {
-      dismissNotifNudge();
+      dismissNotifNudge(false);
       const u = CURRENT_USER || { name: '팀원', nick: '' };
       const n = computeMyNotifications();
+      const prevSeen = getLastSeenReviewIds();
       document.getElementById('myNotifTitle').textContent = `${u.name || u.nick}님의 업무 알림 (${n.totalAlerts}건)`;
       const secs = [];
+
+      // 1순위: 밴드 검수 대기 최우선 스포트라이트
+      if (n.reviewCards.length) {
+        secs.push(`
+          <div class="notif-review-spotlight">
+            <div class="notif-rs-head">
+              <div class="notif-rs-title">
+                <span class="notif-rs-pbadge">최우선 검수</span>
+                <span>🟣 밴드 검수 대기 중 (${n.reviewCards.length}건)</span>
+              </div>
+              <span class="notif-rs-sub">가장 최근 업로드 순 · 바로 검수 확인</span>
+            </div>
+            <div class="notif-rs-list">
+              ${n.reviewCards.map((c) => {
+                const isBrandNew = Boolean((prevSeen && !prevSeen.has(c.uid)) || c.ageDays === 0);
+                const ageCls = c.ageDays === 0 ? 'brandnew' : (c.ageDays === 1 ? 'fresh' : (c.ageDays <= 3 ? 'warn' : 'urgent'));
+                const ageLbl = c.ageDays === 0 ? '오늘 등록' : (c.ageDays <= 3 ? `D+${c.ageDays}` : `D+${c.ageDays} 지연`);
+                const bm = c.biz ? getBizBadgeMeta(c.biz) : null;
+                const metaParts = [];
+                if (bm && bm.short) metaParts.push(bm.short);
+                if (c.owner) metaParts.push(c.owner);
+                if (c.date) metaParts.push(fmtDate(c.date));
+                const metaStr = metaParts.join(' · ') || '밴드 검수';
+                const thumbHtml = c.thumbUrl
+                  ? `<img src="${esc(c.thumbUrl)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none';">`
+                  : '<span>BAND</span>';
+                const detailClick = c.kind === 'INBOX'
+                  ? `closeMyNotifModal();openModalFromBandInbox(${c.rowNum})`
+                  : `closeMyNotifModal();openModal(${c.rowNum})`;
+                const goBtn = c.bandUrl
+                  ? `<a class="notif-rs-go" href="${esc(c.bandUrl)}" target="_blank" rel="noopener noreferrer">밴드 검수 ↗</a>`
+                  : `<button type="button" class="notif-rs-go" onclick="${detailClick}">검수 확인</button>`;
+                return `
+                  <div class="notif-rs-item ${isBrandNew ? 'is-brand-new' : ''}">
+                    <div class="notif-rs-thumb">
+                      ${isBrandNew ? '<span class="notif-rs-new-rib">NEW</span>' : ''}
+                      ${thumbHtml}
+                    </div>
+                    <div class="notif-rs-info">
+                      <div class="notif-rs-top">
+                        <span class="notif-rs-age ${ageCls}">${ageLbl}</span>
+                        <div class="notif-rs-name" title="${esc(c.title)}">${esc(c.title)}</div>
+                      </div>
+                      <div class="notif-rs-meta">${esc(metaStr)}</div>
+                    </div>
+                    <div class="notif-rs-acts">
+                      ${goBtn}
+                      <button type="button" class="notif-rs-dtl" onclick="${detailClick}">상세</button>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>`);
+      }
 
       if (n.myIssues.length) {
         secs.push(`
@@ -6829,14 +7172,14 @@
             </div>
           </div>`);
       }
-      if (n.myTodos.length) {
+      if (n.myTodosNonReview.length) {
         secs.push(`
           <div>
-            <div class="notif-sec-title"><span>내 진행중 · 탑재대기 콘텐츠</span><span style="color:var(--warn);">${n.myTodos.length}건</span></div>
+            <div class="notif-sec-title"><span>내 진행중 · 탑재대기 콘텐츠</span><span style="color:var(--warn);">${n.myTodosNonReview.length}건</span></div>
             <div class="notif-list">
-              ${n.myTodos.slice(0, 15).map((it) => {
+              ${n.myTodosNonReview.slice(0, 15).map((it) => {
                 const stLbl = it.status === '개발완료' ? '탑재대기' : it.status;
-                const bCls = it.status === '개발완료' ? 'b-purple' : (it.status === '검수중' ? 'b-info' : 'b-warn');
+                const bCls = it.status === '개발완료' ? 'b-purple' : 'b-warn';
                 const ttl = it.topic + (it.subtopic ? ' · ' + it.subtopic : '');
                 return `
                 <div class="notif-row-v2" title="${esc(ttl)}" onclick="closeMyNotifModal();openModal(${it.rowNum})">
@@ -6865,6 +7208,7 @@
       if (!secs.length) {
         secs.push('<div style="text-align:center;padding:32px 12px;color:var(--muted);font-size:14px;">현재 확인이 필요한 내 이슈가 없습니다. 👍</div>');
       }
+      markCurrentReviewsSeen(n.reviewCards);
       document.getElementById('myNotifBody').innerHTML = secs.join('');
       document.getElementById('myNotifModalBg').classList.add('open');
     }
@@ -8245,14 +8589,6 @@
       const vpMode = getDashViewportMode();
       const isMob = vpMode === 'mobile';
       const isLand = vpMode === 'landscape';
-      const todayIso = localTodayIso();
-      const todayMs = Date.parse(todayIso + 'T00:00:00');
-      const calcAgeDays = (iso) => {
-        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return 0;
-        const ms = Date.parse(iso + 'T00:00:00');
-        if (!isFinite(ms) || !isFinite(todayMs)) return 0;
-        return Math.max(0, Math.floor((todayMs - ms) / 86400000));
-      };
       const ageBadgeHtml = (days) => {
         if (days <= 0) return '<span class="br-age fresh">오늘</span>';
         if (days === 1) return '<span class="br-age fresh">D+1</span>';
@@ -8260,97 +8596,12 @@
         return `<span class="br-age urgent">D+${days} 지연</span>`;
       };
 
-      const cards = [];
-      const linkedBandUrls = new Set();
-
-      // 수집함에서 밴드 게시글 실제 등록일·시각 매핑 (최신 업로드 순 정렬 및 경과일 계산)
-      const bandMetaByUrl = {};
-      const bandMetaByRow = {};
-      const extractBandTs = (x, dIso) => {
-        const c = String((x && x.collectedAt) || '').trim();
-        const tm = c.match(/\d{2}:\d{2}(?::\d{2})?/);
-        const hhmm = tm ? tm[0] : '00:00:00';
-        return (dIso || '0000-00-00') + ' ' + hhmm;
-      };
-      (APP.inbox || []).forEach((x) => {
-        if (!x || String(x.source || '').indexOf('밴드') === -1) return;
-        const dIso = (x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date))
-          ? x.date
-          : (/^\d{4}-\d{2}-\d{2}/.test(String(x.collectedAt || '')) ? String(x.collectedAt).slice(0, 10) : '');
-        if (!dIso) return;
-        const ts = extractBandTs(x, dIso);
-        const meta = { date: dIso, ts, inboxRowNum: Number(x.rowNum) || 0 };
-        if (x.link && (!bandMetaByUrl[x.link] || ts > bandMetaByUrl[x.link].ts || (ts === bandMetaByUrl[x.link].ts && meta.inboxRowNum > bandMetaByUrl[x.link].inboxRowNum))) {
-          bandMetaByUrl[x.link] = meta;
-        }
-        const rm = String(x.matchInfo || '').match(/(\d+)행/);
-        if (rm) {
-          const rn = Number(rm[1]);
-          if (rn && (!bandMetaByRow[rn] || ts > bandMetaByRow[rn].ts || (ts === bandMetaByRow[rn].ts && meta.inboxRowNum > bandMetaByRow[rn].inboxRowNum))) {
-            bandMetaByRow[rn] = meta;
-          }
-        }
-      });
-
-      // 1) 이미 연결/등록된 검수중(90%) 콘텐츠
-      getYearItems().filter((it) => it.status === '검수중').forEach((it) => {
-        if (it.bandUrl) linkedBandUrls.add(it.bandUrl);
-        const bMeta = (it.bandUrl && bandMetaByUrl[it.bandUrl]) || bandMetaByRow[it.rowNum] || null;
-        const dt = (bMeta && bMeta.date) || it.uploadDate || it.shootDate || '';
-        const sortTs = (bMeta && bMeta.ts) || ((dt || '0000-00-00') + ' 00:00:00');
-        const title = it.subtopic
-          ? `${it.topic} — ${it.episode && it.episode !== '0' ? it.episode + '차시 · ' : ''}${it.subtopic}`
-          : it.topic;
-        cards.push({
-          kind: 'MASTER',
-          rowNum: it.rowNum,
-          inboxRowNum: (bMeta && bMeta.inboxRowNum) || 0,
-          biz: it.biz,
-          owner: it.owner || '',
-          date: dt,
-          sortTs,
-          ageDays: calcAgeDays(dt),
-          title,
-          bandUrl: it.bandUrl || '',
-          thumbUrl: it.thumbUrl || '',
-        });
-      });
-
-      // 2) 아직 미연결된 확인 필요(신규) 네이버 밴드 글
-      (APP.inbox || []).filter((x) => (x.status === '신규' || x.status === '반영대기') && String(x.source || '').indexOf('밴드') !== -1).forEach((x) => {
-        if (x.link && linkedBandUrls.has(x.link)) return;
-        const dt = (x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date))
-          ? x.date
-          : (/^\d{4}-\d{2}-\d{2}/.test(String(x.collectedAt || '')) ? String(x.collectedAt).slice(0, 10) : '');
-        cards.push({
-          kind: 'INBOX',
-          rowNum: x.rowNum,
-          inboxRowNum: Number(x.rowNum) || 0,
-          biz: x.biz || '',
-          owner: x.owner || '',
-          date: dt,
-          sortTs: extractBandTs(x, dt),
-          ageDays: calcAgeDays(dt),
-          title: x.rawTitle || x.topic || '(제목 없음)',
-          bandUrl: x.link || '',
-          thumbUrl: x.thumbUrl || '',
-        });
-      });
-
+      const cards = getBandReviewCards();
       if (!cards.length) {
         box.style.display = 'none';
         box.innerHTML = '';
         return;
       }
-
-      // 가장 최근에 밴드에 올라온 콘텐츠가 가장 왼쪽에 위치 (최신 등록일·시각 내림차순)
-      cards.sort((a, b) => {
-        const ta = String(a.sortTs || a.date || '');
-        const tb = String(b.sortTs || b.date || '');
-        if (tb !== ta) return tb.localeCompare(ta);
-        if ((b.inboxRowNum || 0) !== (a.inboxRowNum || 0)) return (b.inboxRowNum || 0) - (a.inboxRowNum || 0);
-        return (b.rowNum || 0) - (a.rowNum || 0);
-      });
 
       const newCnt = cards.filter((c) => c.kind === 'INBOX').length;
       const cntLabel = `총 ${cards.length}건`;
