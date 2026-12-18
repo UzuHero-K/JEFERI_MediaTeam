@@ -4204,15 +4204,24 @@
     }
     .sb-nudge-meta { font-size: 11px; font-weight: 700; color: #cbd5e1; white-space: nowrap; }
     .sb-nudge-text { font-size: 12.2px; color: #e2e8f0; white-space: nowrap; }
-    .sb-nudge-acts { display: flex; gap: 6px; }
+    .sb-nudge-acts { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 2px; }
+    .sb-nudge-hide-lbl {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11.2px; font-weight: 600; color: #cbd5e1; cursor: pointer;
+      white-space: nowrap; user-select: none;
+    }
+    .sb-nudge-hide-lbl input { width: 13px; height: 13px; margin: 0; accent-color: #ef4444; cursor: pointer; }
+    .sb-nudge-btns { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .sb-nudge-btn {
-      flex: 1; border: none; background: #ef4444; color: #fff; font-size: 11.8px; font-weight: 800;
+      border: none; background: #ef4444; color: #fff; font-size: 11.8px; font-weight: 800;
       padding: 6px 12px; border-radius: 7px; cursor: pointer; font-family: inherit; white-space: nowrap;
     }
+    .sb-nudge-btn:hover { background: #dc2626; }
     .sb-nudge-close {
       border: 1px solid #475569; background: transparent; color: #cbd5e1; font-size: 11.5px; font-weight: 700;
       padding: 5px 11px; border-radius: 7px; cursor: pointer; font-family: inherit; white-space: nowrap;
     }
+    .sb-nudge-close:hover { border-color: #94a3b8; color: #fff; }
 
     /* #6 & #13 인앱 전용 확인 팝업 & 시리즈 일괄 변경 모달 + #14 미세 저장 배지 */
     .app-cfm-bg {
@@ -6710,19 +6719,58 @@
       const active = Boolean(CURRENT_USER && CURRENT_USER.name && fo.value === CURRENT_USER.name);
       btn.classList.toggle('active', active);
     }
+    const NOTIF_NUDGE_HIDE_KEY = 'JEFERI_NOTIF_NUDGE_HIDE_DATE_V1';
     let _didShowNotifNudge = false;
     let _notifNudgeTimer = null;
-    function dismissNotifNudge() {
+    function isNotifNudgeHiddenToday() {
+      try {
+        return localStorage.getItem(NOTIF_NUDGE_HIDE_KEY) === localTodayIso();
+      } catch (e) { return false; }
+    }
+    function setNotifNudgeHiddenToday(hide) {
+      try {
+        if (hide) localStorage.setItem(NOTIF_NUDGE_HIDE_KEY, localTodayIso());
+        else localStorage.removeItem(NOTIF_NUDGE_HIDE_KEY);
+      } catch (e) {}
+    }
+    function dismissNotifNudge(saveHideFromChk) {
       clearTimeout(_notifNudgeTimer);
+      if (saveHideFromChk) {
+        const chk = document.getElementById('sbNudgeHideTodayChk');
+        if (chk && chk.checked) setNotifNudgeHiddenToday(true);
+      }
       const b = document.getElementById('sbNudgeBubble');
       if (b) b.classList.remove('show');
     }
+    function onToggleNotifHideToday(checked) {
+      setNotifNudgeHiddenToday(Boolean(checked));
+      if (checked) {
+        dismissNotifNudge(false);
+        toast('오늘 하루 업무 알림 팝업을 표시하지 않습니다.');
+      }
+    }
+    function positionNotifNudgeBubble() {
+      if (typeof document.querySelector !== 'function') return false;
+      const bell = document.querySelector('#sbUserWrap .sb-bell-btn');
+      const bubble = document.getElementById('sbNudgeBubble');
+      if (!bell || !bubble) return false;
+      const rect = bell.getBoundingClientRect();
+      if (!rect || (rect.width === 0 && rect.height === 0)) return false;
+      bubble.style.left = Math.round(rect.right + 14) + 'px';
+      bubble.style.top = Math.max(12, Math.round(rect.top - 10)) + 'px';
+      return true;
+    }
     function maybeShowNotifNudge(n) {
       if (_didShowNotifNudge || !n || !n.totalAlerts || typeof document.querySelector !== 'function') return;
+      if (isNotifNudgeHiddenToday()) { _didShowNotifNudge = true; return; }
       if (typeof window !== 'undefined' && window.innerWidth <= 920) return;
-      const bell = document.querySelector('#sbUserCard .sb-bell-btn');
+      const authGate = document.getElementById('authGate');
+      if (authGate && authGate.classList.contains('open')) return;
+      const bell = document.querySelector('#sbUserWrap .sb-bell-btn');
       const bubble = document.getElementById('sbNudgeBubble');
       if (!bell || !bubble) return;
+      const rect = bell.getBoundingClientRect();
+      if (!rect || (rect.width === 0 && rect.height === 0)) return;
       _didShowNotifNudge = true;
       bell.classList.remove('ring-once');
       void bell.offsetWidth;
@@ -6740,16 +6788,24 @@
         </div>
         <div class="sb-nudge-text">오늘 확인이 필요한 내 콘텐츠와 예정 일정이 있습니다.</div>
         <div class="sb-nudge-acts">
-          <button type="button" class="sb-nudge-btn" onclick="dismissNotifNudge();openMyNotifModal();">지금 확인하기</button>
-          <button type="button" class="sb-nudge-close" onclick="dismissNotifNudge()">닫기</button>
+          <label class="sb-nudge-hide-lbl">
+            <input type="checkbox" id="sbNudgeHideTodayChk" onchange="onToggleNotifHideToday(this.checked)">
+            <span>오늘 더 이상 안 보기</span>
+          </label>
+          <div class="sb-nudge-btns">
+            <button type="button" class="sb-nudge-btn" onclick="dismissNotifNudge(true);openMyNotifModal();">지금 확인하기</button>
+            <button type="button" class="sb-nudge-close" onclick="dismissNotifNudge(true)">닫기</button>
+          </div>
         </div>`;
 
-      const rect = bell.getBoundingClientRect();
-      bubble.style.left = Math.round(rect.right + 14) + 'px';
-      bubble.style.top = Math.max(12, Math.round(rect.top - 10)) + 'px';
+      positionNotifNudgeBubble();
       bubble.classList.add('show');
-      clearTimeout(_notifNudgeTimer);
-      _notifNudgeTimer = setTimeout(dismissNotifNudge, 9000);
+    }
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', () => {
+        const bubble = document.getElementById('sbNudgeBubble');
+        if (bubble && bubble.classList.contains('show')) positionNotifNudgeBubble();
+      });
     }
 
     function openMyNotifModal() {
@@ -8207,23 +8263,31 @@
       const cards = [];
       const linkedBandUrls = new Set();
 
-      // 수집함에서 밴드 게시글 실제 등록일 매핑 (촬영일자가 아닌 밴드 검수 요청일 기준 경과일 계산)
-      const bandDateByUrl = {};
-      const bandDateByRow = {};
+      // 수집함에서 밴드 게시글 실제 등록일·시각 매핑 (최신 업로드 순 정렬 및 경과일 계산)
+      const bandMetaByUrl = {};
+      const bandMetaByRow = {};
+      const extractBandTs = (x, dIso) => {
+        const c = String((x && x.collectedAt) || '').trim();
+        const tm = c.match(/\d{2}:\d{2}(?::\d{2})?/);
+        const hhmm = tm ? tm[0] : '00:00:00';
+        return (dIso || '0000-00-00') + ' ' + hhmm;
+      };
       (APP.inbox || []).forEach((x) => {
         if (!x || String(x.source || '').indexOf('밴드') === -1) return;
         const dIso = (x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date))
           ? x.date
           : (/^\d{4}-\d{2}-\d{2}/.test(String(x.collectedAt || '')) ? String(x.collectedAt).slice(0, 10) : '');
         if (!dIso) return;
-        if (x.link && (!bandDateByUrl[x.link] || dIso > bandDateByUrl[x.link])) {
-          bandDateByUrl[x.link] = dIso;
+        const ts = extractBandTs(x, dIso);
+        const meta = { date: dIso, ts, inboxRowNum: Number(x.rowNum) || 0 };
+        if (x.link && (!bandMetaByUrl[x.link] || ts > bandMetaByUrl[x.link].ts || (ts === bandMetaByUrl[x.link].ts && meta.inboxRowNum > bandMetaByUrl[x.link].inboxRowNum))) {
+          bandMetaByUrl[x.link] = meta;
         }
         const rm = String(x.matchInfo || '').match(/(\d+)행/);
         if (rm) {
           const rn = Number(rm[1]);
-          if (rn && (!bandDateByRow[rn] || dIso > bandDateByRow[rn])) {
-            bandDateByRow[rn] = dIso;
+          if (rn && (!bandMetaByRow[rn] || ts > bandMetaByRow[rn].ts || (ts === bandMetaByRow[rn].ts && meta.inboxRowNum > bandMetaByRow[rn].inboxRowNum))) {
+            bandMetaByRow[rn] = meta;
           }
         }
       });
@@ -8231,40 +8295,45 @@
       // 1) 이미 연결/등록된 검수중(90%) 콘텐츠
       getYearItems().filter((it) => it.status === '검수중').forEach((it) => {
         if (it.bandUrl) linkedBandUrls.add(it.bandUrl);
-        const bandDt = (it.bandUrl && bandDateByUrl[it.bandUrl]) || bandDateByRow[it.rowNum] || '';
-        const dt = bandDt || it.uploadDate || it.shootDate || '';
+        const bMeta = (it.bandUrl && bandMetaByUrl[it.bandUrl]) || bandMetaByRow[it.rowNum] || null;
+        const dt = (bMeta && bMeta.date) || it.uploadDate || it.shootDate || '';
+        const sortTs = (bMeta && bMeta.ts) || ((dt || '0000-00-00') + ' 00:00:00');
         const title = it.subtopic
           ? `${it.topic} — ${it.episode && it.episode !== '0' ? it.episode + '차시 · ' : ''}${it.subtopic}`
           : it.topic;
         cards.push({
           kind: 'MASTER',
           rowNum: it.rowNum,
+          inboxRowNum: (bMeta && bMeta.inboxRowNum) || 0,
           biz: it.biz,
           owner: it.owner || '',
           date: dt,
+          sortTs,
           ageDays: calcAgeDays(dt),
           title,
           bandUrl: it.bandUrl || '',
           thumbUrl: it.thumbUrl || '',
-          sortKey: '1_' + (dt || '0000-00-00') + '_' + String(it.rowNum).padStart(6, '0'),
         });
       });
 
       // 2) 아직 미연결된 확인 필요(신규) 네이버 밴드 글
       (APP.inbox || []).filter((x) => (x.status === '신규' || x.status === '반영대기') && String(x.source || '').indexOf('밴드') !== -1).forEach((x) => {
         if (x.link && linkedBandUrls.has(x.link)) return;
-        const dt = x.date || '';
+        const dt = (x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date))
+          ? x.date
+          : (/^\d{4}-\d{2}-\d{2}/.test(String(x.collectedAt || '')) ? String(x.collectedAt).slice(0, 10) : '');
         cards.push({
           kind: 'INBOX',
           rowNum: x.rowNum,
+          inboxRowNum: Number(x.rowNum) || 0,
           biz: x.biz || '',
           owner: x.owner || '',
           date: dt,
+          sortTs: extractBandTs(x, dt),
           ageDays: calcAgeDays(dt),
           title: x.rawTitle || x.topic || '(제목 없음)',
           bandUrl: x.link || '',
           thumbUrl: x.thumbUrl || '',
-          sortKey: '2_' + (dt || '0000-00-00') + '_' + String(x.rowNum).padStart(6, '0'),
         });
       });
 
@@ -8274,11 +8343,13 @@
         return;
       }
 
-      // 신규 먼저 → 경과일 오래된 순
+      // 가장 최근에 밴드에 올라온 콘텐츠가 가장 왼쪽에 위치 (최신 등록일·시각 내림차순)
       cards.sort((a, b) => {
-        if (a.kind !== b.kind) return a.kind === 'INBOX' ? -1 : 1;
-        if (b.ageDays !== a.ageDays) return b.ageDays - a.ageDays;
-        return b.rowNum - a.rowNum;
+        const ta = String(a.sortTs || a.date || '');
+        const tb = String(b.sortTs || b.date || '');
+        if (tb !== ta) return tb.localeCompare(ta);
+        if ((b.inboxRowNum || 0) !== (a.inboxRowNum || 0)) return (b.inboxRowNum || 0) - (a.inboxRowNum || 0);
+        return (b.rowNum || 0) - (a.rowNum || 0);
       });
 
       const newCnt = cards.filter((c) => c.kind === 'INBOX').length;
