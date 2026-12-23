@@ -10603,15 +10603,7 @@
       if (ps.editU) parts.push(`편집중 ${ps.editU}`);
       if (ps.planU) parts.push(`촬영예정 ${ps.planU}`);
       const txt = `[${groupKey}] 공정률 ${ps.progPct}% (총 ${ps.totU}편: ${parts.join(' · ')})`;
-      try {
-        navigator.clipboard.writeText(txt);
-        toast('보고용 진행 요약을 복사했습니다.');
-      } catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = txt; document.body.appendChild(ta); ta.select();
-        document.execCommand('copy'); document.body.removeChild(ta);
-        toast('보고용 진행 요약을 복사했습니다.');
-      }
+      copyTextSafe(txt, '보고용 진행 요약을 복사했습니다.');
     }
     function isGroupOpen(key, allDone) {
       if (key in openGroups) return openGroups[key];
@@ -12944,15 +12936,73 @@
       const drone = items.filter((x) => classifyReportBiz(x) === 'drone');
       const otherItems = items.filter((x) => classifyReportBiz(x) === 'other');
 
-      // 1) 교육영상자료개발
+      const sortReportDetailItems = (arr) => arr.slice().sort((a, b) => {
+        const ea = parseInt(String(a.episode || '').replace(/[^0-9]/g, ''), 10) || 0;
+        const eb = parseInt(String(b.episode || '').replace(/[^0-9]/g, ''), 10) || 0;
+        if (ea && eb && ea !== eb) return ea - eb;
+        if (ea && !eb) return -1;
+        if (!ea && eb) return 1;
+        const da = String(a.uploadDate || a.shootDate || '9999-99-99');
+        const db = String(b.uploadDate || b.shootDate || '9999-99-99');
+        if (da !== db) return da.localeCompare(db);
+        return (a.rowNum || 0) - (b.rowNum || 0);
+      });
+      const formatReportDetailLines = (arr, mode, headingKey) => {
+        if (!arr || !arr.length) return '';
+        const sorted = sortReportDetailItems(arr);
+        const lines = [];
+        sorted.forEach((r) => {
+          const epRaw = String(r.episode || '').trim();
+          const epPrefix = (epRaw && epRaw !== '0') ? `${epRaw}차시 · ` : '';
+          const cntSuffix = (Number(r.count) > 1 && mode !== 'edu') ? ` (${r.count}편)` : '';
+          let line = '';
+          if (mode === 'edu') {
+            const sub = String(r.subtopic || '').trim();
+            const base = sub || stripInst(r.topic) || String(r.topic || '').trim();
+            const hasEpInText = epRaw && (base.indexOf(epRaw + '차시') === 0 || base.indexOf(epRaw + '강') === 0);
+            line = (hasEpInText ? base : (epPrefix + base)) + (Number(r.count) > 1 ? ` (${r.count}편)` : '');
+          } else if (mode === 'res') {
+            const rawTopic = String(r.topic || '').trim();
+            const fmtTopic = rawTopic.indexOf('_') !== -1
+              ? rawTopic.replace(/^([^_]+)_(.+)$/, '$1($2)')
+              : rawTopic;
+            const sub = String(r.subtopic || '').trim();
+            if (fmtTopic && sub && sub !== rawTopic) line = `${fmtTopic} · ${sub}${cntSuffix}`;
+            else line = (sub || fmtTopic) + cntSuffix;
+          } else if (mode === 'col') {
+            const tRaw = String(r.topic || '').trim();
+            const tClean = tRaw.replace(/^\s*\[[^\]]*대입[^\]]*\]\s*/i, '').trim() || tRaw;
+            const instNm = String(r.subtopic || '').trim();
+            line = (epPrefix + tClean + (instNm && instNm !== tClean ? ` (${instNm})` : '')) + cntSuffix;
+          } else if (mode === 'live') {
+            const raw = String(r.subtopic || r.topic || '').trim();
+            line = (cleanLiveTitle(raw) || raw) + cntSuffix;
+          } else {
+            const sub = String(r.subtopic || '').trim();
+            const top = stripInst(r.topic) || String(r.topic || '').trim();
+            const base = sub || top;
+            const hasEpInText = epRaw && (base.indexOf(epRaw + '차시') === 0 || base.indexOf(epRaw + '강') === 0);
+            line = (hasEpInText ? base : (epPrefix + base)) + cntSuffix;
+          }
+          line = String(line || '').trim();
+          if (line) lines.push(line);
+        });
+        if (!lines.length) return '';
+        if (mode === 'generic' && sorted.length === 1 && headingKey && lines[0].replace(/\s+/g, '') === String(headingKey).replace(/\s+/g, '')) {
+          return '';
+        }
+        return '\n' + lines.map((ln) => '    ' + ln).join('\n');
+      };
+
+      // 1) 교육영상자료개발 (모든 차시 전체 나열)
       const eduG = {}; edu.forEach((r) => { const k = stripInst(r.topic) || r.subtopic || r.biz; (eduG[k] = eduG[k] || []).push(r); });
       const eduTot = edu.reduce((s, x) => s + x.count, 0);
       const eduTxt = sortReportEntries(Object.keys(eduG).map((k) => ({
         arr: eduG[k],
-        text: `▪ ${k}(총 ${eduG[k].reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(eduG[k], 'edu')}`,
-      }))).join('\n') || '(실적 없음)';
+        text: `▪ ${k}(총 ${eduG[k].reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(eduG[k], 'edu')}${formatReportDetailLines(eduG[k], 'edu', k)}`,
+      }))).join('\n\n') || '(실적 없음)';
 
-      // 2) 수업영상 · 연구학교 · 연구대회 · 수석교사
+      // 2) 수업영상 · 연구학교 · 연구대회 · 수석교사 (정식 학교명 및 모든 항목 나열)
       const resG = {}; res.forEach((r) => {
         const k = getResReportGroupLabel(r, yr);
         (resG[k] = resG[k] || []).push(r);
@@ -12960,30 +13010,28 @@
       const resTot = res.reduce((s, x) => s + x.count, 0);
       const resTxt = sortReportEntries(Object.keys(resG).map((k) => ({
         arr: resG[k],
-        text: `▪ ${k}(총 ${resG[k].reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(resG[k], 'video')}`,
-      }))).join('\n') || '(실적 없음)';
+        text: `▪ ${k}(총 ${resG[k].reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(resG[k], 'video')}${formatReportDetailLines(resG[k], 'res', k)}`,
+      }))).join('\n\n') || '(실적 없음)';
       const hasClassVideoBiz = res.some((x) => /수업영상|수석교사/.test(x.biz || ''));
       const resGoalTitle = hasClassVideoBiz ? '수업영상 · 연구학교\n촬영·편집' : '연구학교 실증수업 촬영·편집';
 
-      // 3) 도내 교육기관 영상자료 제작 (대입정보TV + 도내영상자료 · 유튜브 생중계 1건 통합 + 다국어/시리즈 통합)
+      // 3) 도내 교육기관 영상자료 제작 (대입정보TV + 도내영상자료 · 유튜브 생중계 · 모든 세부 항목 나열)
       const extTot = ext.reduce((s, x) => s + x.count, 0);
       const extP = [];
       if (col.length) {
         const colName = col[0].biz || '대입정보TV';
         extP.push({
           arr: col,
-          text: `▪ ${colName}-대입 입시전략(총 ${col.reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(col, 'video')}`,
+          text: `▪ ${colName}-대입 입시전략(총 ${col.reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(col, 'video')}${formatReportDetailLines(col, 'col', colName)}`,
         });
       }
       const provLive = provItems.filter(isReportLiveItem);
       const provVideo = provItems.filter((x) => !isReportLiveItem(x));
       if (provLive.length) {
         const liveTotCnt = provLive.reduce((s, x) => s + x.count, 0);
-        const leadLive = pickLeadItem(provLive);
-        const leadLiveNm = cleanLiveTitle(leadLive.subtopic || leadLive.topic) || '주요 교육행사';
         extP.push({
           arr: provLive,
-          text: `${liveTotCnt > 1 ? `▪ ${leadLiveNm} 포함 유튜브 생중계(총 ${liveTotCnt}건)` : `▪ ${leadLiveNm} 유튜브 생중계`}\n  ${getRoleDesc(provLive, 'live')}`,
+          text: `▪ 유튜브 생중계(총 ${liveTotCnt}건)\n  ${getRoleDesc(provLive, 'live')}${formatReportDetailLines(provLive, 'live', '유튜브 생중계')}`,
         });
       }
       const provGroups = {};
@@ -12996,12 +13044,12 @@
         const gTot = gArr.reduce((s, x) => s + x.count, 0);
         extP.push({
           arr: gArr,
-          text: `▪ ${k}${gTot > 1 ? `(총 ${gTot}편)` : ''}\n  ${getRoleDesc(gArr, 'video')}`,
+          text: `▪ ${k}${gTot > 1 ? `(총 ${gTot}편)` : ''}\n  ${getRoleDesc(gArr, 'video')}${formatReportDetailLines(gArr, 'generic', k)}`,
         });
       });
-      const extTxt = sortReportEntries(extP).join('\n') || '(실적 없음)';
+      const extTxt = sortReportEntries(extP).join('\n\n') || '(실적 없음)';
 
-      // 4) 우리원 주요행사 및 홍보 영상자료 제작 (소방훈련·이임식·민방위·협의회·시무식·월례회의·보고회·워크숍 등 '우리원 주요행사'로 통합)
+      // 4) 우리원 주요행사 및 홍보 영상자료 제작 (모든 세부 항목 전체 나열)
       const instTot = inst.reduce((s, x) => s + x.count, 0);
       const instP = [];
       const instMajorEvts = inst.filter(isReportInstMajorEvent);
@@ -13022,7 +13070,7 @@
         const tagHint = tags.length ? `(${tags.join('·')} 등)` : '';
         instP.push({
           arr: instMajorEvts,
-          text: `▪ 우리원 주요행사${tagHint}(총 ${evtTot}편)\n  ${getRoleDesc(instMajorEvts, 'video')}`,
+          text: `▪ 우리원 주요행사${tagHint}(총 ${evtTot}편)\n  ${getRoleDesc(instMajorEvts, 'video')}${formatReportDetailLines(instMajorEvts, 'generic', '우리원 주요행사')}`,
         });
       }
       if (instLect.length) {
@@ -13036,38 +13084,43 @@
           const gTot = gArr.reduce((s, x) => s + x.count, 0);
           instP.push({
             arr: gArr,
-            text: `▪ ${k}${gTot > 1 ? `(총 ${gTot}편)` : ''}\n  ${getRoleDesc(gArr, 'video')}`,
+            text: `▪ ${k}${gTot > 1 ? `(총 ${gTot}편)` : ''}\n  ${getRoleDesc(gArr, 'video')}${formatReportDetailLines(gArr, 'generic', k)}`,
           });
         });
       }
       const p24 = instPromo.filter(isReport24Solar);
       if (p24.length) instP.push({
         arr: p24,
-        text: `▪ 원내 홍보 콘텐츠 24절기(총 ${p24.reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(p24, 'video')}`,
+        text: `▪ 원내 홍보 콘텐츠 24절기(총 ${p24.reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(p24, 'video')}${formatReportDetailLines(p24, 'generic', '24절기')}`,
       });
       const pNice = instPromo.filter((x) => !isReport24Solar(x) && /나이스/.test(x.subtopic || ''));
       if (pNice.length) instP.push({
         arr: pNice,
-        text: `▪ 나이스업무영상가이드 제작(총 ${pNice.reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(pNice, 'video')}`,
+        text: `▪ 나이스업무영상가이드 제작(총 ${pNice.reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(pNice, 'video')}${formatReportDetailLines(pNice, 'generic', '나이스업무영상가이드')}`,
       });
       const pData = instPromo.filter((x) => !isReport24Solar(x) && !/나이스/.test(x.subtopic || '') && /데이터로 보는|시각화로 다시 보는/.test(x.subtopic || ''));
       if (pData.length) instP.push({
         arr: pData,
-        text: `▪ 데이터·시각화로 보는 전북교육 홍보 영상(총 ${pData.reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(pData, 'video')}`,
+        text: `▪ 데이터·시각화로 보는 전북교육 홍보 영상(총 ${pData.reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(pData, 'video')}${formatReportDetailLines(pData, 'generic', '데이터·시각화로 보는 전북교육')}`,
       });
       const pRest = instPromo.filter((x) => !isReport24Solar(x) && !/나이스|데이터로 보는|시각화로 다시 보는/.test(x.subtopic || ''));
       if (pRest.length) instP.push({
         arr: pRest,
-        text: `▪ 우리원 SNS · 교육영상 안내 홍보 콘텐츠(총 ${pRest.reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(pRest, 'video')}`,
+        text: `▪ 우리원 SNS · 교육영상 안내 홍보 콘텐츠(총 ${pRest.reduce((s, x) => s + x.count, 0)}편)\n  ${getRoleDesc(pRest, 'video')}${formatReportDetailLines(pRest, 'generic', '우리원 SNS')}`,
       });
-      const instTxt = sortReportEntries(instP).join('\n') || '(실적 없음)';
+      const instTxt = sortReportEntries(instP).join('\n\n') || '(실적 없음)';
 
-      // 5) 항공촬영 (드론 별도 기준)
+      // 5) 항공촬영 (드론 별도 기준: 역할 제목 + 전체 정식 학교명 쉼표 구분 나열)
       const droneTot = drone.reduce((s, x) => s + x.count, 0);
-      const leadDrone = drone.length ? pickLeadItem(drone) : null;
-      const droneTxt = droneTot ? `▪ ${shortSchool(leadDrone.subtopic || leadDrone.topic)} 포함 ${droneTot}개교\n  ${getRoleDesc(drone, 'drone')}` : '(실적 없음)';
+      const droneRoleTitle = getRoleDesc(drone, 'drone').replace(/^-\s*/, '').trim();
+      const droneSchools = sortReportDetailItems(drone)
+        .map((r) => String(r.subtopic || r.topic || '').trim())
+        .filter(Boolean);
+      const droneTxt = droneTot
+        ? `▪ ${droneTot}개교 ${droneRoleTitle}${droneSchools.length ? `\n  - ${droneSchools.join(', ')}` : ''}`
+        : '(실적 없음)';
 
-      // 6) 사용자 정의 · 이름 변경된 기타 사업 (절대 누락 방지)
+      // 6) 사용자 정의 · 이름 변경된 기타 사업 (절대 누락 방지 + 모든 항목 나열)
       const otherByBiz = {};
       otherItems.forEach((r) => {
         const bk = String(r.biz || '기타 사업').trim() || '기타 사업';
@@ -13086,9 +13139,9 @@
           const gTot = gArr.reduce((s, x) => s + x.count, 0);
           return {
             arr: gArr,
-            text: `▪ ${k}${gTot > 1 ? `(총 ${gTot}편)` : ''}\n  ${getRoleDesc(gArr, 'video')}`,
+            text: `▪ ${k}${gTot > 1 ? `(총 ${gTot}편)` : ''}\n  ${getRoleDesc(gArr, 'video')}${formatReportDetailLines(gArr, 'generic', k)}`,
           };
-        })).join('\n') || '(실적 없음)';
+        })).join('\n\n') || '(실적 없음)';
         return { g: `${bk}\n영상자료 제작`, c: bTot, b: bTxt, bizName: bk, arr };
       });
       const otherTot = otherItems.reduce((s, x) => s + x.count, 0);
@@ -13394,7 +13447,45 @@
       setReportForm(reportFormTab);
     }
 
-    function copyStored(k) { navigator.clipboard.writeText((window._copyStore && window._copyStore[k]) || '').then(() => toast('복사했습니다. 한글(HWP)에 바로 붙여넣으세요.')); }
+    function copyTextSafe(text, okMsg) {
+      const str = String(text == null ? '' : text);
+      if (!str) { toast('복사할 내용이 없습니다.'); return; }
+      const msg = okMsg || '복사했습니다.';
+      let copied = false;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        if (typeof ta.setSelectionRange === 'function') ta.setSelectionRange(0, str.length);
+        copied = Boolean(document.execCommand && document.execCommand('copy'));
+        document.body.removeChild(ta);
+      } catch (e) {
+        copied = false;
+      }
+      if (copied) {
+        toast(msg);
+        return;
+      }
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(str)
+          .then(() => toast(msg))
+          .catch(() => toast('브라우저 보안 정책으로 자동 복사가 차단되었습니다. 텍스트를 직접 드래그해 Ctrl+C 해주세요.'));
+        return;
+      }
+      toast('복사에 실패했습니다. 텍스트를 직접 드래그해 Ctrl+C 해주세요.');
+    }
+
+    function copyStored(k) {
+      const txt = (window._copyStore && window._copyStore[k]) || '';
+      copyTextSafe(txt, '복사했습니다. 한글(HWP)에 바로 붙여넣으세요.');
+    }
 
     /* ==================== 6. DATA ANALYTICS (YOUTUBE & PORTAL) ==================== */
     function renderHomeStatsStrip() {
@@ -14913,14 +15004,7 @@
     function copyAuthRedirectUri() {
       const inp = document.getElementById('authRedirectUriInp');
       if (!inp || !inp.value) return;
-      try {
-        navigator.clipboard.writeText(inp.value);
-        toast('리디렉션 URI를 복사했습니다.');
-      } catch (e) {
-        inp.select();
-        document.execCommand('copy');
-        toast('리디렉션 URI를 복사했습니다.');
-      }
+      copyTextSafe(inp.value, '리디렉션 URI를 복사했습니다.');
     }
     function disableOAuthConfig() {
       if (!IS_GAS) { toast('미리보기 모드입니다.'); return; }
@@ -16134,9 +16218,7 @@
     function tcCopyResult() {
       const txt = (document.getElementById('tcOutput') ? document.getElementById('tcOutput').textContent : '').trim();
       if (!txt) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => toast('변환 결과를 클립보드에 복사했습니다.'));
-      }
+      copyTextSafe(txt, '변환 결과를 클립보드에 복사했습니다.');
     }
     function tcDownloadResult() {
       const txt = (document.getElementById('tcOutput') ? document.getElementById('tcOutput').textContent : '').trim();
@@ -16238,9 +16320,7 @@
     function srtCopyResult() {
       const txt = (document.getElementById('srtOutput') ? document.getElementById('srtOutput').value : '').trim();
       if (!txt) { toast('복사할 변환 결과가 없습니다.'); return; }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => toast('변환된 SRT를 클립보드에 복사했습니다.'));
-      }
+      copyTextSafe(txt, '변환된 SRT를 클립보드에 복사했습니다.');
     }
 
     function srtDownloadResult() {
@@ -16824,12 +16904,7 @@
     }
 
     function copyHddPath(pathStr) {
-      try {
-        navigator.clipboard.writeText(pathStr);
-        toast('경로를 복사했습니다: ' + pathStr);
-      } catch (e) {
-        toast(pathStr);
-      }
+      copyTextSafe(pathStr, '경로를 복사했습니다: ' + pathStr);
     }
     function exportHddCsv() {
       const rows = getFilteredHddRows();
