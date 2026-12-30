@@ -3939,8 +3939,8 @@
       text-align: right; white-space: nowrap;
     }
 
-    /* #4 콘텐츠 관리(데스크톱): 상단 고정 + 콘텐츠 목록 영역만 독립 슬림 스크롤 */
-    @media (min-width: 1025px) {
+    /* #4 콘텐츠 관리(가로형 와이드 데스크톱 >1220px): 상단 고정 + 콘텐츠 목록 영역만 독립 슬림 스크롤 */
+    @media (min-width: 1221px) {
       body.biz-mode { height: 100vh; max-height: 100vh; overflow: hidden; }
       body.biz-mode .app-shell { height: 100vh; max-height: 100vh; overflow: hidden; }
       body.biz-mode .main { height: 100vh; max-height: 100vh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
@@ -4067,6 +4067,141 @@
     }
     .data-tbl tbody tr:hover .cell-title {
       color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+    }
+
+    /* 세로형 모니터(721~1220px) 2줄 컴팩트 표 셀 & 모바일(<=720px) 카드 리스트 */
+    .p-cell-stack { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .p-cell-sub {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+      font-size: 11.2px; color: var(--muted);
+    }
+    .p-cell-sub .media-inline-list { flex-wrap: wrap; }
+    .p-shoot-chip { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--muted); }
+
+    .biz-mob-topic-bar {
+      background: var(--surface); border: 1.5px solid var(--accent); border-radius: 11px;
+      padding: 8px 10px; display: flex; flex-direction: column; gap: 7px;
+      box-shadow: var(--shadow-xs);
+    }
+    .biz-mob-topic-top { display: flex; align-items: center; gap: 8px; }
+    .biz-mob-topic-sel {
+      flex: 1; min-width: 0; border: none; background: transparent; color: var(--text);
+      font-size: 13.5px; font-weight: 800; font-family: inherit; outline: none; padding: 2px 0;
+    }
+    .biz-mob-topic-pct {
+      flex-shrink: 0; font-size: 11.5px; font-weight: 900; color: var(--accent);
+      background: var(--accent-soft); padding: 3px 8px; border-radius: 99px; white-space: nowrap;
+    }
+    .biz-mob-topic-acts {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      padding-top: 6px; border-top: 1px solid var(--border-soft);
+    }
+    .biz-mob-cards { display: flex; flex-direction: column; gap: 8px; padding: 10px; }
+    .biz-mob-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 12px; display: flex; flex-direction: column; gap: 7px;
+      cursor: pointer; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      transition: border-color .12s, background .12s;
+    }
+    .biz-mob-card:active { background: var(--surface-sub); }
+    .biz-mob-card.is-excluded { opacity: .72; background: var(--surface-sub); }
+    .biz-mob-c-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .biz-mob-c-top-l { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+    .biz-mob-c-owner { font-size: 11.8px; font-weight: 700; color: var(--muted); }
+    .biz-mob-c-date { font-size: 11.8px; font-weight: 800; color: var(--text-sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .biz-mob-c-title {
+      font-size: 13.8px; font-weight: 800; color: var(--text); line-height: 1.42;
+      word-break: keep-all;
+    }
+    .biz-mob-c-bot {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      padding-top: 6px; border-top: 1px solid var(--border-soft);
+    }
+    .biz-mob-c-media { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-width: 0; }
+    .biz-mob-c-media .media-inline-list { flex-wrap: wrap; }
+    .biz-mob-c-links { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    /* 세로형 모니터 (721~1220px): 상·하 2단 풀폭 뷰 (가로 스크롤 0px) */
+    @media (min-width: 721px) and (max-width: 1220px) {
+      body.biz-mode .content { padding: 14px 18px 24px; }
+      #bizTabsBar.biz-tabs-bar { flex-wrap: wrap; gap: 6px; padding: 7px; }
+      #bizTabsBar .biz-tab-div { display: none; }
+      #bizTabsBar .biz-tabs-mid {
+        order: 3; flex: 1 0 100%;
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+      }
+      #bizTabsBar .biz-pill-all { flex: 1 1 auto; }
+      #bizTabsBar .biz-manage-btn { margin-left: auto; }
+      #bizListPane .biz-summary { padding: 10px 14px; gap: 10px; }
+      #bizListPane .biz-metrics { flex-wrap: wrap; gap: 8px; }
+      #bizToolbarRow {
+        display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+      }
+      #bizToolbarRow #bizTabSeg {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%;
+      }
+      #bizToolbarRow #bizTabSeg button { width: 100%; justify-content: center; }
+      #bizToolbarRow .biz-tb-right { width: 100%; gap: 8px; }
+      #bizToolbarRow .biz-tb-filters { flex: 1; min-width: 220px; }
+      #bizToolbarRow #fSearch { flex: 1; min-width: 150px; }
+      .biz-split { display: flex; flex-direction: column; gap: 12px; }
+      .biz-grp-rail {
+        position: static; max-width: 100%; min-width: 0; max-height: none; width: 100%;
+      }
+      .biz-grp-list {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+        max-height: 220px; overflow-y: auto; padding: 8px;
+      }
+      .biz-grp-item { border: 1px solid var(--border-soft); background: var(--surface-sub); }
+      .biz-detail-card { width: 100%; }
+      .biz-detail-head { padding: 11px 14px; }
+      .data-tbl.is-portrait-tbl { table-layout: fixed; width: 100%; }
+      .data-tbl.is-portrait-tbl th, .data-tbl.is-portrait-tbl td { padding: 9px 10px; }
+    }
+
+    /* 모바일 (<=720px): 1줄 가로 스와이프 탭 + 주제 드롭다운 + 터치 카드 리스트 */
+    @media (max-width: 720px) {
+      body.biz-mode .content { padding: 10px 12px 24px; }
+      #bizTabsBar.biz-tabs-bar {
+        display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 6px;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch; align-items: stretch;
+      }
+      #bizTabsBar.biz-tabs-bar::-webkit-scrollbar { display: none; }
+      #bizTabsBar .biz-tab-div { display: none; }
+      #bizTabsBar .biz-tabs-mid { display: flex; flex-wrap: nowrap; gap: 6px; flex: 0 0 auto; }
+      #bizTabsBar .biz-pill-tab,
+      #bizTabsBar .biz-tab-eq,
+      #bizTabsBar .biz-manage-btn {
+        flex: 0 0 auto; width: auto; min-width: auto; padding: 6px 11px; white-space: nowrap;
+      }
+      #bizListPane .biz-summary { padding: 10px 12px; gap: 8px; }
+      #bizListPane .biz-metrics { width: 100%; gap: 8px; flex-wrap: wrap; }
+      #bizListPane .bm-dev, #bizListPane .bm-reg { width: auto; min-width: 82px; flex: 0 0 auto; }
+      #bizListPane .biz-stage-pills {
+        flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+      #bizListPane .biz-stage-pills::-webkit-scrollbar { display: none; }
+      #bizListPane .cap-wrap { width: 100%; justify-content: space-between; }
+      #bizListPane .cap-meter { width: 165px; height: 26px; }
+      #bizToolbarRow {
+        display: flex; flex-direction: column; align-items: stretch; gap: 7px;
+      }
+      #bizToolbarRow #bizTabSeg {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%;
+      }
+      #bizToolbarRow #bizTabSeg button { width: 100%; justify-content: center; padding: 0 4px; font-size: 12.2px; }
+      #bizToolbarRow .biz-tb-right { width: 100%; flex-direction: column; align-items: stretch; gap: 6px; }
+      #bizToolbarRow .biz-tb-filters { width: 100%; flex-wrap: nowrap; gap: 6px; }
+      #bizToolbarRow #fSearch { flex: 1; min-width: 0; }
+      #bizToolbarRow #fOwner { max-width: 96px; }
+      #bizToolbarRow .biz-tb-ctrls { width: 100%; justify-content: space-between; }
+      #bizToolbarRow #bizViewControls { display: none !important; }
+      .biz-split { display: flex; flex-direction: column; gap: 10px; }
+      .biz-detail-card { border-radius: 12px; }
+      .biz-detail-head { display: none; }
+      #bizTableWrap { background: transparent; border: none; box-shadow: none; }
+      #bizTableWrap .biz-mob-cards { padding: 0; }
     }
     /* 하이브리드 연도 걸침 감지 배너 (콘텐츠 등록·수정 모달) */
     .yr-detect-bar {
@@ -10473,12 +10608,147 @@
       }).join('') + '</div>';
     }
 
+    function getBizViewportMode() {
+      const vw = (typeof window !== 'undefined' && Number(window.innerWidth) > 0) ? window.innerWidth : 1440;
+      if (vw <= 720) return 'mobile';
+      if (vw <= 1220) return 'portrait';
+      return 'landscape';
+    }
+    let _lastBizVpMode = '';
+
     function renderTableHtml(rows, inGroup) {
+      const vpMode = getBizViewportMode();
+
+      // 모바일(<=720px): 가로 스크롤 0px 터치 카드 리스트
+      if (vpMode === 'mobile') {
+        return `<div class="biz-mob-cards">${rows.map((it) => {
+          const title = getBizDisplayTitle(it, inGroup);
+          const itemYr = Number(it.year) || 0;
+          const upYr = it.uploadDate ? Number(String(it.uploadDate).slice(0, 4)) : 0;
+          const shYr = it.shootDate ? Number(String(it.shootDate).slice(0, 4)) : 0;
+          const isCarryOver = Boolean(upYr && itemYr && upYr > itemYr);
+          const isPrevShoot = Boolean(shYr && itemYr && shYr < itemYr);
+          const dtHtml = it.uploadDate
+            ? `탑재 ${fmtTableShortDate(it.uploadDate, itemYr)}${isCarryOver ? '<span class="yr-carry-badge">이월</span>' : ''}`
+            : '<span style="color:var(--subtle);font-weight:600;">미탑재</span>';
+          const shootHtml = it.shootDate
+            ? `<span class="p-shoot-chip">촬영 ${fmtTableShortDate(it.shootDate, itemYr)}${isPrevShoot ? `<span class="yr-prevshoot-badge">${shYr}</span>` : ''}</span>`
+            : '';
+          const meta = getStatusMeta(it.status);
+          const excl = isItemTopicExcluded(it);
+          const showBizBadge = selectedBiz === 'ALL';
+          const bm = showBizBadge ? getBizBadgeMeta(it.biz) : null;
+          const safeBiz = showBizBadge ? String(it.biz || '').replace(/\\/g, '\\\\').replace(/\x27/g, "\\'") : '';
+          const bizBadgeHtml = showBizBadge
+            ? `<button type="button" class="biz-inline-badge ${bm.cls}" onclick="event.stopPropagation();openBiz('${safeBiz}')">${esc(bm.short)}</button>`
+            : '';
+          const mediaHtml = renderMediaInlinePills(it.media);
+          const linksHtml = `${it.ytUrl ? `<a class="link-chip" href="${esc(it.ytUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">YT</a>` : ''}${it.webUrl ? `<a class="link-chip" href="${esc(it.webUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">웹</a>` : ''}${it.bandUrl ? `<a class="link-chip band" href="${esc(it.bandUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">BAND</a>` : ''}`;
+          return `
+            <div class="biz-mob-card ${excl ? 'is-excluded' : ''}" onclick="openModal(${it.rowNum})">
+              <div class="biz-mob-c-top">
+                <div class="biz-mob-c-top-l">
+                  ${bizBadgeHtml}
+                  <span class="status-inline s-${esc(it.status)}">${esc(meta.label)} ${excl ? '제외' : meta.pct + '%'}</span>
+                  <span class="biz-mob-c-owner">${esc(it.owner || '-')}</span>
+                  ${(!inGroup && excl) ? '<span class="excl-pill">집계 제외</span>' : ''}
+                </div>
+                <span class="biz-mob-c-date">${dtHtml}</span>
+              </div>
+              <div class="biz-mob-c-title">${esc(title)}${it.count > 1 ? ` <span style="color:var(--accent);font-size:12.5px;">×${it.count}</span>` : ''}</div>
+              ${(shootHtml || mediaHtml || linksHtml) ? `
+                <div class="biz-mob-c-bot">
+                  <div class="biz-mob-c-media">${shootHtml}${mediaHtml}</div>
+                  ${linksHtml ? `<div class="biz-mob-c-links">${linksHtml}</div>` : ''}
+                </div>` : ''}
+            </div>`;
+        }).join('')}</div>`;
+      }
+
       const thSort = (key, label, styleStr) => {
         const active = bizSortKey === key;
         const ico = active ? (bizSortDir === 'asc' ? '▲' : '▼') : '⇅';
         return `<th class="th-sort ${active ? 'is-active' : ''}" style="${styleStr || ''}" onclick="clickBizThSort('${key}')" title="${label} 기준 오름/내림차순 정렬">${label}<span class="th-sort-ico">${ico}</span></th>`;
       };
+
+      // 세로형 모니터(721~1220px): 가로 스크롤 0px 2줄 컴팩트 5열 표
+      if (vpMode === 'portrait') {
+        return `
+          <table class="data-tbl is-portrait-tbl">
+            <thead>
+              <tr>
+                ${thSort('date', '탑재일', 'width:76px;white-space:nowrap;')}
+                ${thSort('owner', '담당', 'width:66px;white-space:nowrap;')}
+                ${thSort('status', '진행 상태', 'width:118px;white-space:nowrap;')}
+                ${thSort('title', '콘텐츠 · 촬영일 · 탑재 매체', '')}
+                <th style="width:86px;white-space:nowrap;text-align:right;">링크</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((it) => {
+                const title = getBizDisplayTitle(it, inGroup);
+                const itemYr = Number(it.year) || 0;
+                const upYr = it.uploadDate ? Number(String(it.uploadDate).slice(0, 4)) : 0;
+                const shYr = it.shootDate ? Number(String(it.shootDate).slice(0, 4)) : 0;
+                const isCarryOver = Boolean(upYr && itemYr && upYr > itemYr);
+                const isPrevShoot = Boolean(shYr && itemYr && shYr < itemYr);
+                const dtHtml = it.uploadDate
+                  ? `${fmtTableShortDate(it.uploadDate, itemYr)}${isCarryOver ? '<span class="yr-carry-badge" title="전년도 사업 귀속 이월 탑재">이월</span>' : ''}`
+                  : '';
+                const shootHtml = it.shootDate
+                  ? `<span class="p-shoot-chip">촬영 ${fmtTableShortDate(it.shootDate, itemYr)}${isPrevShoot ? `<span class="yr-prevshoot-badge">${shYr}</span>` : ''}</span>`
+                  : '';
+                const mediaHtml = renderMediaInlinePills(it.media);
+                const meta = getStatusMeta(it.status);
+                const excl = isItemTopicExcluded(it);
+                const segsHtml = STATUSES.map((st, idx) => {
+                  const sm = getStatusMeta(st);
+                  const filled = meta.step >= idx + 1;
+                  const fillCol = excl ? '#cbd5e1' : meta.color;
+                  return `<button type="button" class="step5-seg ${filled ? 'on' : ''}" style="${filled ? 'background:' + fillCol + ';' : ''}" title="${sm.label} (${sm.pct}%)으로 변경" onclick="event.stopPropagation();setItemStatus(${it.rowNum},'${st}')"></button>`;
+                }).join('');
+                const showBizBadge = selectedBiz === 'ALL';
+                const bm = showBizBadge ? getBizBadgeMeta(it.biz) : null;
+                const safeBiz = showBizBadge ? String(it.biz || '').replace(/\\/g, '\\\\').replace(/\x27/g, "\\'") : '';
+                const bizBadgeHtml = showBizBadge
+                  ? `<button type="button" class="biz-inline-badge ${bm.cls}" title="${esc(it.biz)} 탭으로 이동" onclick="event.stopPropagation();openBiz('${safeBiz}')">${esc(bm.short)}</button>`
+                  : '';
+                return `
+                  <tr class="${excl ? 'is-excluded' : ''}" onclick="openModal(${it.rowNum})">
+                    <td class="cell-date" style="white-space:nowrap;">${dtHtml}</td>
+                    <td class="cell-muted" style="font-weight:600;color:var(--text-sub);white-space:nowrap;">${esc(it.owner || '-')}</td>
+                    <td>
+                      <div class="step5-wrap">
+                        <div class="step5-top">
+                          <span class="status-inline s-${esc(it.status)}">${esc(meta.label)}</span>
+                          <span class="step5-pct" style="color:${excl ? 'var(--subtle)' : meta.color};">${excl ? '제외' : meta.pct + '%'}</span>
+                        </div>
+                        <div class="step5-bars">${segsHtml}</div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="p-cell-stack">
+                        <div class="cell-title-row">
+                          ${bizBadgeHtml}
+                          <div class="cell-title" title="${esc(title)} (클릭해 수정)">${esc(title)}${it.count > 1 ? ` <span style="color:var(--accent);font-size: 13px;">×${it.count}</span>` : ''}</div>
+                          ${(!inGroup && excl) ? '<span class="excl-pill">집계 제외</span>' : ''}
+                        </div>
+                        ${(shootHtml || mediaHtml) ? `<div class="p-cell-sub">${shootHtml}${mediaHtml}</div>` : ''}
+                      </div>
+                    </td>
+                    <td style="white-space:nowrap;text-align:right;">
+                      ${it.ytUrl ? `<a class="link-chip" href="${esc(it.ytUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">YT</a>` : ''}
+                      ${it.webUrl ? `<a class="link-chip" href="${esc(it.webUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">웹</a>` : ''}
+                      ${it.bandUrl ? `<a class="link-chip band" href="${esc(it.bandUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="네이버 밴드 검수 글 열기">BAND</a>` : ''}
+                      ${!it.ytUrl && !it.webUrl && !it.bandUrl ? '<span class="cell-muted">-</span>' : ''}
+                    </td>
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>`;
+      }
+
+      // 가로형 와이드 모니터(>1220px): 기존 7열 전체 표 그대로 유지
       let maxMediaW = 92;
       let maxLinkW = 68;
       (rows || []).forEach((it) => {
@@ -10855,50 +11125,87 @@
           const agBizSafe = String(selectedBiz || '').replace(/\\/g, '\\\\').replace(/\x27/g, "\\'");
           const agSample = agSorted[agSorted.length - 1] || activeGroup.items[0];
           const agSampleRow = agSample ? agSample.rowNum : 0;
+          const bizVp = getBizViewportMode();
+          _lastBizVpMode = bizVp;
 
-          gw.innerHTML = `
-            <div class="biz-split">
-              <aside class="biz-grp-rail">
-                <div class="biz-grp-rail-head">
-                  <span class="biz-grp-rail-title">주제 목록 <span class="biz-grp-rail-cnt" style="margin-left:4px;">${groups.length}개</span></span>
-                  <div class="rail-sort-wrap">
-                    <button type="button" class="rail-sort-btn ${bizRailSortKey === 'name' ? 'active' : ''}" onclick="toggleBizRailSort('name')" title="주제명 가나다순 오름/내림 정렬">가나다${bizRailSortKey === 'name' ? (bizRailSortDir === 'asc' ? '▲' : '▼') : ''}</button>
-                    <button type="button" class="rail-sort-btn ${bizRailSortKey === 'prog' ? 'active' : ''}" onclick="toggleBizRailSort('prog')" title="공정률 오름/내림 정렬">공정${bizRailSortKey === 'prog' ? (bizRailSortDir === 'asc' ? '▲' : '▼') : ''}</button>
+          if (bizVp === 'mobile') {
+            const mobTopicOpts = groups.map((g) => {
+              const sel = g.key === activeGroup.key ? 'selected' : '';
+              const stat = g.excluded ? `제외·${g.totU}편` : `${g.ps.doneU}/${g.ps.totU} · ${g.ps.progPct}%`;
+              return `<option value="${esc(g.key)}" ${sel}>${esc(g.key)} (${stat})</option>`;
+            }).join('');
+            gw.innerHTML = `
+              <div class="biz-split">
+                <div class="biz-mob-topic-bar">
+                  <div class="biz-mob-topic-top">
+                    <select class="biz-mob-topic-sel" onchange="selectBizGroup(this.value)">${mobTopicOpts}</select>
+                    <span class="biz-mob-topic-pct">${activeGroup.excluded ? '제외' : `${agPs.progPct}% (${agPs.doneU}/${agPs.totU})`}</span>
                   </div>
-                </div>
-                <div class="biz-grp-list">${railHtml}</div>
-              </aside>
-              <div class="biz-detail-card">
-                <div class="biz-detail-head">
-                  <div class="biz-detail-title-wrap">
-                    <h3 class="biz-detail-title">${esc(activeGroup.key)}</h3>
-                    ${activeGroup.excluded ? '<span class="excl-pill">총합 집계 제외됨</span>' : (activeGroup.mineCnt > 0 ? '<span class="mine-pill" style="margin-left:0;">내 담당</span>' : '')}
-                  </div>
-                  <div class="biz-detail-r">
-                    <span class="group-stat" style="min-width:auto;color:${activeGroup.excluded ? 'var(--muted)' : (agAllDone ? 'var(--success)' : 'var(--accent)')};">공정 ${agPs.progPct}% <span style="font-weight:600;color:var(--muted);">(탑재 ${agPs.doneU}/${agPs.totU})</span></span>
-                    <button type="button" class="topic-excl-btn ${activeGroup.excluded ? 'is-excl' : ''}" title="이 주제 전체를 홈·콘텐츠 관리 총합 집계에서 제외/포함 (성과 보고서에는 정상 포함)" onclick="toggleTopicExclude('${agBizSafe}', '${agSk}')">
+                  <div class="biz-mob-topic-acts">
+                    <button type="button" class="topic-excl-btn ${activeGroup.excluded ? 'is-excl' : ''}" onclick="toggleTopicExclude('${agBizSafe}', '${agSk}')">
                       <span class="sw"></span>
-                      <span>${activeGroup.excluded ? '총합 집계 제외 중' : '총합 집계 제외'}</span>
+                      <span>${activeGroup.excluded ? '집계 제외 중' : '집계 제외'}</span>
                     </button>
-                    <button type="button" class="grp-add-btn" title="프로젝트 진행률 보고 요약 복사" onclick="copyGroupReportSummary('${agSk}')">보고 복사</button>
-                    <button type="button" class="grp-add-btn" onclick="openModalForGroup(${agSampleRow}, '${agSk}')">+ 이 주제에 추가</button>
+                    <button type="button" class="grp-add-btn" onclick="copyGroupReportSummary('${agSk}')">보고 복사</button>
+                    <button type="button" class="grp-add-btn" style="margin-left:auto;" onclick="openModalForGroup(${agSampleRow}, '${agSk}')">+ 추가</button>
                   </div>
                 </div>
                 ${activeGroup.excluded
                   ? `<div class="excl-notice-bar">
-                       <span>이 주제(${activeGroup.totU.toLocaleString()}편)는 대시보드 · 콘텐츠 관리 총합 집계에서 제외됩니다. (성과 보고서에는 정상 포함)</span>
-                       <button type="button" onclick="toggleTopicExclude('${agBizSafe}', '${agSk}')">다시 집계에 포함</button>
+                       <span>이 주제(${activeGroup.totU.toLocaleString()}편)는 총합 집계에서 제외됩니다.</span>
+                       <button type="button" onclick="toggleTopicExclude('${agBizSafe}', '${agSk}')">포함</button>
                      </div>`
                   : ''}
-                <div class="biz-detail-body">${renderTableHtml(agSorted, true)}</div>
-              </div>
-            </div>`;
+                <div class="biz-detail-card">
+                  <div class="biz-detail-body">${renderTableHtml(agSorted, true)}</div>
+                </div>
+              </div>`;
+          } else {
+            gw.innerHTML = `
+              <div class="biz-split">
+                <aside class="biz-grp-rail">
+                  <div class="biz-grp-rail-head">
+                    <span class="biz-grp-rail-title">주제 목록 <span class="biz-grp-rail-cnt" style="margin-left:4px;">${groups.length}개</span></span>
+                    <div class="rail-sort-wrap">
+                      <button type="button" class="rail-sort-btn ${bizRailSortKey === 'name' ? 'active' : ''}" onclick="toggleBizRailSort('name')" title="주제명 가나다순 오름/내림 정렬">가나다${bizRailSortKey === 'name' ? (bizRailSortDir === 'asc' ? '▲' : '▼') : ''}</button>
+                      <button type="button" class="rail-sort-btn ${bizRailSortKey === 'prog' ? 'active' : ''}" onclick="toggleBizRailSort('prog')" title="공정률 오름/내림 정렬">공정${bizRailSortKey === 'prog' ? (bizRailSortDir === 'asc' ? '▲' : '▼') : ''}</button>
+                    </div>
+                  </div>
+                  <div class="biz-grp-list">${railHtml}</div>
+                </aside>
+                <div class="biz-detail-card">
+                  <div class="biz-detail-head">
+                    <div class="biz-detail-title-wrap">
+                      <h3 class="biz-detail-title">${esc(activeGroup.key)}</h3>
+                      ${activeGroup.excluded ? '<span class="excl-pill">총합 집계 제외됨</span>' : (activeGroup.mineCnt > 0 ? '<span class="mine-pill" style="margin-left:0;">내 담당</span>' : '')}
+                    </div>
+                    <div class="biz-detail-r">
+                      <span class="group-stat" style="min-width:auto;color:${activeGroup.excluded ? 'var(--muted)' : (agAllDone ? 'var(--success)' : 'var(--accent)')};">공정 ${agPs.progPct}% <span style="font-weight:600;color:var(--muted);">(탑재 ${agPs.doneU}/${agPs.totU})</span></span>
+                      <button type="button" class="topic-excl-btn ${activeGroup.excluded ? 'is-excl' : ''}" title="이 주제 전체를 홈·콘텐츠 관리 총합 집계에서 제외/포함 (성과 보고서에는 정상 포함)" onclick="toggleTopicExclude('${agBizSafe}', '${agSk}')">
+                        <span class="sw"></span>
+                        <span>${activeGroup.excluded ? '총합 집계 제외 중' : '총합 집계 제외'}</span>
+                      </button>
+                      <button type="button" class="grp-add-btn" title="프로젝트 진행률 보고 요약 복사" onclick="copyGroupReportSummary('${agSk}')">보고 복사</button>
+                      <button type="button" class="grp-add-btn" onclick="openModalForGroup(${agSampleRow}, '${agSk}')">+ 이 주제에 추가</button>
+                    </div>
+                  </div>
+                  ${activeGroup.excluded
+                    ? `<div class="excl-notice-bar">
+                         <span>이 주제(${activeGroup.totU.toLocaleString()}편)는 대시보드 · 콘텐츠 관리 총합 집계에서 제외됩니다. (성과 보고서에는 정상 포함)</span>
+                         <button type="button" onclick="toggleTopicExclude('${agBizSafe}', '${agSk}')">다시 집계에 포함</button>
+                       </div>`
+                    : ''}
+                  <div class="biz-detail-body">${renderTableHtml(agSorted, true)}</div>
+                </div>
+              </div>`;
+          }
         }
         const tbRow = document.getElementById('bizToolbarRow');
-        if (tbRow) tbRow.classList.toggle('is-split-aligned', groups.length > 0);
+        if (tbRow) tbRow.classList.toggle('is-split-aligned', groups.length > 0 && getBizViewportMode() === 'landscape');
         syncBizToolbarRailWidth();
         if (typeof requestAnimationFrame === 'function') requestAnimationFrame(syncBizToolbarRailWidth);
       } else {
+        _lastBizVpMode = getBizViewportMode();
         gw.style.display = 'none'; tw.style.display = '';
         const tbRow = document.getElementById('bizToolbarRow');
         if (tbRow) tbRow.classList.remove('is-split-aligned');
@@ -10916,9 +11223,17 @@
         pageBiz.style.setProperty('--biz-rail-w', rail.offsetWidth + 'px');
       }
     }
+    let _bizResizeTimer = 0;
     if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
       window.addEventListener('resize', () => {
-        if (currentPage === 'biz') syncBizToolbarRailWidth();
+        if (currentPage !== 'biz') return;
+        const nextMode = getBizViewportMode();
+        if (nextMode !== _lastBizVpMode) {
+          clearTimeout(_bizResizeTimer);
+          _bizResizeTimer = setTimeout(() => renderBiz(), 120);
+        } else {
+          syncBizToolbarRailWidth();
+        }
       });
     }
 
